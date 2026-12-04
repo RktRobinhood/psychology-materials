@@ -986,6 +986,43 @@ html[data-theme="dark"] #courseScope #fineTuneScope .fine-content{
  #courseScope #fineTuneScope>summary,#courseScope #fineTuneScope>summary::after{transition:none!important;}
 }
 @media print{#courseScope #fineTuneScope .fine-content{display:none!important;}}
+
+/* Paper 2A frame */
+.frame{margin:18px 0 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px 16px}
+.frame-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:6px}
+.frame-head h3{margin:3px 0 0;font-size:1.22rem;letter-spacing:-.025em}
+.frame-now{margin:0;font-size:.84rem;line-height:1.45;max-width:560px;background:#eef6f5;border-left:3px solid #2f8f8a;border-radius:5px;padding:8px 12px;color:#23424a}
+.frame-grid{display:grid;grid-template-columns:1fr;gap:4px 28px}
+.frame h4{margin:15px 0 8px;font-size:.7rem;letter-spacing:.11em;text-transform:uppercase;color:#4d6978}
+.frame-list{margin:0;padding-left:18px;font-size:.86rem;line-height:1.45;color:#2a3d47}
+.frame-list li{margin:0 0 6px}
+.frame-list.tick{list-style:none;padding-left:0}
+.frame-list.tick li{position:relative;padding-left:22px}
+.frame-list.tick li:before{content:'';position:absolute;left:1px;top:.28em;width:11px;height:11px;border:1.5px solid #7d98a3;border-radius:3px}
+.frame-dial{border:1px solid #e3e9ec;border-radius:8px;padding:8px 10px;margin-bottom:7px;background:#fafcfc}
+.frame-dial-top{display:flex;justify-content:space-between;align-items:baseline;font-size:.78rem;font-weight:700;color:#2a3d47;margin-bottom:6px}
+.frame-dial-top b{font-size:1rem;color:#17686c}
+.frame-chips{display:flex;flex-wrap:wrap;gap:5px}
+.frame-chip{font-size:.73rem;line-height:1.25;border:1px solid #d5dee2;border-radius:6px;padding:3px 7px;background:#fff;color:#3b5059}
+.frame-chip small{display:block;font-size:.64rem;color:#7b8c94}
+.frame-chip.on{border-color:#2f8f8a;background:#e9f5f3;color:#134e52;font-weight:700}
+.frame-sum{font-size:.82rem;margin:9px 0 0;color:#2a3d47}
+.frame-cover{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.frame-cover>div{display:flex;gap:9px;align-items:center;border:1px solid #e3e9ec;border-radius:8px;padding:8px 10px;background:#fafcfc}
+.frame-cover b{font-size:1.45rem;letter-spacing:-.03em;color:#17686c;min-width:30px}
+.frame-cover span{font-size:.8rem;font-weight:700;line-height:1.25;color:#2a3d47}
+.frame-cover small{display:block;font-weight:500;font-size:.69rem;color:#6b7e87}
+.frame-concepts{margin:0;font-size:.83rem;line-height:1.4}
+.frame-concepts div{padding:5px 0;border-bottom:1px solid #eef2f3}
+.frame-concepts dt{font-weight:750;color:#5b3f8c;display:inline}
+.frame-concepts dt:after{content:': '}
+.frame-concepts dd{display:inline;margin:0;color:#34474f}
+.frame-source{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:.72rem;color:#6b7e87;line-height:1.45}
+.frame-switch{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+.notes-route .frame{box-shadow:none}
+@media(min-width:1000px){.frame-grid{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:690px){.frame{padding:15px 14px 12px}.frame-head h3{font-size:1.08rem}}
+@media print{.frame{display:none}}
 </style>
 </head>
 <body>
@@ -1084,6 +1121,7 @@ html[data-theme="dark"] #courseScope #fineTuneScope .fine-content{
    </div>
   </div>
  </div>
+ <div id="p2aFrame"></div>
 </section>
 
 <section id="practice" class="view" role="tabpanel"><div class="page-heading"><div><h2>Generate questions</h2></div></div><div class="control-panel controls"><div class="control-bar"><div class="field"><label class="field-label" for="practiceSection">Exam section</label><select id="practiceSection"></select></div><div class="field"><label class="field-label" for="practiceCount">Number of questions</label><select id="practiceCount"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option></select></div><label class="checkinline"><input type="checkbox" id="uniqueTopics" checked> No repeated topics</label><div class="action-field"><button id="generatePractice" class="btn" type="button">Generate</button></div></div><div id="practiceNotice" class="notice" role="status"></div></div><div class="results-top"><h3 id="practiceTotal">Your practice set</h3><div class="toolbar-actions controls"><button class="btn ghost small" data-export="copy" data-collection="practice" type="button">Copy</button><button class="btn ghost small" data-export="text" data-collection="practice" type="button">Save text</button><button class="btn ghost small" data-export="print" data-collection="practice" type="button">Print</button><button class="btn ghost small" id="clearPractice" type="button">Clear</button></div></div><div class="print-heading"><h2>IB Psychology · Practice set</h2><p>Original practice questions · not an IB examination</p></div><div id="practiceOutput" class="question-stack"></div></section>
@@ -1166,7 +1204,7 @@ const DB = JSON.parse($('questionData').textContent);
 const content = DB.content;
 const units = DB.units;
 const items = DB.items;
-const S = { units:new Set(['U1','U2']), omitted:new Set(), section:'P1A', concept:'Bias', context:'Learning and cognition', focus:'Anchoring bias', variant:0, scenario:'', study:'', method:'', practicalQ:1, p3:'', mode:'builder', practice:[],mix:[], mixKind:'custom' };
+const S = { units:new Set(['U1','U2']), omitted:new Set(), section:'P1A', concept:'Bias', context:'Learning and cognition', focus:'Anchoring bias', variant:0, scenario:'', study:'', method:'', practicalQ:1, other:'', p3:'', mode:'builder', practice:[],mix:[], mixKind:'custom' };
 const STORE='ib-psych-question-lab-2027-v3';
 const CONCEPTS=['Bias','Causality','Change','Measurement','Perspective','Responsibility'];
 const CONTEXTS={'U2':'Learning and cognition','U3':'Learning and cognition','U4':'Human relationships','U5':'Health and well-being','U6':'Human development'};
@@ -1176,7 +1214,7 @@ const SECTION_NOTE={
  P1A:'CONTENT question · A named term is assessed. Neither a context nor a concept is specified in the exam prompt.',
  P1B:'CONTENT + CONTEXT question · Apply named content to a new scenario within a stated context.',
  P1C:'CONCEPT + CONTEXT + AREA OF STUDY · Explain and evaluate a concept through an area of study. Any of the six concepts can be combined with an area of study.',
- P2A:'RESEARCH METHOD + CONCEPT · Four questions are grounded in class practicals that you actually completed.',
+ P2A:'ONE CLASS PRACTICAL · FOUR FIXED TASKS · The paper names one of your four practicals and all four questions stay on it.',
  P2B:'UNSEEN STUDY + CONCEPTS · Critically discuss the source with reference to at least two of the specified concepts.',
  P3:'HL EXTENSION + RESEARCH SOURCES · Analyse and synthesize source evidence across four questions (30 marks).'
 };
@@ -1184,7 +1222,7 @@ const FOCUS_HELP={
  P1A:'Choose a prescribed content term from the approaches you have covered.',
  P1B:'Choose a content term supported by a prepared, original unseen scenario.',
  P1C:'Select an area-of-study objective in the chosen context. The concept can change independently.',
- P2A:'Use a completed class practical. Your own experience must supply the details.',
+ P2A:'The paper names the practical. You cannot choose, so prepare all four.',
  P2B:'Choose a fictional research study to analyse. The practice sources are not published studies.',
  P3:'Choose an HL extension. A multi-source fictional data packet is provided.'
 };
@@ -1196,11 +1234,13 @@ const CONTEXT_NOTE={
  'Human development':'Biological, cognitive and social development.'
 };
 const METHOD_OPTIONS=[
- {id:'Experiment',name:'experiment',other:'an observation',otherName:'Observation'},
- {id:'Survey / questionnaire',name:'survey or questionnaire',other:'an experiment',otherName:'Experiment'},
- {id:'Interview / focus group',name:'interview or focus group',other:'an experiment',otherName:'Experiment'},
- {id:'Observation',name:'observation',other:'an interview',otherName:'Interview / focus group'}
+ {id:'Experiment',noun:'an experiment',short:'experiment',context:'Learning and cognition'},
+ {id:'Survey / questionnaire',noun:'a survey or questionnaire',short:'survey or questionnaire',context:'Human relationships'},
+ {id:'Interview / focus group',noun:'an interview or focus group',short:'interview or focus group',context:'Health and well-being'},
+ {id:'Observation',noun:'an observation',short:'observation',context:'Human development'}
 ];
+const methodBy=id=>METHOD_OPTIONS.find(m=>m.id===id);
+const otherMethods=id=>METHOD_OPTIONS.filter(m=>m.id!==id);
 const P3BAR={
  Culture:[['Group participation expected',74],['Prefer no fixed leader',38]],
  Motivation:[['Recognition encourages study',61],['Recognition raises anxiety',23]],
@@ -1229,14 +1269,15 @@ function eligibleP3(){return S.units.has('hl')?content.paper3.filter(p=> {
  const needle={'Culture':'Culture','Motivation':'Motivation','Technology':'Technology'}[p.theme];
  return available('extension').some(it=>it.name.toLowerCase().includes(needle.toLowerCase()));
 }):[];}
-function enabledMethods(){const methods=available('practical');return METHOD_OPTIONS.filter((m,idx)=>methods.some(x=>x.name.toLowerCase().includes(['experiment practical','survey / questionnaire practical','interview practical','observation practical'][idx])));}
-function hasMethods(){return S.units.has('methods')&&enabledMethods().length>0;}
+/* Paper 2A is always buildable: every student must be ready for all four practicals, so it does not depend on the coverage tick-boxes. */
+function enabledMethods(){return METHOD_OPTIONS;}
+function hasMethods(){return true;}
 function approach(item){if(!item)return'';const g=item.group.toLowerCase();return g.includes('biological')?'Biological':g.includes('cognitive')?'Cognitive':g.includes('sociocultural')?'Sociocultural':'';}
 function currentOptions(section){
  if(section==='P1A')return activeContent().map(x=>({value:x.name,label:x.name+' · '+approach(x)}));
  if(section==='P1B')return [...new Set(eligibleScenarios(S.context).map(s=>s.content))].map(n=>({value:n,label:n}));
  if(section==='P1C')return activeAreas(S.context).map(x=>({value:x.name,label:x.name}));
- if(section==='P2A')return hasMethods()?enabledMethods().map(m=>({value:m.id,label:m.id})):[];
+ if(section==='P2A')return METHOD_OPTIONS.map(m=>({value:m.id,label:m.id+' · '+m.context}));
  if(section==='P2B')return eligibleStudies().map(s=>({value:s.id,label:s.title}));
  if(section==='P3')return eligibleP3().map(p=>({value:p.id,label:p.theme+' · '+p.title}));
  return [];
@@ -1304,7 +1345,7 @@ function initializeTabs(){
 function initializeSections(){
  const arr=Object.keys(SECTION_LABEL).map(v=>({value:v,label:SECTION_LABEL[v]}));
  setOptions($('buildSection'),arr,S.section);setOptions($('practiceSection'),arr,'P1A');
- $('buildSection').addEventListener('change',()=>{S.section=$('buildSection').value;S.focus='';S.context='';S.study='';S.scenario='';S.method='';S.variant=0;refreshBuilder(true);});
+ $('buildSection').addEventListener('change',()=>{S.section=$('buildSection').value;S.other='';S.focus='';S.context='';S.study='';S.scenario='';S.method='';S.variant=0;refreshBuilder(true);});
  ['buildConcept','buildContext','buildFocus'].forEach(id=>$(id).addEventListener('change',()=>{
    if(id==='buildConcept')S.concept=$(id).value;
    if(id==='buildContext'){S.context=$(id).value;S.focus='';}
@@ -1317,12 +1358,13 @@ function initializeSections(){
   if(id==='builderScenario'){S.scenario=e.target.value;const sc=eligibleScenarios(S.context).find(x=>x.id===S.scenario);if(sc){S.focus=sc.content;S.variant=0;}}
   if(id==='builderStudy')S.study=e.target.value;
   if(id==='builderQ')S.practicalQ=Number(e.target.value);
+  if(id==='builderOther')S.other=e.target.value;
   if(id==='builderP3')S.p3=e.target.value;
   refreshBuilder(false);
  });
  
  $('swapConcept').addEventListener('click',()=>{
-  let arr=activeConcepts();if(arr.length===0){showNotice('builderNotice','Enable Foundations to use concepts.',true);return;}
+  let arr=S.section==='P2A'?CONCEPTS:activeConcepts();if(arr.length===0){showNotice('builderNotice','Enable Foundations to use concepts.',true);return;}
   S.concept=pickDifferent(arr,S.concept);refreshBuilder(false);
  });
  $('builderShuffle').addEventListener('click',()=>{
@@ -1331,6 +1373,7 @@ function initializeSections(){
   S.focus=pickDifferent(opts,S.focus);
   if(S.section==='P1A')S.variant=(S.variant+1)%(content.p1a[S.focus]?.length||4);
   if(S.section==='P1C'){const cs=activeConcepts();if(cs.length>1)S.concept=pickDifferent(cs,S.concept);}
+  if(S.section==='P2A'){S.concept=pickDifferent(CONCEPTS,S.concept);S.other=choice(otherMethods(S.focus)).id;}
   refreshBuilder(false);
  });
  $('buildAdd').addEventListener('click',()=>{
@@ -1351,17 +1394,18 @@ function markLayer(active,id,help){
 }
 function refreshBuilder(isSectionChange=false){
  const sec=S.section;
- const cs=activeConcepts();
- const showConcept=['P1C','P2A'].includes(sec);
+ const cs=sec==='P2A'?CONCEPTS:activeConcepts();
+ const showConcept=sec==='P1C'||(sec==='P2A'&&S.practicalQ===2);
  const showContext=['P1B','P1C'].includes(sec);
  const ctxopts=activeContexts().map(v=>({value:v,label:v}));
  if(showContext)S.context=setOptions($('buildContext'),ctxopts,S.context,'No covered context');
  else setOptions($('buildContext'),[{value:'—',label:'Not named in this section'}],'—');
  if(showConcept)S.concept=setOptions($('buildConcept'),cs.map(v=>({value:v,label:v})),S.concept,'No concepts available');
- else setOptions($('buildConcept'),[{value:'—',label:'Not named in this section'}],'—');
+ else setOptions($('buildConcept'),[{value:'—',label:sec==='P2A'?'Only named in Question 2':'Not named in this section'}],'—');
  const opts=currentOptions(sec);
  S.focus=setOptions($('buildFocus'),opts,S.focus,'No eligible syllabus topic');
- $('focusLabel').textContent=sec==='P1C'?'Area of study':sec==='P1A'||sec==='P1B'?'Content':sec==='P2A'?'Class practical':sec==='P2B'?'Unseen study':'HL source packet';
+ if(sec==='P2A'&&!otherMethods(S.focus).some(m=>m.id===S.other))S.other=otherMethods(S.focus)[0].id;
+ $('focusLabel').textContent=sec==='P1C'?'Area of study':sec==='P1A'||sec==='P1B'?'Content':sec==='P2A'?'Practical named on the paper':sec==='P2B'?'Unseen study':'HL source packet';
  markLayer(showConcept,'concept',CONCEPT_GUIDE[S.concept]||'Conceptual lens');
  markLayer(showContext,'context',CONTEXT_NOTE[S.context]||'Applied context');
  $('focusHelp').textContent=FOCUS_HELP[sec];
@@ -1372,7 +1416,7 @@ function refreshBuilder(isSectionChange=false){
   P1A:'The examiner changes the content term. You explain it with an example.',
   P1B:'The examiner provides an unfamiliar situation in a context.',
   P1C:'The examiner connects an area of study with a concept lens.',
-  P2A:'Use a class practical you actually completed.',
+  P2A:'The four tasks never change. Only the practical, the concept and the other method do.',
   P2B:'The source changes; you discuss at least two named concepts.',
   P3:'The HL extension and sources define the questions.'
  }[sec];
@@ -1380,6 +1424,8 @@ function refreshBuilder(isSectionChange=false){
  const reason=availabilityReason(sec);
  if(lastQuestion){renderPreview(lastQuestion);showNotice('builderNotice','');renderVariations(lastQuestion);}
  else{$('preview').innerHTML=`<div class="empty">${esc(reason||'Choose more syllabus topics to build this question.')}</div>`;$('assessmentLens').innerHTML='';$('variantExamples').innerHTML='';showNotice('builderNotice',reason||'',true);}
+ $('p2aFrame').innerHTML=sec==='P2A'?p2aFrameHTML(S.focus,S.practicalQ):'';
+ $('builderShuffle').firstChild.textContent=sec==='P2A'?'Shuffle the dials ':'Shuffle topic ';
  $('buildAdd').disabled=!lastQuestion;
  $('copyBuilder').disabled=!lastQuestion;
  $('printBuilder').disabled=!lastQuestion;
@@ -1390,8 +1436,6 @@ function availabilityReason(sec){
  if(sec==='P1A'&&!activeContent().length)return 'Choose a unit containing a prescribed content term (Unit 2 or later).';
  if(sec==='P1B'&&!eligibleScenarios(S.context).length)return 'This section needs a taught context and a matching original scenario. Choose Unit 2 or another context unit.';
  if(sec==='P1C'&&(!activeConcepts().length||!activeAreas(S.context).length))return 'Choose Foundations (concepts) and at least one area of study (Unit 2 or later).';
- if(sec==='P2A'&&!hasMethods())return 'Future practice: complete a class practical, then enable Research toolkit and Practicals / HL. This cannot be answered from content recall alone.';
- if(sec==='P2A'&&!activeConcepts().length)return 'Enable the Foundations concepts for practical-method analysis.';
  if(sec==='P2B'&&!eligibleStudies().length)return 'Choose at least one content unit with an unseen-study example (Unit 2 or later).';
  if(sec==='P2B'&&activeConcepts().length<4)return 'This source practice requires at least four taught concepts available in the list. Enable Foundations or more concept checklist items.';
  if(sec==='P3'&&!eligibleP3().length)return 'HL extension practice: enable Practicals / HL and the relevant extension topics.';
@@ -1404,7 +1448,12 @@ function builderExtraHTML(){
   const opts=all.map((x,i)=>({value:x.id,label:x.content+' · '+x.stimulus.replace(/\s+/g,' ').split(/[.!?]/)[0].replace(/^(A|An|The|In) /,'').slice(0,62)}));
   return `<div class="slot situation" id="situationSlot"><label class="field-label" for="builderScenario">Situation</label><select id="builderScenario" aria-label="Choose an unseen situation">${optionsHTML(opts,chosen?.id||'')}</select></div>`;
  }
- if(S.section==='P2A')return `<div class="slot task"><label class="field-label" for="builderQ">Practical task</label><select id="builderQ">${[1,2,3,4].map(n=>`<option value="${n}" ${S.practicalQ===n?'selected':''}>Question ${n} · ${[4,4,6,6][n-1]} marks</option>`).join('')}</select></div>`;
+ if(S.section==='P2A'){
+  const q=S.practicalQ;
+  const task=`<div class="slot task"><label class="field-label" for="builderQ">Task (fixed order)</label><select id="builderQ">${[1,2,3,4].map(n=>`<option value="${n}" ${q===n?'selected':''}>Q${n} · ${P2A_TASKS[n-1]} · ${[4,4,6,6][n-1]} marks</option>`).join('')}</select></div>`;
+  const other=q>=3?`<div class="slot task"><label class="field-label" for="builderOther">${q===3?'Compared with':'Redesigned as'}</label><select id="builderOther">${optionsHTML(otherMethods(S.focus).map(m=>({value:m.id,label:m.id})),S.other)}</select></div>`:'';
+  return task+other;
+ }
  return '';
 }
 function builderAdvancedFieldsHTML(){
@@ -1426,7 +1475,7 @@ function buildCurrentQuestion(){
   return s?makeP1B(s,S.variant):null;
  }
  if(sec==='P1C')return makeP1C(S.focus,S.concept,S.context,S.variant);
- if(sec==='P2A')return makeP2A(S.focus,S.practicalQ,S.concept);
+ if(sec==='P2A')return makeP2A(S.focus,S.practicalQ,S.concept,S.other);
  if(sec==='P2B')return makeP2B(S.focus,S.variant);
  if(sec==='P3')return makeP3(S.focus);
  return null;
@@ -1480,17 +1529,90 @@ function makeP1C(area,concept,ctx,variant=0){
  const stem=(templates[concept]||templates.Bias)[variant%4];
  return {section:'P1C',marks:15,label:'Concept-based essay',stem,concept,context:ctx,area,layers:[['concept',concept],['context',ctx],['content',area]],tip:'Use psychological knowledge to develop and evaluate the conceptual issue. Make clear links to the named area and reach a reasoned conclusion.'};
 }
-function makeP2A(methodID,q=1,concept='Bias'){
- const m=METHOD_OPTIONS.find(x=>x.id===methodID);if(!m)return null;
- const noun=({'Experiment':'an experiment','Survey / questionnaire':'a survey or questionnaire','Interview / focus group':'an interview or focus group','Observation':'an observation'})[methodID]||m.name;
+const P2A_TASKS=['Describe','Explain a concept','Compare and contrast','Design'];
+function makeP2A(methodID,q=1,concept='Bias',otherID=''){
+ const m=methodBy(methodID);if(!m)return null;
+ const o=otherMethods(methodID).find(x=>x.id===otherID)||choice(otherMethods(methodID));
  const stem=[
- `Describe how you used ${noun} in your completed class practical, including its aim and procedure.`,
- `Explain how the concept of ${concept.toLowerCase()} relates to ${noun} used in your class practical.`,
- `Compare and contrast the methodology used for ${noun} in your class practical with the methodology of ${m.other}.`,
- `Design ${m.other} to investigate the same research topic as your class practical using ${noun}.`
+ `Describe how you used ${m.noun} in your class practical, including its aim and procedure.`,
+ `Explain the concept of ${concept.toLowerCase()} in relation to the ${m.short} in your class practical.`,
+ `Compare and contrast the research methodology of the ${m.short} used in your class practical with the research methodology of ${o.noun}.`,
+ `Design ${o.noun} to investigate the same topic you investigated in your class practical.`
  ][q-1];
- return {section:'P2A',marks:[4,4,6,6][q-1],label:`Class practical · Question ${q}`,stem,concept:q===2?concept:undefined,method:methodID,layers:[['method',methodID],...(q===2?[['concept',concept]]:[])],tip:['State the aim, procedure and methodological choices from a class practical you completed.','Define the concept in methodological terms; use real details of the practical to demonstrate how it applies.','Address similarities and differences in methods, and use precise methodological terminology.','Specify a feasible setting, sample, procedures, measurements and relevant ethical precautions.'][q-1]};
+ return {section:'P2A',marks:[4,4,6,6][q-1],label:`Class practical · Question ${q}`,stem,concept:q===2?concept:undefined,method:methodID,other:q>=3?o.id:undefined,layers:[['method',methodID],...(q===2?[['concept',concept]]:[]),...(q>=3?[['method',o.id]]:[])],tip:['State the aim, then the sample and the steps in order, in method vocabulary.','Say what the concept means in research, then show two or three exact places it appears in your practical.','Give similarities and differences between the two methods. Comments that fit every method, such as general ethics, earn little.','Keep the topic. State an aim, sample and sampling, procedure, how data is recorded and analysed, and one control for bias.'][q-1]};
 }
+/* Paper 2A frame: what the paper can and cannot vary, and the notes that cover every version. */
+const P2A_METHOD_NOTES={
+ 'Experiment':['Independent variable: the conditions, exactly as run','Dependent variable: how it was operationalised and scored','Design (independent samples or repeated measures) and how people were allocated','Controls: what was kept the same, and one variable you could not control'],
+ 'Survey / questionnaire':['Question types (closed, rating scale, open) and number of items','Two example items, word for word','How it was distributed and how answers were scored','How you kept wording neutral and answers anonymous'],
+ 'Interview / focus group':['Type: structured, semi-structured or focus group, and why','The interview schedule, with two example questions','Setting, length, and how it was recorded and transcribed','How themes were found, and how researcher influence was limited'],
+ 'Observation':['Type: naturalistic or controlled, overt or covert, participant or non-participant','Behaviour categories or checklist, with definitions','How behaviour was sampled (time or event) and recorded','Number of observers and how you checked agreement between them']
+};
+const P2A_CONCEPT_NOTES={
+ Bias:'Sampling, researcher or observer expectations, demand characteristics, social desirability.',
+ Causality:'Was anything manipulated? Which controls and confounds decide whether you can claim cause?',
+ Change:'Did you capture change (before and after, or over time) or only a snapshot?',
+ Measurement:'How the behaviour was operationalised, and how valid and reliable that measure was.',
+ Perspective:'Whose view the data holds (participant or researcher) and which approach shaped the aim.',
+ Responsibility:'Consent, right to withdraw, anonymity, debriefing, data handling, protection from harm.'
+};
+const P2A_NEED=[
+ ['Your practical record','Aim, method type, sample and sampling, procedure in order. Nothing else is asked for.'],
+ ['One concept link','What the concept means in research, plus two or three exact places it shows in your practical.'],
+ ['One method pair','Similarities and differences between the two methods. This can be answered about the methods in general.'],
+ ['One redesign','Same topic, new method: aim, sample, procedure, data, one control for bias.']
+];
+function p2aFrameHTML(methodID,q){
+ const m=methodBy(methodID)||METHOD_OPTIONS[0];
+ const dials=[
+  ['Which practical','4',METHOD_OPTIONS.map(x=>`<span class="frame-chip ${x.id===m.id?'on':''}">${esc(x.id)}<small>${esc(x.context)}</small></span>`).join('')],
+  ['Q2 · concept','6',CONCEPTS.map(c=>`<span class="frame-chip">${esc(c)}</span>`).join('')],
+  ['Q3 · compared with','3',otherMethods(m.id).map(x=>`<span class="frame-chip">${esc(x.id)}</span>`).join('')],
+  ['Q4 · redesigned as','3',otherMethods(m.id).map(x=>`<span class="frame-chip">${esc(x.id)}</span>`).join('')]
+ ];
+ const li=a=>a.map(t=>`<li>${t}</li>`).join('');
+ return `<section class="frame" aria-label="What Paper 2A can ask">
+ <header class="frame-head"><div><span class="micro-label">THE FRAME</span><h3>What Paper 2A can and cannot ask</h3></div>
+  <p class="frame-now"><b>This question (Q${q}) needs:</b> ${esc(P2A_NEED[q-1][0])}. ${esc(P2A_NEED[q-1][1])}</p></header>
+ <div class="frame-grid">
+  <div class="frame-col">
+   <h4>Locked every year</h4>
+   <ul class="frame-list">${li([
+    'Four compulsory questions, always in this order: <b>describe</b> [4], <b>explain a concept</b> [4], <b>compare and contrast</b> [6], <b>design</b> [6].',
+    'All four are about <b>one</b> practical. The method does not change between questions.',
+    'The <b>paper names the practical</b>. You do not choose, so all four must be ready.',
+    'Q1 always asks for the same three things: how you used the method, its aim, its procedure.',
+    'Q4 always keeps <b>your topic</b> and swaps the method.'])}</ul>
+   <h4>The only dials</h4>
+   <div class="frame-dials">${dials.map(([name,n,chips])=>`<div class="frame-dial"><div class="frame-dial-top"><span>${name}</span><b>${n}</b></div><div class="frame-chips">${chips}</div></div>`).join('')}</div>
+   <p class="frame-sum"><b>4 × 6 × 3 × 3 = 216 possible papers.</b> Q3 and Q4 can name different methods.</p>
+  </div>
+  <div class="frame-col">
+   <h4>So the whole section is covered by</h4>
+   <div class="frame-cover">
+    <div><b>4</b><span>practical records<small>one per practical (Q1)</small></span></div>
+    <div><b>24</b><span>concept links<small>six per practical (Q2)</small></span></div>
+    <div><b>6</b><span>method pairs<small>each pair works both ways (Q3)</small></span></div>
+    <div><b>12</b><span>redesigns<small>three per topic (Q4)</small></span></div>
+   </div>
+   <h4>Notes for your ${esc(m.short)} practical</h4>
+   <ul class="frame-list tick">${li(['Topic and context ('+esc(m.context)+'), and the aim in one sentence','Sample: who, how many, how chosen and why','Procedure as numbered steps, with materials and timings','Ethics you actually applied','One line on what you found, and two limitations',...P2A_METHOD_NOTES[m.id].map(esc)])}</ul>
+  </div>
+  <div class="frame-col">
+   <h4>Six concept links (Q2)</h4>
+   <dl class="frame-concepts">${CONCEPTS.map(c=>`<div><dt>${c}</dt><dd>${esc(P2A_CONCEPT_NOTES[c])}</dd></div>`).join('')}</dl>
+   <h4>Grey areas</h4>
+   <ul class="frame-list">${li([
+    '<b>Findings</b> are not asked for in Q1, and no question asks you to analyse data. Keep one line of results anyway: causality, change and measurement answers lean on it.',
+    '<b>Q3</b> does not have to mention your own practical. Compare how the methods work: data type, control, researcher role, sample, typical biases.',
+    '<b>Q4</b>: an aim is not on the markscheme but makes the procedure clear. It may differ slightly from your Q1 aim.',
+    'About 40 to 45 minutes for all four answers. Roughly 150 to 300 words each is realistic.'])}</ul>
+  </div>
+ </div>
+ <p class="frame-source">Built from the IB specimen paper wording and published teacher guidance on it. The IB has not ruled out other wordings, so treat this as the expected frame, not a guarantee. Question stems here are original practice, not IB material.</p>
+</section>`;
+}
+window.p2aFrameHTML=p2aFrameHTML;
 function makeP2B(studyId,variant=0){
  const s=eligibleStudies().find(x=>x.id===studyId);if(!s)return null;
  const taught=activeConcepts();let cs=(s.concepts||CONCEPTS).filter(c=>taught.includes(c));
@@ -1588,9 +1710,9 @@ function assessmentModel(q){
   const n=Number((q.label||'').match(/Question (\d)/)?.[1] || S.practicalQ || 1);
   const practical=short(q.method||'class practical');
   const data={
-   1:{band:'3–4 / 4',criteria:['Detailed, accurate account of the method used in your actual practical.','Use methodological vocabulary correctly.'],blocks:[your('RECORD','Your practical','Aim + procedure'),use('METHOD',practical,'Accurate terminology')],reminder:'Revise what you actually did, not an invented practical.'},
+   1:{band:'3–4 / 4',criteria:['Detailed, accurate account of the method used in your actual practical.','Use methodological vocabulary correctly.'],blocks:[your('RECORD','Your practical','Aim + sample + procedure'),use('METHOD',practical,'Accurate terminology')],reminder:'Revise what you actually did, not an invented practical.'},
    2:{band:'3–4 / 4',criteria:[`Well-developed understanding of ${concept.toLowerCase()}.`,'Clear, detailed links to your own practical.'],blocks:[your('CONCEPT',concept,'Understand it'),your('RECORD','Your practical','Specific design details'),use('LINK','Concept in practice','Explain where it appears')],reminder:'Simply naming a bias or concept is insufficient.'},
-   3:{band:'5–6 / 6',criteria:['Detailed similarities AND differences between the two methods.','Effective use of research-method terminology.'],blocks:[your('METHOD 1',practical,'Know how it works'),your('METHOD 2','Comparison method','Know how it works'),use('COMPARE','Similarities + differences','Explain both')],reminder:'Do not list only differences.'},
+   3:{band:'5–6 / 6',criteria:['Detailed similarities AND differences between the two methods.','Effective use of research-method terminology.'],blocks:[your('METHOD 1',practical,'Know how it works'),your('METHOD 2',short(q.other||'Comparison method'),'Know how it works'),use('COMPARE','Similarities + differences','Explain both')],reminder:'Do not list only differences. General ethics that fit every method earn little.'},
    4:{band:'5–6 / 6',criteria:['A coherent, accurate research procedure that addresses the question.','Effective methodological terminology and appropriate design choices.'],blocks:[your('KNOW','Research method','Sampling + procedures'),use('DESIGN','New study plan','Apply it to the topic')],reminder:'A plan needs workable procedural detail, not only an aim.'}
   };Object.assign(result,data[n]||data[1]);
  }else if(q.section==='P2B'){
@@ -1662,9 +1784,12 @@ function renderVariations(q){
     ['area','Same concept · new area',makeP1C(nextArea,S.concept,S.context,S.variant)?.stem]];
  }else if(sec==='P2A'){
   const nextQ=S.practicalQ%4+1;
-  const nextMethod=nextValue(enabledMethods().map(m=>m.id),S.focus);
-  examples=[['task','Same practical · different skill',makeP2A(S.focus,nextQ,S.concept)?.stem],
-   ['topic','Different method · same task',makeP2A(nextMethod,S.practicalQ,S.concept)?.stem]];
+  const nextMethod=nextValue(METHOD_OPTIONS.map(m=>m.id),S.focus);
+  const nextOther=nextValue(otherMethods(S.focus).map(m=>m.id),S.other);
+  examples=[['task','Same practical · next task',makeP2A(S.focus,nextQ,S.concept,S.other)?.stem],
+   ['topic','Different practical · same task',makeP2A(nextMethod,S.practicalQ,S.concept,S.other)?.stem]];
+  if(S.practicalQ===2)examples.push(['lens','Same task · different concept',makeP2A(S.focus,2,nextValue(CONCEPTS,S.concept))?.stem]);
+  if(S.practicalQ>=3)examples.push(['other','Same task · different other method',makeP2A(S.focus,S.practicalQ,S.concept,nextOther)?.stem]);
  }else if(sec==='P2B'){
   const st=nextValue(eligibleStudies().map(x=>x.id),S.focus);
   examples=[['wording','Same study · new instruction',makeP2B(S.focus,S.variant+1)?.stem],
@@ -1683,7 +1808,8 @@ function applyVariation(action){
   const arr=currentOptions(sec).map(x=>x.value);
   S.focus=nextValue(arr,S.focus);S.scenario='';
  }
- if(action==='lens')S.concept=nextValue(activeConcepts(),S.concept);
+ if(action==='lens')S.concept=nextValue(sec==='P2A'?CONCEPTS:activeConcepts(),S.concept);
+ if(action==='other')S.other=nextValue(otherMethods(S.focus).map(m=>m.id),S.other);
  if(action==='area')S.focus=nextValue(activeAreas(S.context).map(x=>x.name),S.focus);
  if(action==='scenario'){
   const arr=eligibleScenarios(S.context).filter(x=>x.content===S.focus).map(x=>x.id);
@@ -1707,7 +1833,7 @@ function eligiblePool(sec){
  if(sec==='P1A')return activeContent().map(x=>x.name);
  if(sec==='P1B')return eligibleScenarios();
  if(sec==='P1C')return activeAreas();
- if(sec==='P2A')return hasMethods()?enabledMethods():[];
+ if(sec==='P2A')return METHOD_OPTIONS.flatMap(m=>[1,2,3,4].map(q=>({id:m.id,q})));
  if(sec==='P2B')return activeConcepts().length>=4?eligibleStudies():[];
  if(sec==='P3')return eligibleP3();
  return [];
@@ -1716,7 +1842,7 @@ function produce(sec,selected){
  if(sec==='P1A')return makeP1A(selected,Math.floor(Math.random()*(content.p1a[selected]?.length||4)));
  if(sec==='P1B')return makeP1B(selected,Math.floor(Math.random()*2));
  if(sec==='P1C')return makeP1C(selected.name,choice(activeConcepts()),CONTEXTS[selected.unit],Math.floor(Math.random()*4));
- if(sec==='P2A')return makeP2A(selected.id,Math.floor(Math.random()*4)+1,choice(activeConcepts())||'Bias');
+ if(sec==='P2A')return makeP2A(selected.id,selected.q,choice(CONCEPTS));
  if(sec==='P2B')return makeP2B(selected.id,Math.floor(Math.random()*2));
  if(sec==='P3')return makeP3(selected.id);
 }
@@ -1790,11 +1916,10 @@ function buildPaper1(){
  return {questions:out,note:'Paper 1 structure: answer both A, both B, and choose ONE of the two Section C options. Maximum attempted mark = 35; 50 marks of choices are displayed.'};
 }
 function buildPaper2(){
- if(!hasMethods())return {questions:[],error:'Paper 2A needs an actual class practical. Enable Research toolkit and the completed practical(s) under Practicals / HL when ready.'};
  if(activeConcepts().length<4)return {questions:[],error:'Select Foundations and at least four concepts for Paper 2B.'};
  const studies=eligibleStudies();if(!studies.length)return {questions:[],error:'Select a content unit for the Paper 2B unseen study.'};
  const m=choice(enabledMethods()),other=choice(studies);
- return {questions:[1,2,3,4].map(q=>makeP2A(m.id,q,choice(activeConcepts()))).concat(makeP2B(other.id)),note:'Paper 2 structure: 4 practical questions and 1 unseen-study discussion. Students must provide their real class-practical details.'};
+ return {questions:[1,2,3,4].map(q=>makeP2A(m.id,q,choice(CONCEPTS))).concat(makeP2B(other.id)),note:'Paper 2 structure: four questions on one named class practical (4 + 4 + 6 + 6), then one unseen-study discussion. Use your real practical details.'};
 }
 function buildPaper3(){
  if(!eligibleP3().length)return {questions:[],error:'Enable Practicals / HL to select an HL extension before assembling Paper 3.'};
@@ -1873,14 +1998,15 @@ const REELS={
   {kind:'stack',d:5.5,tag:'ASSEMBLE THE ESSAY RECIPE',parts:[['context','LEARNING AND COGNITION','Context'],['content','OPERANT CONDITIONING','Area'],['concept','RESPONSIBILITY','Concept'],['fixed','DISCUSS / 15','Demand']],caption:'Concept + context + syllabus area: the critical argument changes with the lens.'},
   {kind:'question',d:6,tag:'ORIGINAL PRACTICE',question:'In the context of <span class="q-context">learning and cognition</span>, discuss the <span class="q-concept">responsibility</span> of psychologists when applying <span class="q-content">operant conditioning</span> to change behaviour.',marks:'[15]',caption:'Explain the content, analyse the concept and reach a reasoned conclusion.'}
  ]},
- P2A:{label:'PAPER 2A / PRACTICAL',marks:'20 MARKS',notes:'Make one page per practical: aim, method, procedure, sampling, ethics and improvements.',
+ P2A:{label:'PAPER 2A / PRACTICAL',marks:'20 MARKS',notes:'Four practical records, six concept links for each, six method comparisons and three redesigns of each topic.',
  beats:[
-  {kind:'hook',d:3.5,kicker:'THE RECIPE',title:'Your research. <span class="scene-accent">Four tasks.</span>',lede:'The starting point is a practical you actually completed.',caption:'Paper 2A tests how research was done, not a memorised textbook study.'},
-  {kind:'choices',d:5.5,tag:'FOUR PRACTICAL METHODS',options:['Experiment','Observation','Survey / questionnaire','Interview / focus group'],picked:[0],cols:2,caption:'All four practical types are part of the course; questions refer to class practicals.'},
-  {kind:'choices',d:5.5,tag:'QUESTION 2 LINKS TO A CONCEPT',options:concepts,picked:[0],cols:3,caption:'A concept connects directly to methodological choices in the practical.'},
-  {kind:'source',d:4.5,tag:'FOUR COMPULSORY DEMANDS',source:'1. Describe [4]   2. Explain a concept [4]   3. Compare methods [6]   4. Design a method [6]',caption:'The question sequence checks understanding, application, comparison and design.'},
-  {kind:'stack',d:5.5,tag:'ASSEMBLE THE PRACTICAL SECTION',parts:[['method','YOUR EXPERIMENT','Practical'],['concept','BIAS','Concept (Q2)'],['method','METHOD COMPARISON','Research'],['fixed','FOUR TASKS','4+4+6+6']],caption:'The research decisions matter more than the topic of the practical.'},
-  {kind:'question',d:6,tag:'ORIGINAL PRACTICE · QUESTION 2',question:'Explain how the concept of <span class="q-concept">bias</span> could affect the conclusions drawn from your <span class="q-method">class practical</span>.',marks:'[4]',caption:'Connect the concept to your real procedure—not to a hypothetical experiment.'}
+  {kind:'hook',d:4,kicker:'THE RECIPE',title:'One practical. <span class="scene-accent">Four fixed tasks.</span>',lede:'The paper names the method. You supply what you actually did.',caption:'Paper 2A is the most predictable section of the exam: the four tasks never change.'},
+  {kind:'choices',d:6,tag:'THE PAPER PICKS ONE PRACTICAL',options:['Experiment · Learning and cognition','Survey or questionnaire · Human relationships','Interview or focus group · Health and well-being','Observation · Human development'],picked:[0],cols:2,caption:'You do not choose, so prepare all four. All four questions then stay on that one practical.'},
+  {kind:'source',d:5.5,tag:'QUESTION 1 · NEVER CHANGES',source:'Describe how you used the method in your class practical, including its aim and procedure. [4]',caption:'Aim, sample and the steps in order. Results are not asked for here.'},
+  {kind:'choices',d:6,tag:'QUESTION 2 · ONE OF SIX CONCEPTS',options:concepts,picked:[3],cols:3,caption:'Any of the six can be named. Prepare one link per concept for each practical: 24 links in all.'},
+  {kind:'choices',d:6.5,tag:'QUESTIONS 3 AND 4 · ONE OF THE OTHER PRACTICAL METHODS',options:['Survey or questionnaire','Interview or focus group','Observation'],picked:[0],cols:3,caption:'Q3 compares your method with another. Q4 redesigns your topic with another. The two can differ.'},
+  {kind:'stack',d:6,tag:'ASSEMBLE THE PRACTICAL SECTION',parts:[['method','EXPERIMENT','Named practical'],['concept','MEASUREMENT','Q2 concept'],['method','SURVEY','Q3 compare'],['method','INTERVIEW','Q4 design']],caption:'4 practicals × 6 concepts × 3 × 3 = 216 possible papers, all built from the same small set of notes.'},
+  {kind:'question',d:6.5,tag:'ORIGINAL PRACTICE · QUESTION 4',question:'Design <span class="q-method">an interview or focus group</span> to investigate the same topic you investigated in your <span class="q-method">class practical</span>.',marks:'[6]',caption:'Keep your topic. State an aim, sample, procedure and how the data is recorded and analysed.'}
  ]},
  P2B:{label:'PAPER 2B / RESEARCH',marks:'15 MARKS',notes:'For all six concepts: practise spotting evidence in methods, findings and conclusions.',
  beats:[
@@ -2007,18 +2133,20 @@ if(window.QuestionBlockVisualizer){try{const THREE=await import('https://cdn.jsd
  P1A:{title:'Paper 1A · Content',marks:'4 marks',blocks:[['prepare','Explain the term'],['prepare','Your explained example']],tip:'Prepare an explanation and one example. An explained hypothetical example can work.'},
  P1B:{title:'Paper 1B · Application',marks:'6 marks',blocks:[['prepare','Know the mechanism'],['given','Unseen situation'],['apply','Connect to details']],tip:'You bring the explanation. The examiner supplies the example.'},
  P1C:{title:'Paper 1C · Concept essay',marks:'15 marks',blocks:[['prepare','Explanation + evidence'],['apply','Concept connection'],['apply','Evaluation + conclusion']],tip:'Your prepared evidence becomes part of a critical argument.'},
- P2A:{title:'Paper 2A · Practical',marks:'4 + 4 + 6 + 6',blocks:[['prepare','Your practical record'],['prepare','Method knowledge'],['apply','Analyse or design']],tip:'Record exactly what you did: aim, participants, procedure and ethical decisions.'},
+ P2A:{title:'Paper 2A · Practical',marks:'4 + 4 + 6 + 6',blocks:[['prepare','Your practical record'],['prepare','Method knowledge'],['apply','Analyse or design']],tip:'The paper names the practical and the four tasks never change. Prepare the notes below for each of your four practicals.',frame:true},
  P2B:{title:'Paper 2B · Unseen study',marks:'15 marks',blocks:[['prepare','Concept knowledge'],['given','Unseen study'],['apply','Analyse ≥2 concepts']],tip:'The research example is provided. Use its method and findings to evaluate.'},
  P3:{title:'HL Paper 3 · Sources',marks:'30 marks',blocks:[['prepare','Data and HL toolkit'],['given','Source booklet'],['apply','Interpret + synthesise']],tip:'Analyse source evidence, research quality and competing interpretations.'}
  };
+ let frameMethod='Experiment',current='P1A';
  function render(which){
-  const d=maps[which]||maps.P1A;
+  current=which;const d=maps[which]||maps.P1A;
   document.querySelectorAll('[data-map]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.map===which)));
   const bits=d.blocks.map((b,i)=>`<div class="route-piece ${b[0]}"><span>${b[0]==='prepare'?'YOUR NOTES':b[0]==='given'?'GIVEN':'IN THE EXAM'}</span><strong>${b[1]}</strong></div>${i<d.blocks.length-1?'<span class="route-plus" aria-hidden="true">+</span>':''}`).join('');
-  document.querySelector('#notesRoute').innerHTML=`<div class="route-top"><strong>${d.title}</strong><span>${d.marks}</span></div><div class="route-pieces">${bits}</div><p class="route-tip">${d.tip}</p>`;
+  document.querySelector('#notesRoute').innerHTML=`<div class="route-top"><strong>${d.title}</strong><span>${d.marks}</span></div><div class="route-pieces">${bits}</div><p class="route-tip">${d.tip}</p>${d.frame&&window.p2aFrameHTML?`<div class="frame-switch" role="group" aria-label="Choose a practical">${['Experiment','Survey / questionnaire','Interview / focus group','Observation'].map(m=>`<button type="button" class="map-tab" data-frame-method="${m}" aria-pressed="${m===frameMethod}">${m}</button>`).join('')}</div>`+window.p2aFrameHTML(frameMethod,1):''}`;
  }
  document.addEventListener('click',e=>{
   const map=e.target.closest('[data-map]');if(map){render(map.dataset.map);return;}
+  const fm=e.target.closest('[data-frame-method]');if(fm){frameMethod=fm.dataset.frameMethod;render(current);return;}
   const go=e.target.closest('[data-go-tab]');if(go){document.querySelector('.tab-button[data-tab="'+go.dataset.goTab+'"]')?.click();return;}
   if(e.target.closest('#copyNoteOutline')){
    const b=e.target.closest('#copyNoteOutline');
