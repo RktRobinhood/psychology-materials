@@ -987,51 +987,57 @@ html[data-theme="dark"] #courseScope #fineTuneScope .fine-content{
 }
 @media print{#courseScope #fineTuneScope .fine-content{display:none!important;}}
 
-/* The frame: what a section can and cannot ask */
-.frame{margin:18px 0 0;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px 24px 16px}
-.frame-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:6px}
-.frame-head h3{margin:3px 0 0;font-size:1.22rem;letter-spacing:-.025em;color:var(--ink)}
-.frame .micro-label{color:var(--primary)}
-.frame-now{margin:0;font-size:.84rem;line-height:1.45;max-width:560px;background:var(--pale);border-left:3px solid var(--primary);border-radius:5px;padding:8px 12px;color:var(--ink)}
-.frame-grid{display:grid;grid-template-columns:1fr;gap:4px 28px}
+/* The frame: what a section can and cannot ask.
+   One surface, no boxes inside it; lists are ruled rows; 8px spacing scale; labels in sentence case. */
+.frame{margin:32px 0 0;background:var(--paper);color:var(--ink);border-radius:12px;padding:32px}
+.frame-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 32px;flex-wrap:wrap}
+.frame-head h3{margin:0;font-size:1.5rem;font-weight:500;letter-spacing:-.03em;line-height:1.2;color:var(--ink)}
+.frame-lead{margin:0;font-size:.9375rem;color:var(--muted);max-width:62ch}
+.frame-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:32px 0}
+.frame-stats b{display:block;font-size:2.5rem;font-weight:500;letter-spacing:-.045em;line-height:1;color:var(--ink)}
+.frame-stats span{display:block;margin-top:8px;font-size:.8125rem;color:var(--muted)}
+.frame-grid{display:grid;grid-template-columns:1fr;gap:32px 48px}
 .frame-col{min-width:0}
-.frame h4{margin:15px 0 8px;font-size:.7rem;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
-.frame-list{margin:0;padding-left:18px;font-size:.86rem;line-height:1.45;color:var(--ink)}
-.frame-list li{margin:0 0 6px}
-.frame-list.tick{list-style:none;padding-left:0}
-.frame-list.tick li{position:relative;padding-left:22px}
-.frame-list.tick li:before{content:'';position:absolute;left:1px;top:.28em;width:11px;height:11px;border:1.5px solid var(--muted);border-radius:3px}
-.frame-dial{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:7px;background:var(--canvas)}
-.frame-dial-top{display:flex;justify-content:space-between;align-items:baseline;font-size:.78rem;font-weight:700;color:var(--ink);margin-bottom:6px}
-.frame-dial-top b{font-size:1rem;color:var(--primary)}
-.frame-chips{display:flex;flex-wrap:wrap;gap:5px}
-.frame-chip{font-size:.73rem;line-height:1.25;border:1px solid var(--line);border-radius:6px;padding:3px 7px;background:var(--paper);color:var(--ink)}
-.frame-chip small{display:block;font-size:.64rem;color:var(--muted)}
-.frame-chip.on{border-color:var(--primary);background:var(--pale);font-weight:700}
-.frame-sum{font-size:.82rem;margin:9px 0 0;color:var(--ink);font-weight:650}
-.frame-wordings{display:grid;gap:6px}
-.frame-wording{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;font:inherit;font-size:.86rem;line-height:1.45;color:var(--ink);background:var(--canvas);border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-height:40px}
+.frame h4{margin:0 0 12px;font-size:.8125rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)}
+.frame-col h4:not(:first-child){margin-top:24px}
+.frame-list{margin:0;padding:0;list-style:none;font-size:.9375rem;line-height:1.5;color:var(--ink)}
+.frame-list li{padding:8px 0;border-top:1px solid var(--line)}
+.frame-list li:first-child{border-top:0;padding-top:0}
+.frame-text,.frame-note{margin:0;font-size:.9375rem;line-height:1.5;color:var(--ink)}
+.frame-note{margin-top:16px;font-size:.8125rem;color:var(--muted)}
+.frame-dials{margin:0;font-size:.875rem;line-height:1.5}
+.frame-dials div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;padding:8px 0;border-top:1px solid var(--line)}
+.frame-dials div:first-child{border-top:0;padding-top:0}
+.frame-dials dt{color:var(--muted);font-size:.8125rem;padding-top:1px}
+.frame-dials dd{margin:0;display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--muted)}
+.frame-dials dd .on{color:var(--ink);font-weight:500;box-shadow:inset 0 -2px 0 var(--primary)}
+.frame-wordings{display:grid}
+.frame-wording{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:baseline;text-align:left;width:100%;font:inherit;font-size:.9375rem;line-height:1.5;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;min-height:44px}
+.frame-wording:first-child{border-top:0;padding-top:0}
 button.frame-wording{cursor:pointer}
-button.frame-wording:hover{border-color:var(--primary)}
-.frame-wording.on{border-color:var(--primary);background:var(--pale)}
-.frame-wording-n{flex:none;font-size:.68rem;font-weight:800;color:var(--muted);padding-top:.2em}
-.frame .key-term{font-weight:750;border-bottom:2px solid currentColor;padding-bottom:1px}
-.frame .key-term.content{color:var(--content)}.frame .key-term.context{color:var(--context)}.frame .key-term.concept{color:var(--concept)}.frame .key-term.method{color:var(--method)}
-.frame-key{font-size:.76rem;line-height:1.45;color:var(--muted);margin:8px 0 10px}
-.frame-cover{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.frame-cover>div{display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--canvas)}
-.frame-cover b{font-size:1.45rem;letter-spacing:-.03em;color:var(--primary);min-width:30px}
-.frame-cover span{font-size:.8rem;font-weight:700;line-height:1.25;color:var(--ink)}
-.frame-cover small{display:block;font-weight:500;font-size:.69rem;color:var(--muted)}
-.frame-concepts{margin:0;font-size:.83rem;line-height:1.4}
-.frame-concepts div{padding:5px 0;border-bottom:1px solid var(--line)}
-.frame-concepts dt{font-weight:750;color:var(--concept);display:inline}
-.frame-concepts dt:after{content:': '}
-.frame-concepts dd{display:inline;margin:0;color:var(--ink)}
-.frame-source{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:.72rem;color:var(--muted);line-height:1.45}
-.frame-switch{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
-@media(min-width:1000px){.frame-grid{grid-template-columns:1fr 1fr 1fr}}
-@media(max-width:690px){.frame{padding:15px 14px 12px}.frame-head h3{font-size:1.08rem}}
+button.frame-wording:hover .frame-wording-n{color:var(--primary)}
+button.frame-wording:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.frame-wording-n{font-size:.8125rem;color:var(--muted)}
+.frame-wording.on .frame-wording-n{color:var(--primary);font-weight:500}
+.frame-wording:not(.on){color:var(--muted)}
+.frame .key-term{font-weight:500;color:inherit;background:none;border:0;padding:0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.frame .key-term.content{text-decoration-color:var(--content)}.frame .key-term.context{text-decoration-color:var(--context)}.frame .key-term.concept{text-decoration-color:var(--concept)}.frame .key-term.method{text-decoration-color:var(--method)}
+.frame-more{margin-top:16px;font-size:.875rem}
+.frame-more summary{cursor:pointer;color:var(--primary);font-size:.8125rem;font-weight:500;min-height:32px;display:flex;align-items:center;list-style:none}
+.frame-more summary::-webkit-details-marker{display:none}
+.frame-more summary:after{content:'+';margin-left:8px}
+.frame-more[open] summary:after{content:'−'}
+.frame-more dl{margin:8px 0 0}
+.frame-more dl div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;padding:8px 0;border-top:1px solid var(--line)}
+.frame-more dt{color:var(--ink);font-weight:500}
+.frame-more dd{margin:0;color:var(--muted)}
+.frame-more .frame-list{margin-top:8px;font-size:.875rem;color:var(--muted)}
+.frame-source{margin:32px 0 0;font-size:.8125rem;color:var(--muted);line-height:1.5}
+.frame-switch{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+.frame-switch+.frame-switch{margin-top:8px}
+@media(min-width:700px){.frame-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:48px}}
+@media(min-width:1000px){.frame-grid{grid-template-columns:1fr 1.15fr 1fr}}
+@media(max-width:690px){.frame{padding:24px 16px;margin-top:24px}.frame-stats b{font-size:2rem}.frame-dials div,.frame-more dl div{grid-template-columns:96px minmax(0,1fr);gap:12px}}
 @media print{.frame{display:none}}
 </style>
 </head>
@@ -1567,25 +1573,38 @@ function makeP2A(methodID,q=1,concept='Bias',otherID='',variant=0){
  return {section:'P2A',marks:[4,4,6,6][q-1],label:`Class practical · Question ${q}`,stem,concept:q===2?concept:undefined,method:methodID,other:q>=3?o.id:undefined,locks:[['method',m.short],...(q>=3?[['method',o.short]]:[]),['method','class practical']],layers:[['method',methodID],...(q===2?[['concept',concept]]:[]),...(q>=3?[['method',o.id]]:[])],tip:['State the aim, then the sample and the steps in order, in method vocabulary.','Say what the concept means in research, then show two or three exact places it appears in your practical.','Give similarities and differences between the two methods. Comments that fit every method, such as general ethics, earn little.','Keep the topic. State an aim, sample and sampling, procedure, how data is recorded and analysed, and one control for bias.'][q-1]};
 }
 /* Paper 2A frame: what the paper can and cannot vary, and the notes that cover every version. */
+const P2A_COMMON_NOTES=['Aim, in one sentence','Sample: who, how many, how chosen','Procedure, step by step','Ethics you applied','One finding, two limitations'];
 const P2A_METHOD_NOTES={
- 'Experiment':['Independent variable: the conditions, exactly as run','Dependent variable: how it was operationalised and scored','Design (independent samples or repeated measures) and how people were allocated','Controls: what was kept the same, and one variable you could not control'],
- 'Survey / questionnaire':['Question types (closed, rating scale, open) and number of items','Two example items, word for word','How it was distributed and how answers were scored','How you kept wording neutral and answers anonymous'],
- 'Interview / focus group':['Type: structured, semi-structured or focus group, and why','The interview schedule, with two example questions','Setting, length, and how it was recorded and transcribed','How themes were found, and how researcher influence was limited'],
- 'Observation':['Type: naturalistic or controlled, overt or covert, participant or non-participant','Behaviour categories or checklist, with definitions','How behaviour was sampled (time or event) and recorded','Number of observers and how you checked agreement between them']
+ 'Experiment':['IV: the conditions','DV: how it was scored','Design and allocation','Controls, and one you lacked'],
+ 'Survey / questionnaire':['Question types and number of items','Two items, word for word','Distribution and scoring','Neutral wording, anonymity'],
+ 'Interview / focus group':['Type, and why','Schedule, with two questions','Setting, length, recording','How themes were found'],
+ 'Observation':['Type: setting, overt or covert, role','Behaviour categories, defined','Time or event sampling','Observers and agreement check']
 };
 const P2A_CONCEPT_NOTES={
- Bias:'Sampling, researcher or observer expectations, demand characteristics, social desirability.',
- Causality:'Was anything manipulated? Which controls and confounds decide whether you can claim cause?',
- Change:'Did you capture change (before and after, or over time) or only a snapshot?',
- Measurement:'How the behaviour was operationalised, and how valid and reliable that measure was.',
- Perspective:'Whose view the data holds (participant or researcher) and which approach shaped the aim.',
- Responsibility:'Consent, right to withdraw, anonymity, debriefing, data handling, protection from harm.'
+ Bias:'Sampling, expectations, demand characteristics.',
+ Causality:'Was anything manipulated? Which confounds?',
+ Change:'Before and after, or one snapshot?',
+ Measurement:'How was it operationalised? Valid, reliable?',
+ Perspective:'Whose view does the data hold?',
+ Responsibility:'Consent, withdrawal, anonymity, debrief.'
 };
-const P2A_NEED=[
- ['Your practical record','Aim, method type, sample and sampling, procedure in order. Nothing else is asked for.'],
- ['One concept link','What the concept means in research, plus two or three exact places it shows in your practical.'],
- ['One method pair','Similarities and differences between the two methods. This can be answered about the methods in general.'],
- ['One redesign','Same topic, new method: aim, sample, procedure, data, one control for bias.']
+/* Paper 2A: one frame per question, so the panel only shows what the question in front of you can vary. */
+const P2A_Q=[
+ {stats:[['4','marks'],['4','possible practicals'],['3','parts: use, aim, procedure']],
+  fixed:['Always question 1, always describe','Asks for use, aim and procedure','About the practical the paper names'],never:'Results. Evaluation.',
+  fine:['Results are not asked for.','About 150 to 230 words.']},
+ {stats:[['4','marks'],['6','possible concepts'],['24','links to prepare']],
+  fixed:['Always question 2, always explain','One concept, named for you','Linked to your own practical'],never:'Two concepts at once. A concept outside the six.',
+  notes:['What the concept means in research','Two or three places it shows in your practical','What it does to your conclusions'],
+  fine:['Naming the concept is not enough: show where it appears.','Keep one line of findings: causality, change and measurement lean on it.']},
+ {stats:[['6','marks'],['3','possible other methods'],['6','comparisons to prepare']],
+  fixed:['Always question 3, always compare and contrast','Your method against one other','Similarities and differences both count'],never:'Your results. The method you already used.',
+  notesTitle:'Compare on',notes:['Type of data','Control and causality','Role of the researcher','Sample size and reach','Typical biases'],
+  fine:['It can be answered about the methods in general.','Ethics that fit every method earn little.']},
+ {stats:[['6','marks'],['3','possible other methods'],['12','redesigns to prepare']],
+  fixed:['Always question 4, always design','Same topic as your practical','A different method, named for you'],never:'A new topic. The method you already used.',
+  notesTitle:'Your design needs',notes:['Aim (it may shift from Q1)','Sample and sampling','Procedure and materials','How data is recorded and analysed','One control for bias'],
+  fine:['An aim is not marked but makes the procedure clear.','Add an example question or item where the method has them.']}
 ];
 function wordingsFor(q){
  let arr=[];
@@ -1597,83 +1616,71 @@ function wordingsFor(q){
  return arr.filter((x,i,a)=>x&&a.findIndex(y=>y&&y.stem===x.stem)===i);
 }
 const FRAME_INFO={
- P1A:{title:'What Paper 1A can and cannot ask',
-  locked:['Two compulsory questions, <b>4 marks</b> each.','Each one <b>names a content term</b> from the syllabus list. That term is the whole question.','No context, no concept and no unseen material is added.','You bring <b>one example</b> and explain the link. A named study is optional.'],
-  wording:['Reworded, it still names the same term and still wants one example.','The command term can move between <b>describe</b> and <b>explain</b>.','It cannot ask for evaluation, a concept or a context.'],
-  notesTitle:'For every content term, your notes need',
-  notes:['A definition in exact terminology, plus how it works step by step','One example where you can say precisely what links it to the term (for biology, name the part of the brain or body)','Nothing more: a study retold in detail without explaining the term scores low, because the procedure is not what is marked'],
-  grey:['Marks are for knowledge and one explained example, so evaluation earns nothing here.','About 150 words can reach the top band.']},
- P1B:{title:'What Paper 1B can and cannot ask',
-  locked:['Two compulsory questions, <b>6 marks</b> each.','Each one gives a <b>situation you have never seen</b>, set in one of the four contexts.','You explain the situation with syllabus content. The example is supplied, so you do not bring your own.'],
-  wording:['Reworded, the situation and the content that fits it stay the same.','It cannot be answered from memory alone: marks need details from the situation.','It cannot ask for evaluation of a study.'],
-  notesTitle:'Your notes need',
-  notes:['The same explanation of each content term as for Paper 1A','Practice spotting which term a new situation calls for','The habit of quoting details from the situation in every point'],
-  grey:['A question may name the content or leave you to recognise it from the situation. Prepare for both.']},
- P1C:{title:'What Paper 1C can and cannot ask',
-  locked:['Two essay options, <b>answer one</b>, 15 marks.','Every option joins three blocks: a <b>concept</b>, a <b>context</b> and an <b>area of study</b>.','The two options come from different contexts.'],
-  wording:['Reworded, the same three blocks are still there.','The command term can change (discuss, evaluate, to what extent), which changes the shape of the argument, not the knowledge.','It cannot name a specific study you must use.'],
-  notesTitle:'For every area of study, your notes need',
-  notes:['The explanation and evidence you would use','One link to each of the six concepts','A counter-argument and a judgement you can defend'],
-  grey:['Any concept can meet any area of study, so prepare all six links, not your favourite two.']},
- P2A:{title:'What Paper 2A can and cannot ask',
-  wording:['Reworded, each task still names the same practical, the same concept or the same other method.','The four command terms are expected to stay: describe, explain, compare and contrast, design.','It cannot switch to a different practical halfway, and it cannot ask you to design the method you already used.']},
- P2B:{title:'What Paper 2B can and cannot ask',
-  locked:['One compulsory question, <b>15 marks</b>.','An <b>unseen research study</b> is printed on the paper.','You discuss it through <b>two or more</b> of the concepts listed in the question.'],
-  wording:['Reworded, it is still the same study and the same listed concepts.','It cannot ask about a study you revised: everything comes from the text in front of you.','It cannot require a concept that is not in the list.'],
-  notesTitle:'Your notes need',
-  notes:['Each of the six concepts as a research lens, with the questions it asks of any study','Practice applying two concepts to a study you have never seen','A way to end with a judgement about the study'],
-  grey:['The method of the unseen study can be any of those on the course.','You choose which listed concepts to use, so prepare all six and pick your strongest two.']},
- P3:{title:'What HL Paper 3 can and cannot ask',
-  locked:['HL only. Four compulsory questions on one source booklet: <b>3 + 6 + 6 + 15</b> marks.','The booklet belongs to one of the three HL extensions.','The questions move from reading the data to judging a claim with several sources.'],
-  wording:['The sources and the claim change. The four tasks keep their order and marks.'],
-  notesTitle:'Your notes need',
-  notes:['Reading graphs and descriptive statistics, and their limits','What makes findings credible and how credibility can be improved','Your HL extension knowledge for culture, motivation and technology'],
-  grey:[]}
+ P1A:{title:'Paper 1A',stats:[['2','questions'],['4','marks each'],['1','term named'],['1','example from you']],
+  fixed:['Names one content term','No context, concept or source','You supply one example'],never:'Evaluation. A set study.',
+  notes:['Definition in exact terms','How it works, step by step','One example, with the link explained'],
+  fine:['Retelling a study without explaining the term scores low.','About 150 words can reach the top band.']},
+ P1B:{title:'Paper 1B',stats:[['2','questions'],['6','marks each'],['1','unseen situation'],['4','possible contexts']],
+  fixed:['Gives a situation you have not seen','Set in one of four contexts','You apply syllabus content to its details'],never:'Your own example. Study evaluation.',
+  notes:['Each term explained, as for 1A','Practice matching a term to a new situation','Quote the situation in every point'],
+  fine:['The question may name the content or leave you to spot it.']},
+ P1C:{title:'Paper 1C',stats:[['1 of 2','essays'],['15','marks'],['6','concepts'],['4','contexts']],
+  fixed:['Concept + context + area of study','Two options, from different contexts','You answer one'],never:'A named study you must use.',
+  notes:['Explanation and evidence for each area','A link to each of the six concepts','A counter-argument and a judgement'],
+  fine:['Any concept can meet any area.','The command term shapes the argument, not the knowledge.']},
+ P2A:{title:'Paper 2A',stats:[['4','practicals'],['6','concepts'],['3','other methods'],['216','possible papers']],
+  fixed:['One practical, named by the paper','Describe, explain, compare, design: in that order','Q4 keeps your topic and swaps the method'],never:'Results or data analysis. A change of practical. A redesign in the same method.',
+  fine:['Q3 can be answered about the methods in general.','Q4: state an aim, even though it is not marked.','Keep one line of findings for causality, change and measurement.','40 to 45 minutes. About 150 to 300 words an answer.']},
+ P2B:{title:'Paper 2B',stats:[['1','question'],['15','marks'],['1','unseen study'],['2+','concepts used']],
+  fixed:['One unseen study, printed on the paper','A list of concepts to choose from','You use two or more'],never:'A study you revised. A concept off the list.',
+  notes:['Six concepts as research lenses','Practice on unseen studies','A closing judgement'],
+  fine:['The study can use any method on the course.']},
+ P3:{title:'HL Paper 3',stats:[['4','questions'],['30','marks'],['3','extensions'],['1','source booklet']],
+  fixed:['HL only: one source booklet','Four tasks: 3 + 6 + 6 + 15','Ends with a claim to judge'],never:'',
+  notes:['Reading graphs and statistics','What makes findings credible','Culture, motivation, technology'],
+  fine:[]}
 };
 function frameDials(q){
- const chip=(t,on,sub)=>`<span class="frame-chip ${on?'on':''}">${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</span>`;
- const sec=q.section;
- if(sec==='P1A')return {dials:[['Content term',String(activeContent().length),chip(q.content,true)+chip('any other term in your coverage')],['Command term','2',chip('Describe')+chip('Explain')]],sum:'One dial that matters: the term. Every term on the content list is a possible question.'};
- if(sec==='P1B')return {dials:[['Context','4',Object.keys(CONTEXT_NOTE).map(c=>chip(c,c===q.context)).join('')],['Content that fits',String(activeContent().length),chip(q.content,true)+chip('any other term in your coverage')],['The situation','new',chip('Written fresh for each paper')]],sum:'The situation cannot be predicted. The content it calls for can.'};
- if(sec==='P1C')return {dials:[['Concept','6',CONCEPTS.map(c=>chip(c,c===q.concept)).join('')],['Context','4',Object.keys(CONTEXT_NOTE).map(c=>chip(c,c===q.context)).join('')],['Area of study',String(activeAreas().length),chip(q.area,true)+chip('any other area in your coverage')],['Command term','3',chip('Discuss')+chip('Evaluate')+chip('To what extent')]],sum:`6 concepts × ${activeAreas().length} areas in your coverage = ${6*activeAreas().length} essay pairings.`};
- if(sec==='P2A'){const m=methodBy(q.method);return {dials:[['Which practical','4',METHOD_OPTIONS.map(x=>chip(x.id,x.id===m.id,x.context)).join('')],['Q2 · concept','6',CONCEPTS.map(c=>chip(c,c===q.concept)).join('')],['Q3 · compared with','3',otherMethods(m.id).map(x=>chip(x.id,x.id===q.other&&q.marks===6&&/Question 3/.test(q.label))).join('')],['Q4 · redesigned as','3',otherMethods(m.id).map(x=>chip(x.id,x.id===q.other&&/Question 4/.test(q.label))).join('')]],sum:'4 × 6 × 3 × 3 = 216 possible papers. Q3 and Q4 can name different methods.'};}
- if(sec==='P2B')return {dials:[['The study','new',chip('Written fresh for each paper')],['Concepts listed','from 6',CONCEPTS.map(c=>chip(c,(q.concepts||[]).includes(c))).join('')]],sum:'You cannot prepare the study. You can prepare all six lenses.'};
- return {dials:[['HL extension','3',['Culture','Motivation','Technology'].map(t=>chip(t,t===q.packet?.theme)).join('')],['The sources','new',chip('Written fresh for each paper')]],sum:''};
+ const sec=q.section,v=(arr,on)=>arr.map(t=>`<span class="${t===on?'on':''}">${esc(t)}</span>`).join('');
+ const ctx=Object.keys(CONTEXT_NOTE),n3=/Question 3/.test(q.label||''),n4=/Question 4/.test(q.label||'');
+ if(sec==='P1A')return [['Content term',v([q.content,`${activeContent().length-1} more in your coverage`],q.content)],['Command term',v(['Describe','Explain'])]];
+ if(sec==='P1B')return [['Context',v(ctx,q.context)],['Content',v([q.content,`${activeContent().length-1} more`],q.content)],['Situation',v(['New on every paper'])]];
+ if(sec==='P1C')return [['Concept',v(CONCEPTS,q.concept)],['Context',v(ctx,q.context)],['Area of study',v([q.area,`${activeAreas().length-1} more`],q.area)],['Command term',v(['Discuss','Evaluate','To what extent'])]];
+ if(sec==='P2A'){const o=otherMethods(q.method).map(x=>x.id);return [['Practical',v(METHOD_OPTIONS.map(x=>x.id),q.method)],...(q.concept?[['Concept',v(CONCEPTS,q.concept)]]:[]),...(n3?[['Compared with',v(o,q.other)]]:[]),...(n4?[['Redesigned as',v(o,q.other)]]:[])];}
+ if(sec==='P2B')return [['Study',v(['New on every paper'])],['Concepts listed',v(CONCEPTS.filter(c=>(q.concepts||[]).includes(c)).concat(['or others of the six']))]];
+ return [['HL extension',v(['Culture','Motivation','Technology'],q.packet?.theme)],['Sources',v(['New on every paper'])]];
 }
 function frameHTML(q,interactive=false){
- const sec=q.section,info=FRAME_INFO[sec];if(!info)return '';
- const li=a=>a.map(t=>`<li>${t}</li>`).join('');
- const {dials,sum}=frameDials(q);
+ const sec=q.section;let info=FRAME_INFO[sec];if(!info)return '';
+ const li=a=>a.map(t=>`<li>${esc(t)}</li>`).join('');
  const words=wordingsFor(q);
  const row=(w,i)=>{const on=w.stem===q.stem;const inner=`<span class="frame-wording-n">${i+1}</span><span>${markStem(w)}</span>`;return interactive?`<button type="button" class="frame-wording ${on?'on':''}" data-wording="${i}" aria-pressed="${on}">${inner}</button>`:`<div class="frame-wording ${on?'on':''}">${inner}</div>`;};
- const wordingBlock=`<h4>Same question, other wordings</h4>${words.length>1?`<div class="frame-wordings">${words.map(row).join('')}</div><p class="frame-key"><span class="key-term content">Coloured</span> words are the locked blocks and appear in every version. Plain words are only phrasing.${interactive?' Tap a version to use it.':''}</p>`:''}<ul class="frame-list">${li(info.wording)}</ul>`;
- const dialBlock=`<h4>The only dials</h4><div class="frame-dials">${dials.map(([name,n,chips])=>`<div class="frame-dial"><div class="frame-dial-top"><span>${name}</span><b>${n}</b></div><div class="frame-chips">${chips}</div></div>`).join('')}</div>${sum?`<p class="frame-sum">${esc(sum)}</p>`:''}`;
- let locked=info?.locked,now='',col3='',extra2='';
+ let lead='',notes=info.notes,notesTitle='In your notes',extra='';
  if(sec==='P2A'){
-  const m=methodBy(q.method),n=Number(q.label.match(/Question (\d)/)[1]);
-  now=`<p class="frame-now"><b>This question (Q${n}) needs:</b> ${esc(P2A_NEED[n-1][0])}. ${esc(P2A_NEED[n-1][1])}</p>`;
-  locked=['Four compulsory questions, always in this order: <b>describe</b> [4], <b>explain a concept</b> [4], <b>compare and contrast</b> [6], <b>design</b> [6].','All four are about <b>one</b> practical. The method does not change between questions.','The <b>paper names the practical</b>. You do not choose, so all four must be ready.','Q1 always asks for the same three things: how you used the method, its aim, its procedure.','Q4 always keeps <b>your topic</b> and swaps the method.'];
-  extra2=`<h4>So the whole section is covered by</h4><div class="frame-cover"><div><b>4</b><span>practical records<small>one per practical (Q1)</small></span></div><div><b>24</b><span>concept links<small>six per practical (Q2)</small></span></div><div><b>6</b><span>method pairs<small>each pair works both ways (Q3)</small></span></div><div><b>12</b><span>redesigns<small>three per topic (Q4)</small></span></div></div>`;
-  col3=`<h4>Notes for your ${esc(m.short)} practical</h4><ul class="frame-list tick">${li(['Topic and context ('+esc(m.context)+'), and the aim in one sentence','Sample: who, how many, how chosen and why','Procedure as numbered steps, with materials and timings','Ethics you actually applied','One line on what you found, and two limitations',...P2A_METHOD_NOTES[m.id].map(esc)])}</ul>
-  <h4>Six concept links (Q2)</h4><dl class="frame-concepts">${CONCEPTS.map(c=>`<div><dt>${c}</dt><dd>${esc(P2A_CONCEPT_NOTES[c])}</dd></div>`).join('')}</dl>
-  <h4>Grey areas</h4><ul class="frame-list">${li(['<b>Findings</b> are not asked for in Q1, and no question asks you to analyse data. Keep one line of results anyway: causality, change and measurement answers lean on it.','<b>Q3</b> does not have to mention your own practical. Compare how the methods work: data type, control, researcher role, sample, typical biases.','<b>Q4</b>: an aim is not on the markscheme but makes the procedure clear. It may differ slightly from your Q1 aim.','About 40 to 45 minutes for all four answers. Roughly 150 to 300 words each is realistic.'])}</ul>`;
- }else{
-  col3=`<h4>${esc(info.notesTitle)}</h4><ul class="frame-list tick">${li(info.notes)}</ul>${info.grey.length?`<h4>Grey areas</h4><ul class="frame-list">${li(info.grey)}</ul>`:''}`;
+  const m=methodBy(q.method),n=Number(q.label.match(/Question (\d)/)[1]),pq=P2A_Q[n-1];
+  info={...pq,title:`Paper 2A, question ${n}`};notes=pq.notes;notesTitle=pq.notesTitle||'In your notes';
+  if(n===1){notesTitle=`Notes for your ${m.short}`;notes=[...P2A_COMMON_NOTES,...P2A_METHOD_NOTES[m.id]];}
+  if(n===2){notesTitle=`Notes for ${q.concept.toLowerCase()}`;notes=[P2A_CONCEPT_NOTES[q.concept],...pq.notes];
+   extra=`<details class="frame-more"><summary>All six concept prompts</summary><dl>${CONCEPTS.map(c=>`<div><dt>${c}</dt><dd>${esc(P2A_CONCEPT_NOTES[c])}</dd></div>`).join('')}</dl></details>`;}
  }
- return `<section class="frame" aria-label="${esc(info.title)}">
- <header class="frame-head"><div><span class="micro-label">THE FRAME · WHAT CAN CHANGE AND WHAT CANNOT</span><h3>${esc(info.title)}</h3></div>${now}</header>
+ return `<section class="frame" aria-label="${esc(info.title)}: what can change">
+ <header class="frame-head"><h3>${esc(info.title)}: what can change</h3>${lead}</header>
+ <div class="frame-stats">${info.stats.map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>
  <div class="frame-grid">
-  <div class="frame-col"><h4>Locked every year</h4><ul class="frame-list">${li(locked)}</ul>${dialBlock}</div>
-  <div class="frame-col">${wordingBlock}${extra2}</div>
-  <div class="frame-col">${col3}</div>
+  <div class="frame-col"><h4>Fixed</h4><ul class="frame-list">${li(info.fixed)}</ul>
+   <h4>Can change</h4><dl class="frame-dials">${frameDials(q).map(([k,vals])=>`<div><dt>${esc(k)}</dt><dd>${vals}</dd></div>`).join('')}</dl>
+   ${info.never?`<h4>Never asked</h4><p class="frame-text">${esc(info.never)}</p>`:''}</div>
+  <div class="frame-col"><h4>Same question, reworded</h4>${words.length>1?`<div class="frame-wordings">${words.map(row).join('')}</div><p class="frame-note">Underlined words stay in every version.</p>`:'<p class="frame-text">The sources and the claim change. The four tasks do not.</p>'}</div>
+  <div class="frame-col"><h4>${esc(notesTitle)}</h4><ul class="frame-list">${li(notes)}</ul>${extra}
+   ${info.fine.length?`<details class="frame-more"><summary>Fine print</summary><ul class="frame-list">${li(info.fine)}</ul></details>`:''}</div>
  </div>
- <p class="frame-source">The expected frame, built from the IB specimen papers and published teacher guidance, not a guarantee from the IB. All question stems here are original practice wordings, not IB material.</p>
+ <p class="frame-source">Expected frame, from IB specimen papers and teacher guidance. Not an IB guarantee. Stems are original practice.</p>
 </section>`;
 }
 /* For the How to prepare tab: the frame for a section, using a sample question from the current coverage. */
-window.sectionFrameHTML=function(sec,method){
+window.sectionFrameHTML=function(sec,method,n){
  let q=null;
- if(sec==='P2A')q=makeP2A(method||'Experiment',1,'Bias');
+ if(sec==='P2A')q=makeP2A(method||'Experiment',n||1,'Bias',otherMethods(method||'Experiment')[0].id);
  else{const pool=eligiblePool(sec);q=pool.length?produce(sec,pool[0]):null;}
  return q?frameHTML(q,false):'';
 };
@@ -2201,16 +2208,17 @@ if(window.QuestionBlockVisualizer){try{const THREE=await import('https://cdn.jsd
  P2B:{title:'Paper 2B · Unseen study',marks:'15 marks',blocks:[['prepare','Concept knowledge'],['given','Unseen study'],['apply','Analyse ≥2 concepts']],tip:'The research example is provided. Use its method and findings to evaluate.'},
  P3:{title:'HL Paper 3 · Sources',marks:'30 marks',blocks:[['prepare','Data and HL toolkit'],['given','Source booklet'],['apply','Interpret + synthesise']],tip:'Analyse source evidence, research quality and competing interpretations.'}
  };
- let frameMethod='Experiment',current='P1A';
+ let frameMethod='Experiment',frameQ=1,current='P1A';
  function render(which){
   current=which;const d=maps[which]||maps.P1A;
   document.querySelectorAll('[data-map]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.map===which)));
   const bits=d.blocks.map((b,i)=>`<div class="route-piece ${b[0]}"><span>${b[0]==='prepare'?'YOUR NOTES':b[0]==='given'?'GIVEN':'IN THE EXAM'}</span><strong>${b[1]}</strong></div>${i<d.blocks.length-1?'<span class="route-plus" aria-hidden="true">+</span>':''}`).join('');
-  document.querySelector('#notesRoute').innerHTML=`<div class="route-top"><strong>${d.title}</strong><span>${d.marks}</span></div><div class="route-pieces">${bits}</div><p class="route-tip">${d.tip}</p>${d.frame?`<div class="frame-switch" role="group" aria-label="Choose a practical">${['Experiment','Survey / questionnaire','Interview / focus group','Observation'].map(m=>`<button type="button" class="map-tab" data-frame-method="${m}" aria-pressed="${m===frameMethod}">${m}</button>`).join('')}</div>`:''}${window.sectionFrameHTML?window.sectionFrameHTML(which,frameMethod):''}`;
+  document.querySelector('#notesRoute').innerHTML=`<div class="route-top"><strong>${d.title}</strong><span>${d.marks}</span></div><div class="route-pieces">${bits}</div><p class="route-tip">${d.tip}</p>${d.frame?`<div class="frame-switch" role="group" aria-label="Choose a practical">${['Experiment','Survey / questionnaire','Interview / focus group','Observation'].map(m=>`<button type="button" class="map-tab" data-frame-method="${m}" aria-pressed="${m===frameMethod}">${m}</button>`).join('')}</div><div class="frame-switch" role="group" aria-label="Choose a question">${[1,2,3,4].map(n=>`<button type="button" class="map-tab" data-frame-q="${n}" aria-pressed="${n===frameQ}">Question ${n}</button>`).join('')}</div>`:''}${window.sectionFrameHTML?window.sectionFrameHTML(which,frameMethod,frameQ):''}`;
  }
  document.addEventListener('click',e=>{
   const map=e.target.closest('[data-map]');if(map){render(map.dataset.map);return;}
   const fm=e.target.closest('[data-frame-method]');if(fm){frameMethod=fm.dataset.frameMethod;render(current);return;}
+  const fq=e.target.closest('[data-frame-q]');if(fq){frameQ=Number(fq.dataset.frameQ);render(current);return;}
   const go=e.target.closest('[data-go-tab]');if(go){document.querySelector('.tab-button[data-tab="'+go.dataset.goTab+'"]')?.click();return;}
   if(e.target.closest('#copyNoteOutline')){
    const b=e.target.closest('#copyNoteOutline');

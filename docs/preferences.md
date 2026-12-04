@@ -23,6 +23,7 @@ What the user wants from every lesson, learned by working together. Add to it wh
 - All prose is **original**. InThinking and textbooks are copyrighted: use them as a syllabus guide and reuse study facts only.
 - No em dashes in prose.
 - **Exam-question tools show the frame**: what is locked, what can vary, and several wordings of the same question in which the content, concept and context stay fixed and only the phrasing moves. Why: the user and students want to know what can be asked so their notes fit (Question Builder, 2026-12-04).
+- **Reference panels stay concise and specific**: a few big figures, short ruled rows, detail behind a disclosure, and only what applies to the question on screen. No boxes inside boxes, no tracked capitals. Why: the user found the first frame panel wordy and cluttered and asked for a Taste Skill pass (2026-12-04).
 - New panels must use the page's theme variables, never hard-coded colours. Why: the frame panel's title was invisible in dark mode (2026-12-04).
 - Hooks can be provocative, but the lesson never builds on a claim the evidence does not support.
 
