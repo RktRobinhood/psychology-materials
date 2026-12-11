@@ -5,106 +5,168 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IB Psychology · Flashcards</title>
 <style>
-:root{--ink:#192d3c;--sub:#586c78;--accent:#246a76;--pale:#edf5f5;--line:#dce5e9;--page:#f3f6f7;--white:#fff;--gold:#b88544;--good:#2f7d57;--again:#a8563a}
+:root{--ink:#1b2a3a;--sub:#5d6b7a;--accent:#3d5afe;--accent-d:#2a3fc4;--pale:#eef1ff;--line:#dfe3ec;--page:#f6f7fb;--white:#fff;--good:#18a058;--good-bg:#e7f6ee;--again:#d9622b;--again-bg:#fdefe7;--seen:#b9c4f5}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-main{max-width:760px;margin:0 auto;padding:22px 16px 50px}
-.eyebrow{color:var(--accent);text-transform:uppercase;font-size:11px;letter-spacing:.16em;font-weight:800}
-h1{font-size:26px;letter-spacing:-.03em;line-height:1.2;margin:4px 0 4px}
-.intro{color:var(--sub);font-size:14px;margin:0 0 16px}
-.filters{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
-.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
-.row:last-child{margin-bottom:0}
-.row>span.lab{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--sub);width:100%}
-button{font:inherit;cursor:pointer}
-.chip{padding:7px 12px;border:1px solid var(--line);background:var(--white);border-radius:999px;font-size:13px;font-weight:700;color:var(--sub)}
-.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.chip:focus-visible,.card:focus-visible,.btn:focus-visible,select:focus-visible{outline:3px solid #9accda;outline-offset:2px}
-select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);max-width:100%}
-label.check{font-size:13px;color:var(--sub);display:flex;gap:6px;align-items:center;font-weight:600}
-.status{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin:0 2px 6px}
-.bar{height:6px;background:#dfe8eb;border-radius:99px;overflow:hidden;margin-bottom:12px}
-.bar i{display:block;height:100%;background:var(--good);width:0;border-radius:99px}
-.card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;font:inherit;width:100%;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 22px 40px;min-height:330px;box-shadow:0 9px 26px #283c4712;color:inherit;position:relative}
-.card.back{background:#fbfdfd;border-color:#bcd6da}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.tag{font-size:11px;border-radius:999px;padding:3px 9px;font-weight:800;background:var(--pale);color:var(--accent);border:1px solid #d3e4e6}
-.tag.type{background:#f6f0e6;color:#7a5a2c;border-color:#eadcc5}
-.tag.known{background:#e5f3ec;color:var(--good);border-color:#c9e4d6}
-.q{font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.3;margin:0}
-.side{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:var(--sub);margin:0 0 6px}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #9db0ff;outline-offset:2px}
+header.top{position:sticky;top:0;z-index:5;background:var(--white);border-bottom:1px solid var(--line)}
+header.top .in{max-width:860px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:17px}
+.brand span{color:var(--sub);font-weight:600;font-size:13px;margin-left:6px}
+nav.views{display:flex;background:var(--page);border-radius:999px;padding:3px}
+nav.views button{border:0;background:none;padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px;color:var(--sub)}
+nav.views button[aria-current=page]{background:var(--white);color:var(--ink);box-shadow:0 1px 4px #1b2a3a22}
+main{max-width:860px;margin:0 auto;padding:16px 16px 60px}
+.sessionline{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--sub);font-weight:600;margin:2px 4px 8px}
+.sessionline b{color:var(--ink)}
+.bar{height:6px;background:#e3e7f0;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .25s}
+
+/* the card */
+.flip{display:block;width:100%;border:0;background:none;padding:0;text-align:left;color:inherit;perspective:1600px}
+.inner{display:grid;transition:transform .45s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.flip.on .inner{transform:rotateX(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--white);border-radius:20px;box-shadow:0 6px 24px #1b2a3a14,0 1px 3px #1b2a3a14;min-height:min(52vh,430px);padding:20px 26px 44px;display:flex;flex-direction:column;position:relative}
+.face.back{transform:rotateX(180deg)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{font-size:11px;border-radius:999px;padding:3px 10px;font-weight:800;background:var(--pale);color:var(--accent-d)}
+.tag.type{background:#f1f2f5;color:var(--sub)}
+.tag.st-got{background:var(--good-bg);color:var(--good)}
+.tag.st-learning{background:var(--again-bg);color:var(--again)}
+.q{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(22px,3.6vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.3;margin:0;padding:18px 0}
+.qsmall{font-size:14px;color:var(--sub);font-weight:700;margin:14px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .a p{margin:0 0 10px;font-size:17px}
 .a p:last-child{margin-bottom:0}
-.a b{color:var(--accent)}
-.qsmall{font-size:14px;color:var(--sub);font-weight:700;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.hint{position:absolute;right:18px;bottom:12px;font-size:12px;color:#8a9aa3}
-.actions{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:8px;margin-top:12px}
-.btn{padding:13px 12px;border-radius:11px;border:1px solid var(--line);background:#fff;font-weight:800;font-size:15px;color:var(--ink)}
-.btn.again{border-color:#e3c5b9;color:var(--again)}
-.btn.good{background:var(--good);border-color:var(--good);color:#fff}
-.btn.nav{min-width:52px}
-.btn:disabled{opacity:.4;cursor:default}
-.small{font-size:12px;color:var(--sub);margin-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.link{background:none;border:0;color:var(--accent);font-size:12px;font-weight:700;padding:0;text-decoration:underline}
-details.box{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
-details.box>summary{cursor:pointer;font-weight:800;font-size:14px;list-style-position:inside}
-details.box>summary span{font-weight:600;color:var(--sub);font-size:13px;margin-left:6px}
-details.inner{width:100%}
-details.inner>summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:8px}
-.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.total{background:var(--pale);border-radius:10px;padding:10px 12px}
-.total b{display:block;font-size:22px;letter-spacing:-.02em}
+.a b{color:var(--accent-d)}
+.hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:12px;color:#97a1ae;font-weight:600}
+.actions{display:grid;grid-template-columns:52px 1fr 1fr 52px;gap:10px;margin-top:14px}
+.btn{padding:14px 12px;border-radius:14px;border:2px solid var(--line);background:var(--white);font-weight:800;font-size:16px;color:var(--ink)}
+.btn.again{border-color:#f3cdb9;color:var(--again)}
+.btn.again:hover{background:var(--again-bg)}
+.btn.good{border-color:#b5dfc8;color:var(--good)}
+.btn.good:hover{background:var(--good-bg)}
+.btn.nav{padding:14px 0;color:var(--sub)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-d)}
+.btn:disabled{opacity:.35;cursor:default}
+.kbd{font-size:12px;color:#97a1ae;text-align:center;margin:10px 0 0}
+.done{background:var(--white);border-radius:20px;box-shadow:0 6px 24px #1b2a3a14;min-height:min(52vh,430px);padding:34px 26px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.done h2{margin:0;font-size:26px;letter-spacing:-.02em}
+.done p{margin:0;color:var(--sub)}
+.done .score{display:flex;justify-content:center;gap:10px;margin:14px 0 6px;flex-wrap:wrap}
+.pill{border-radius:12px;padding:10px 16px;font-weight:800}
+.pill.g{background:var(--good-bg);color:var(--good)}.pill.l{background:var(--again-bg);color:var(--again)}.pill.s{background:#f1f2f5;color:var(--sub)}
+.done .go{display:flex;flex-direction:column;gap:8px;max-width:340px;margin:12px auto 0;width:100%}
+
+/* set-up panel, below the card */
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:26px}
+.panel h2{font-size:16px;margin:0 0 4px;letter-spacing:-.01em}
+.panel .sub{font-size:13px;color:var(--sub);margin:0 0 12px}
+.panel hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:block;padding:9px 15px;border:2px solid var(--line);border-radius:12px;font-weight:700;font-size:14px;color:var(--sub);background:var(--white)}
+.seg input:checked+span{border-color:var(--accent);color:var(--accent-d);background:var(--pale)}
+.seg input:focus-visible+span{outline:3px solid #9db0ff;outline-offset:2px}
+.qlab{font-size:13px;font-weight:800;margin:14px 0 8px}
+.deckhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.link{background:none;border:0;color:var(--accent-d);font-size:13px;font-weight:700;padding:0;text-decoration:underline}
+.tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 22px;margin-top:8px}
+.grp{border-top:1px solid var(--line);padding:8px 0}
+.grp>.ghead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+label.ck{display:flex;gap:9px;align-items:center;padding:5px 0;font-size:15px;cursor:pointer}
+label.ck input{width:18px;height:18px;accent-color:var(--accent);flex:0 0 auto}
+label.ck.g{font-weight:800}
+label.ck small{color:var(--sub);font-weight:600}
+.more{background:none;border:0;color:var(--sub);font-size:12px;font-weight:700;padding:4px 6px}
+.kids{padding-left:27px}
+.types{display:flex;gap:4px 22px;flex-wrap:wrap}
+.match{font-size:13px;color:var(--sub);font-weight:700;margin:14px 0 10px}
+
+/* progress screen */
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 14px}
+.total{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.total b{display:block;font-size:28px;letter-spacing:-.03em;line-height:1.1}
 .total span{font-size:12px;color:var(--sub);font-weight:700}
-.legend{font-size:12px;color:var(--sub);margin:0 0 10px;display:flex;gap:14px;flex-wrap:wrap}
+.legend{font-size:12px;color:var(--sub);margin:0 0 4px;display:flex;gap:14px;flex-wrap:wrap}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.pgroup{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--sub);margin:14px 0 6px}
-.prow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 70px;gap:10px;align-items:center;width:100%;background:none;border:0;padding:5px 4px;border-radius:7px;text-align:left;color:var(--ink);font-size:14px}
-.prow:hover{background:var(--pale)}
+.pcard{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:6px 12px 8px;margin-top:12px}
+.pgroup{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 62px;gap:10px;align-items:center;padding:9px 4px 7px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;color:var(--sub)}
+.prow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 62px;gap:10px;align-items:center;width:100%;background:none;border:0;border-top:1px solid #eef0f5;padding:9px 4px;text-align:left;color:var(--ink);font-size:15px}
+.prow:hover{background:var(--page)}
 .prow .n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.prow .c{font-size:12px;color:var(--sub);text-align:right;font-variant-numeric:tabular-nums}
-.meter{height:9px;background:#e3eaed;border-radius:99px;overflow:hidden;position:relative}
+.c{font-size:12px;color:var(--sub);text-align:right;font-variant-numeric:tabular-nums;font-weight:700;text-transform:none;letter-spacing:0}
+.meter{height:9px;background:#e3e7f0;border-radius:99px;overflow:hidden;position:relative}
 .meter i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
-.meter i.seen{background:#b9d3d8}.meter i.got{background:var(--good)}
-.bar{position:relative}.bar i{position:absolute;left:0;top:0}.bar i.seen{background:#b9d3d8}
-.empty{padding:40px 10px;text-align:center;color:var(--sub)}
-@media(max-width:560px){.q{font-size:20px}.a p{font-size:16px}.card{padding:18px 16px 30px;min-height:300px}.actions{grid-template-columns:1fr 1fr}.btn.nav{order:3}}
+.meter i.seen{background:var(--seen)}.meter i.got{background:var(--good)}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.ptop h1{font-size:22px;margin:0;letter-spacing:-.02em}
+.foot{font-size:12px;color:var(--sub);margin-top:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:600px){
+  .brand span{display:none}
+  main{padding:12px 12px 50px}
+  .face,.done{min-height:54vh;padding:16px 18px 40px;border-radius:18px}
+  .a p{font-size:16px}
+  .tree{grid-template-columns:1fr}
+  .kbd{display:none}
+  .prow .n{white-space:normal;font-size:14px;line-height:1.3}
+  .totals{gap:6px}.total{padding:10px}.total b{font-size:22px}
+  .prow,.pgroup{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) 48px}
+}
+@media(prefers-reduced-motion:reduce){.inner,.bar i{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<header class="top"><div class="in">
+  <div class="brand">Flashcards<span>IB Psychology</span></div>
+  <nav class="views" aria-label="Screens">
+    <button type="button" data-view="study" aria-current="page">Study</button>
+    <button type="button" data-view="progress">Progress</button>
+  </nav>
+</div></header>
+
 <main>
-  <div class="eyebrow">IB Psychology · Midterm revision</div>
-  <h1>Flashcards</h1>
-  <p class="intro">Read the question, say your answer out loud, then tap the card to check. Be honest: only press "Got it" if you could have written it in the exam.</p>
-
-  <section class="filters" aria-label="Choose cards">
-    <div class="row"><span class="lab">Sections · pick one or more</span><div id="groups" class="row" style="margin:0"></div></div>
-    <div class="row"><details class="inner" id="topicbox"><summary id="topicsum">Topics</summary><div id="topics" class="row" style="margin:0"></div></details></div>
-    <div class="row"><span class="lab">Card types · pick one or more</span><div id="types" class="row" style="margin:0"></div></div>
-    <div class="row">
-      <label class="check"><input type="checkbox" id="unknown"> Only cards I have not got yet</label>
-      <label class="check"><input type="checkbox" id="shuffle"> Shuffle</label>
-    </div>
-  </section>
-
-  <details class="box" id="progress">
-    <summary>My progress <span id="progsum"></span></summary>
-    <div class="totals" id="totals"></div>
-    <p class="legend"><span><i style="background:var(--good)"></i>Got it</span><span><i style="background:#b9d3d8"></i>Seen, still learning</span><span><i style="background:#e3eaed"></i>Not seen yet</span><span>Tap a topic to study it.</span></p>
-    <div id="rows"></div>
-  </details>
-
-  <div class="status"><span id="count"></span><span id="known"></span></div>
-  <div class="bar"><i id="barseen" class="seen"></i><i id="bar"></i></div>
-
+<section id="v-study">
+  <div class="sessionline"><span id="deckname"></span><span id="pos"></span></div>
+  <div class="bar"><i id="bar"></i></div>
   <div id="stage"></div>
-
-  <div class="actions">
+  <div class="actions" id="actions">
     <button class="btn nav" id="prev" aria-label="Previous card">←</button>
     <button class="btn again" id="again">Still learning</button>
     <button class="btn good" id="good">Got it</button>
-    <button class="btn nav" id="next" aria-label="Next card">→</button>
+    <button class="btn nav" id="next" aria-label="Skip to next card">→</button>
   </div>
-  <div class="small"><span>Keyboard: space flips · ← → moves · 1 still learning · 2 got it</span><span>Progress is saved in this browser on this device.</span><button class="link" id="reset">Reset my progress</button></div>
+  <p class="kbd">Space flips · ← → moves · 1 still learning · 2 got it</p>
+
+  <section class="panel" id="setup" aria-label="Set up your session">
+    <h2>Your session</h2>
+    <p class="sub">Pick how much time you have. A new session starts as soon as you change something.</p>
+    <div class="qlab">How many cards?</div>
+    <div class="seg" id="size"></div>
+    <div class="qlab">Which cards first?</div>
+    <div class="seg" id="mode"></div>
+    <hr>
+    <div class="deckhead"><h2>Your deck</h2><span><button class="link" id="allon" type="button">Tick everything</button> · <button class="link" id="alloff" type="button">Untick everything</button></span></div>
+    <p class="sub">Everything is included to start with. Untick what you do not want to review.</p>
+    <div class="tree" id="tree"></div>
+    <div class="qlab">Card types</div>
+    <div class="types" id="types"></div>
+    <p class="match" id="match"></p>
+    <button class="btn primary" id="restart" type="button">Start a new session</button>
+  </section>
+</section>
+
+<section id="v-progress" hidden>
+  <div class="ptop"><h1>My progress</h1><button class="btn primary" id="weakgo" type="button" style="padding:10px 16px;font-size:14px">Study what I find hardest</button></div>
+  <div class="totals" id="totals"></div>
+  <p class="legend"><span><i style="background:var(--good)"></i>Got it</span><span><i style="background:var(--seen)"></i>Seen, still learning</span><span><i style="background:#e3e7f0"></i>Not seen yet</span><span>Tap a topic to study just that topic.</span></p>
+  <div id="rows"></div>
+  <div class="foot"><span>Progress is saved in this browser on this device.</span><button class="link" id="reset" type="button">Reset my progress</button></div>
+</section>
 </main>
 
 <script>
@@ -304,141 +366,238 @@ const DECKS = [
 
 (function(){
   const TYPES=[["what","What is it?"],["how","How / why"],["example","Example"]];
-  const TYPE_LABEL={what:"What is it?",how:"How / why",example:"Example"};
-  const KEY="ibpsych-flashcards-v2";
+  const TYPE_LABEL=Object.fromEntries(TYPES);
+  const SIZES=[["10","10 cards"],["20","20 cards"],["40","40 cards"],["all","All of them"]];
+  const MODES=[["weak","What I find hardest"],["order","In order"],["mix","Mixed up"]];
+  const KEY="ibpsych-flashcards-v3";
   const $=id=>document.getElementById(id);
-  // Progress is kept in this browser's localStorage: {known:{cardId:1}, seen:{cardId:1}}
-  let store={known:{},seen:{}};
-  try{
-    const raw=JSON.parse(localStorage.getItem(KEY)||"null");
-    if(raw&&raw.known){store={known:raw.known||{},seen:raw.seen||{}}}
-    else{const old=JSON.parse(localStorage.getItem("ibpsych-flashcards-v1")||"null");if(old){store.known=old;store.seen={...old}}}
-  }catch(e){}
-  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
-  const known=id=>!!store.known[id], seen=id=>!!store.seen[id]||!!store.known[id];
+  const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 
   const ALL=[];
-  DECKS.forEach(d=>d.cards.forEach((c,i)=>ALL.push({...c,group:d.group,topic:d.name,id:d.name+"|"+i})));
+  DECKS.forEach(d=>d.cards.forEach((c,i)=>ALL.push({...c,group:d.group,topic:d.name,id:d.name+"|"+c.q,old:d.name+"|"+i,n:ALL.length})));
   const GROUPS=[...new Set(DECKS.map(d=>d.group))];
-  const state={groups:new Set(),topics:new Set(),types:new Set(),unknown:false,shuffle:false,list:[],i:0,flipped:false};
+  const TOPICS=DECKS.map(d=>d.name);
 
-  // Multi-select chips: an empty set means "everything".
-  function chips(el,items,set,after){
-    el.innerHTML="";
-    const mk=(label,on,fn)=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=label;b.setAttribute("aria-pressed",String(on));b.onclick=()=>{fn();if(after)after();build()};el.appendChild(b)};
-    mk("All",set.size===0,()=>set.clear());
-    items.forEach(([v,label])=>mk(label,set.has(v),()=>{set.has(v)?set.delete(v):set.add(v)}));
+  // Saved in this browser's localStorage.
+  // cards[id] = {k: 1 if last answer was "Got it", s: "Got it" answers in a row, t: time last answered}
+  let store={cards:{},prefs:{size:"10",mode:"weak",offTopics:[],offTypes:[]}};
+  try{
+    const raw=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(raw&&raw.cards){store.cards=raw.cards;Object.assign(store.prefs,raw.prefs||{})}
+    else{
+      const v2=JSON.parse(localStorage.getItem("ibpsych-flashcards-v2")||"null");
+      if(v2)ALL.forEach(c=>{if(v2.known&&v2.known[c.old])store.cards[c.id]={k:1,s:1,t:0};else if(v2.seen&&v2.seen[c.old])store.cards[c.id]={k:0,s:0,t:0}});
+    }
+  }catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+  const prefs=store.prefs;
+  const offTopics=new Set(prefs.offTopics.filter(t=>TOPICS.includes(t)));
+  const offTypes=new Set(prefs.offTypes);
+  const savePrefs=()=>{prefs.offTopics=[...offTopics];prefs.offTypes=[...offTypes];save()};
+  const rec=id=>store.cards[id];
+  const status=id=>{const r=rec(id);return !r?"new":r.k?"got":"learning"};
+
+  const ses={list:[],i:0,flipped:false,res:{},ended:false};
+  const pool=()=>ALL.filter(c=>!offTopics.has(c.topic)&&!offTypes.has(c.t));
+
+  function weakRank(c){const r=rec(c.id);if(!r)return 1;if(!r.k)return 0;return 2+Math.min(r.s||1,9)}
+  function start(only){
+    let list=only||pool();
+    if(!only){
+      if(prefs.mode==="weak")list=list.slice().sort((a,b)=>weakRank(a)-weakRank(b)||((rec(a.id)||{}).t||0)-((rec(b.id)||{}).t||0)||a.n-b.n);
+      else if(prefs.mode==="mix"){list=list.slice();for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}}
+      if(prefs.size!=="all")list=list.slice(0,+prefs.size);
+    }
+    ses.list=list;ses.i=0;ses.flipped=false;ses.res={};ses.ended=false;
+    render();
   }
-  const visibleTopics=()=>DECKS.filter(d=>state.groups.size===0||state.groups.has(d.group)).map(d=>d.name);
-  const inScope=c=>(state.groups.size===0||state.groups.has(c.group))&&(state.topics.size===0||state.topics.has(c.topic))&&(state.types.size===0||state.types.has(c.t));
 
-  function build(){
-    const vis=visibleTopics();
-    [...state.topics].forEach(t=>{if(!vis.includes(t))state.topics.delete(t)});
-    chips($("groups"),GROUPS.map(g=>[g,g]),state.groups);
-    chips($("topics"),vis.map(n=>[n,n]),state.topics);
-    chips($("types"),TYPES,state.types);
-    $("topicsum").textContent="Topics: "+(state.topics.size?state.topics.size+" chosen":"all "+vis.length)+" (tap to choose)";
-    let list=ALL.filter(c=>inScope(c)&&(!state.unknown||!known(c.id)));
-    if(state.shuffle){list=list.slice();for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}}
-    state.list=list;state.i=0;state.flipped=false;render();
+  function deckName(){
+    const p=pool().length;
+    const on=TOPICS.filter(t=>!offTopics.has(t));
+    let name=on.length===TOPICS.length?"All content":on.length===1?on[0]:on.length+" topics";
+    if(offTypes.size&&offTypes.size<TYPES.length)name+=" · "+TYPES.filter(t=>!offTypes.has(t[0])).map(t=>t[1]).join(", ");
+    return {name,p};
   }
   function line(text){
     const p=document.createElement("p");
     const m=text.match(/^([A-Z][A-Za-z0-9 ,'-]{0,34}?):\s(.*)$/);
-    if(m){const b=document.createElement("b");b.textContent=m[1]+": ";p.appendChild(b);p.appendChild(document.createTextNode(m[2]))}
+    if(m){p.appendChild(el("b",null,m[1]+": "));p.appendChild(document.createTextNode(m[2]))}
     else p.textContent=text;
     return p;
   }
-  const pct=(n,d)=>(d?100*n/d:0)+"%";
-  function meter(got,sn,total){
-    const m=document.createElement("div");m.className="meter";
-    const a=document.createElement("i");a.className="seen";a.style.width=pct(sn,total);
-    const b=document.createElement("i");b.className="got";b.style.width=pct(got,total);
-    m.appendChild(a);m.appendChild(b);return m;
-  }
-  function progress(){
-    const got=ALL.filter(c=>known(c.id)).length, sn=ALL.filter(c=>seen(c.id)).length;
-    $("progsum").textContent=got+" of "+ALL.length+" got · "+sn+" seen";
-    const totals=$("totals");totals.innerHTML="";
-    [[Math.round(100*got/ALL.length)+"%","Mastery (got it)"],[Math.round(100*sn/ALL.length)+"%","Coverage (seen)"],[DECKS.filter(d=>d.cards.every((c,i)=>known(d.name+"|"+i))).length+" / "+DECKS.length,"Topics finished"]]
-      .forEach(([v,l])=>{const d=document.createElement("div");d.className="total";const b=document.createElement("b");b.textContent=v;const s=document.createElement("span");s.textContent=l;d.appendChild(b);d.appendChild(s);totals.appendChild(d)});
-    const rows=$("rows");rows.innerHTML="";
-    GROUPS.forEach(g=>{
-      const h=document.createElement("div");h.className="pgroup";h.textContent=g;rows.appendChild(h);
-      DECKS.filter(d=>d.group===g).forEach(d=>{
-        const ids=d.cards.map((c,i)=>d.name+"|"+i), k=ids.filter(known).length, sn2=ids.filter(seen).length;
-        const r=document.createElement("button");r.type="button";r.className="prow";
-        r.setAttribute("aria-label",d.name+": got "+k+" of "+ids.length+", seen "+sn2+". Study this topic.");
-        const n=document.createElement("span");n.className="n";n.textContent=d.name;
-        const c=document.createElement("span");c.className="c";c.textContent=k+" / "+ids.length;
-        r.appendChild(n);r.appendChild(meter(k,sn2,ids.length));r.appendChild(c);
-        r.onclick=()=>{state.groups.clear();state.topics.clear();state.topics.add(d.name);state.types.clear();build();$("stage").scrollIntoView({behavior:"smooth",block:"center"})};
-        rows.appendChild(r);
-      });
-    });
+  function tagsFor(c){
+    const t=el("div","tags");
+    t.appendChild(el("span","tag",c.topic));t.appendChild(el("span","tag type",TYPE_LABEL[c.t]));
+    const s=status(c.id);
+    if(s==="got")t.appendChild(el("span","tag st-got","Got it last time"));
+    if(s==="learning")t.appendChild(el("span","tag st-learning","Still learning"));
+    return t;
   }
   function render(){
-    const stage=$("stage"),c=state.list[state.i];
-    const scope=ALL.filter(inScope);
-    const k=scope.filter(x=>known(x.id)).length, sn=scope.filter(x=>seen(x.id)).length;
-    $("known").textContent="In this set: got "+k+" of "+scope.length+" · seen "+sn;
-    $("bar").style.width=pct(k,scope.length);$("barseen").style.width=pct(sn,scope.length);
-    progress();
-    ["prev","next","again","good"].forEach(id=>$(id).disabled=!c);
+    const stage=$("stage"),d=deckName();
+    $("deckname").innerHTML="";$("deckname").appendChild(el("b",null,d.name));
+    $("deckname").appendChild(document.createTextNode(" · "+d.p+" cards in your deck"));
     stage.innerHTML="";
-    if(!c){
-      $("count").textContent="No cards";
-      const d=document.createElement("div");d.className="card empty";
-      d.textContent=state.unknown&&scope.length?"You have got every card in this set. Untick the box above to see them again.":"No cards match these choices.";
-      stage.appendChild(d);return;
+    const total=ses.list.length,done=Object.keys(ses.res).length;
+    $("actions").hidden=ses.ended||!total;
+    if(!total){
+      $("pos").textContent="";$("bar").style.width="0";
+      const b=el("div","done");b.appendChild(el("h2",null,"No cards to study"));
+      b.appendChild(el("p",null,"Your deck is empty. Tick at least one topic and one card type below."));
+      stage.appendChild(b);return;
     }
-    $("count").textContent="Card "+(state.i+1)+" of "+state.list.length;
-    $("prev").disabled=state.i===0;$("next").disabled=state.i===state.list.length-1;
-    const card=document.createElement("button");card.type="button";card.className="card"+(state.flipped?" back":"");
-    card.setAttribute("aria-label",state.flipped?"Answer. Press to see the question.":"Question. Press to see the answer.");
-    const tags=document.createElement("div");tags.className="tags";
-    [[c.topic,"tag"],[TYPE_LABEL[c.t],"tag type"]].concat(known(c.id)?[["Got it","tag known"]]:[]).forEach(([t,cl])=>{const s=document.createElement("span");s.className=cl;s.textContent=t;tags.appendChild(s)});
-    card.appendChild(tags);
-    if(!state.flipped){
-      const q=document.createElement("p");q.className="q";q.textContent=c.q;card.appendChild(q);
-    }else{
-      const q=document.createElement("p");q.className="qsmall";q.textContent=c.q;card.appendChild(q);
-      const a=document.createElement("div");a.className="a";c.a.forEach(t=>a.appendChild(line(t)));card.appendChild(a);
+    if(ses.ended){
+      $("pos").textContent="Session finished";$("bar").style.width="100%";
+      const got=ses.list.filter(c=>ses.res[c.id]==="got"),miss=ses.list.filter(c=>ses.res[c.id]==="again"),skip=total-got.length-miss.length;
+      const b=el("div","done");
+      b.appendChild(el("h2",null,miss.length?"Session done":"Session done. All correct."));
+      b.appendChild(el("p",null,"You went through "+total+" card"+(total===1?"":"s")+"."));
+      const sc=el("div","score");
+      sc.appendChild(el("span","pill g",got.length+" got it"));sc.appendChild(el("span","pill l",miss.length+" still learning"));
+      if(skip)sc.appendChild(el("span","pill s",skip+" skipped"));
+      b.appendChild(sc);
+      const go=el("div","go");
+      const mk=(label,cls,fn)=>{const x=el("button","btn "+cls,label);x.type="button";x.onclick=fn;go.appendChild(x);return x};
+      if(miss.length)mk("Go again with the "+miss.length+" I missed","primary",()=>start(miss));
+      mk(prefs.size==="all"?"Start again":"Next "+prefs.size+" cards",miss.length?"":"primary",()=>start());
+      mk("See my progress","",()=>view("progress"));
+      b.appendChild(go);stage.appendChild(b);
+      const f=go.querySelector("button");if(f)f.focus();
+      return;
     }
-    const h=document.createElement("span");h.className="hint";h.textContent=state.flipped?"Tap to see the question":"Tap to see the answer";card.appendChild(h);
-    card.onclick=flip;stage.appendChild(card);
+    const c=ses.list[ses.i];
+    $("pos").textContent="Card "+(ses.i+1)+" of "+total;
+    $("bar").style.width=(100*done/total)+"%";
+    $("prev").disabled=ses.i===0;
+    const flip=el("button","flip"+(ses.flipped?" on":""));flip.type="button";flip.id="card";
+    flip.setAttribute("aria-label","Flashcard. Press to turn it over.");
+    const inner=el("div","inner");
+    const front=el("div","face front");front.appendChild(tagsFor(c));front.appendChild(el("p","q",c.q));front.appendChild(el("span","hint","Tap to see the answer"));
+    const back=el("div","face back");back.appendChild(tagsFor(c));back.appendChild(el("p","qsmall",c.q));
+    const a=el("div","a");c.a.forEach(t=>a.appendChild(line(t)));back.appendChild(a);back.appendChild(el("span","hint","Tap to see the question"));
+    front.setAttribute("aria-hidden",String(ses.flipped));back.setAttribute("aria-hidden",String(!ses.flipped));
+    inner.appendChild(front);inner.appendChild(back);flip.appendChild(inner);
+    flip.onclick=doFlip;stage.appendChild(flip);
   }
-  function flip(){
-    const c=state.list[state.i];if(!c)return;
-    state.flipped=!state.flipped;
-    if(state.flipped&&!store.seen[c.id]){store.seen[c.id]=1;save()}
-    render();const el=document.querySelector(".card");if(el)el.focus();
+  function doFlip(){
+    const c=ses.list[ses.i],card=$("card");if(!c||!card||ses.ended)return;
+    ses.flipped=!ses.flipped;card.classList.toggle("on",ses.flipped);
+    card.querySelector(".front").setAttribute("aria-hidden",String(ses.flipped));
+    card.querySelector(".back").setAttribute("aria-hidden",String(!ses.flipped));
+    if(ses.flipped&&!rec(c.id)){store.cards[c.id]={k:0,s:0,t:0};save()}
   }
-  function go(n){const i=state.i+n;if(i<0||i>=state.list.length)return;state.i=i;state.flipped=false;render()}
+  function go(n){
+    if(ses.ended||!ses.list.length)return;
+    const i=ses.i+n;if(i<0)return;
+    if(i>=ses.list.length){ses.ended=true;render();return}
+    ses.i=i;ses.flipped=false;render();
+  }
   function mark(v){
-    const c=state.list[state.i];if(!c)return;
-    store.seen[c.id]=1;
-    if(v)store.known[c.id]=1;else delete store.known[c.id];
-    save();
-    if(state.unknown&&v){state.list.splice(state.i,1);if(state.i>=state.list.length)state.i=Math.max(0,state.list.length-1);state.flipped=false;render()}
-    else if(state.i<state.list.length-1)go(1);
-    else{state.flipped=false;render()}
+    const c=ses.list[ses.i];if(!c||ses.ended)return;
+    const r=rec(c.id)||{k:0,s:0,t:0};
+    store.cards[c.id]={k:v?1:0,s:v?(r.s||0)+1:0,t:Date.now()};save();
+    ses.res[c.id]=v?"got":"again";
+    go(1);
   }
-  $("unknown").onchange=e=>{state.unknown=e.target.checked;build()};
-  $("shuffle").onchange=e=>{state.shuffle=e.target.checked;build()};
+
+  // ----- set-up panel -----
+  function seg(box,name,items,get,set){
+    box.innerHTML="";
+    items.forEach(([v,label])=>{
+      const l=el("label"),i=el("input");i.type="radio";i.name=name;i.value=v;i.checked=get()===v;
+      i.onchange=()=>{set(v);savePrefs();start()};
+      l.appendChild(i);l.appendChild(el("span",null,label));box.appendChild(l);
+    });
+  }
+  function check(cls,label,count,checked,fn){
+    const l=el("label","ck "+cls),i=el("input");i.type="checkbox";i.checked=checked;i.onchange=()=>fn(i.checked);
+    l.appendChild(i);const s=el("span",null,label+" ");if(count!=null)s.appendChild(el("small",null,"("+count+")"));l.appendChild(s);
+    return [l,i];
+  }
+  const open=new Set();
+  function setup(){
+    seg($("size"),"size",SIZES,()=>prefs.size,v=>prefs.size=v);
+    seg($("mode"),"mode",MODES,()=>prefs.mode,v=>prefs.mode=v);
+    const tree=$("tree");tree.innerHTML="";
+    GROUPS.forEach(g=>{
+      const decks=DECKS.filter(d=>d.group===g),on=decks.filter(d=>!offTopics.has(d.name)).length;
+      const box=el("div","grp"),head=el("div","ghead");
+      const [l,i]=check("g",g,decks.reduce((n,d)=>n+d.cards.length,0),on===decks.length,v=>{decks.forEach(d=>v?offTopics.delete(d.name):offTopics.add(d.name));changed()});
+      i.indeterminate=on>0&&on<decks.length;head.appendChild(l);
+      if(decks.length>1){
+        const isOpen=open.has(g);
+        const m=el("button","more",isOpen?"Hide topics":"Choose topics");m.type="button";m.setAttribute("aria-expanded",String(isOpen));
+        m.onclick=()=>{open.has(g)?open.delete(g):open.add(g);setup()};
+        head.appendChild(m);box.appendChild(head);
+        if(isOpen){const kids=el("div","kids");decks.forEach(d=>kids.appendChild(check("",d.name,d.cards.length,!offTopics.has(d.name),v=>{v?offTopics.delete(d.name):offTopics.add(d.name);open.add(g);changed()})[0]));box.appendChild(kids)}
+      }else box.appendChild(head);
+      tree.appendChild(box);
+    });
+    const types=$("types");types.innerHTML="";
+    TYPES.forEach(([v,label])=>types.appendChild(check("",label,null,!offTypes.has(v),on=>{on?offTypes.delete(v):offTypes.add(v);changed()})[0]));
+    const p=pool().length;
+    $("match").textContent=p+" card"+(p===1?"":"s")+" in your deck.";
+  }
+  function changed(){savePrefs();setup();start()}
+  $("allon").onclick=()=>{offTopics.clear();offTypes.clear();changed()};
+  $("alloff").onclick=()=>{TOPICS.forEach(t=>offTopics.add(t));changed()};
+  $("restart").onclick=()=>{start();$("v-study").scrollIntoView({block:"start"})};
+
+  // ----- progress screen -----
+  const pct=(n,d)=>(d?100*n/d:0)+"%";
+  function meter(got,sn,total){
+    const m=el("div","meter"),a=el("i","seen"),b=el("i","got");a.style.width=pct(sn,total);b.style.width=pct(got,total);m.appendChild(a);m.appendChild(b);return m;
+  }
+  function progress(){
+    const got=ALL.filter(c=>status(c.id)==="got").length,sn=ALL.filter(c=>rec(c.id)).length;
+    const fin=DECKS.filter(d=>d.cards.every(c=>status(d.name+"|"+c.q)==="got")).length;
+    const totals=$("totals");totals.innerHTML="";
+    [[Math.round(100*got/ALL.length)+"%","Mastery: "+got+" of "+ALL.length+" got"],[Math.round(100*sn/ALL.length)+"%","Coverage: "+sn+" seen"],[fin+" / "+DECKS.length,"Topics finished"]]
+      .forEach(([v,l])=>{const d=el("div","total");d.appendChild(el("b",null,v));d.appendChild(el("span",null,l));totals.appendChild(d)});
+    const rows=$("rows");rows.innerHTML="";
+    GROUPS.forEach(g=>{
+      const box=el("div","pcard"),decks=DECKS.filter(d=>d.group===g);
+      const ids=decks.flatMap(d=>d.cards.map(c=>d.name+"|"+c.q));
+      const h=el("div","pgroup");h.appendChild(el("span",null,g));h.appendChild(meter(ids.filter(i=>status(i)==="got").length,ids.filter(rec).length,ids.length));
+      h.appendChild(el("span","c",ids.filter(i=>status(i)==="got").length+" / "+ids.length));box.appendChild(h);
+      if(decks.length>1)decks.forEach(d=>{
+        const di=d.cards.map(c=>d.name+"|"+c.q),k=di.filter(i=>status(i)==="got").length,s2=di.filter(rec).length;
+        const r=el("button","prow");r.type="button";
+        r.setAttribute("aria-label",d.name+": got "+k+" of "+di.length+", seen "+s2+". Study this topic.");
+        r.appendChild(el("span","n",d.name));r.appendChild(meter(k,s2,di.length));r.appendChild(el("span","c",k+" / "+di.length));
+        r.onclick=()=>studyOnly([d.name]);box.appendChild(r);
+      });
+      else{h.style.cursor="pointer";h.onclick=()=>studyOnly([decks[0].name])}
+      rows.appendChild(box);
+    });
+  }
+  function studyOnly(names){
+    TOPICS.forEach(t=>names.includes(t)?offTopics.delete(t):offTopics.add(t));offTypes.clear();
+    prefs.size="all";prefs.mode="weak";savePrefs();setup();start();view("study");
+  }
+  $("weakgo").onclick=()=>{offTopics.clear();offTypes.clear();prefs.mode="weak";if(prefs.size==="all")prefs.size="10";savePrefs();setup();start();view("study")};
+  $("reset").onclick=()=>{if(confirm("Clear all your progress on this device?")){store.cards={};save();progress();start()}};
+
+  function view(v){
+    document.querySelectorAll("nav.views button").forEach(b=>b.dataset.view===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+    $("v-study").hidden=v!=="study";$("v-progress").hidden=v!=="progress";
+    if(v==="progress")progress();
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll("nav.views button").forEach(b=>b.onclick=()=>view(b.dataset.view));
   $("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
   $("again").onclick=()=>mark(false);$("good").onclick=()=>mark(true);
-  $("reset").onclick=()=>{if(confirm("Clear all your progress on this device?")){store={known:{},seen:{}};save();build()}};
   document.addEventListener("keydown",e=>{
-    if(["SELECT","INPUT","SUMMARY"].includes(e.target.tagName))return;
-    if(e.key===" "){if(e.target.tagName==="BUTTON")return;e.preventDefault();flip()}
+    if($("v-study").hidden||e.target.tagName==="INPUT")return;
+    if(e.key===" "){if(e.target.tagName==="BUTTON")return;e.preventDefault();doFlip()}
     else if(e.key==="ArrowRight")go(1);
     else if(e.key==="ArrowLeft")go(-1);
     else if(e.key==="1")mark(false);
     else if(e.key==="2")mark(true);
   });
-  build();
+  GROUPS.forEach(g=>{const d=DECKS.filter(x=>x.group===g),on=d.filter(x=>!offTopics.has(x.name)).length;if(on>0&&on<d.length)open.add(g)});
+  setup();start();
 })();
 </script>
 </body>
