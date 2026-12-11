@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IB Psychology · Flashcards</title>
+<style>
+:root{--ink:#192d3c;--sub:#586c78;--accent:#246a76;--pale:#edf5f5;--line:#dce5e9;--page:#f3f6f7;--white:#fff;--gold:#b88544;--good:#2f7d57;--again:#a8563a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:22px 16px 50px}
+.eyebrow{color:var(--accent);text-transform:uppercase;font-size:11px;letter-spacing:.16em;font-weight:800}
+h1{font-size:26px;letter-spacing:-.03em;line-height:1.2;margin:4px 0 4px}
+.intro{color:var(--sub);font-size:14px;margin:0 0 16px}
+.filters{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.row:last-child{margin-bottom:0}
+.row>span.lab{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--sub);width:100%}
+button{font:inherit;cursor:pointer}
+.chip{padding:7px 12px;border:1px solid var(--line);background:var(--white);border-radius:999px;font-size:13px;font-weight:700;color:var(--sub)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip:focus-visible,.card:focus-visible,.btn:focus-visible,select:focus-visible{outline:3px solid #9accda;outline-offset:2px}
+select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);max-width:100%}
+label.check{font-size:13px;color:var(--sub);display:flex;gap:6px;align-items:center;font-weight:600}
+.status{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin:0 2px 6px}
+.bar{height:6px;background:#dfe8eb;border-radius:99px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--good);width:0;border-radius:99px}
+.card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;font:inherit;width:100%;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 22px 40px;min-height:330px;box-shadow:0 9px 26px #283c4712;color:inherit;position:relative}
+.card.back{background:#fbfdfd;border-color:#bcd6da}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tag{font-size:11px;border-radius:999px;padding:3px 9px;font-weight:800;background:var(--pale);color:var(--accent);border:1px solid #d3e4e6}
+.tag.type{background:#f6f0e6;color:#7a5a2c;border-color:#eadcc5}
+.tag.known{background:#e5f3ec;color:var(--good);border-color:#c9e4d6}
+.q{font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.3;margin:0}
+.side{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:var(--sub);margin:0 0 6px}
+.a p{margin:0 0 10px;font-size:17px}
+.a p:last-child{margin-bottom:0}
+.a b{color:var(--accent)}
+.qsmall{font-size:14px;color:var(--sub);font-weight:700;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.hint{position:absolute;right:18px;bottom:12px;font-size:12px;color:#8a9aa3}
+.actions{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:8px;margin-top:12px}
+.btn{padding:13px 12px;border-radius:11px;border:1px solid var(--line);background:#fff;font-weight:800;font-size:15px;color:var(--ink)}
+.btn.again{border-color:#e3c5b9;color:var(--again)}
+.btn.good{background:var(--good);border-color:var(--good);color:#fff}
+.btn.nav{min-width:52px}
+.btn:disabled{opacity:.4;cursor:default}
+.small{font-size:12px;color:var(--sub);margin-top:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.link{background:none;border:0;color:var(--accent);font-size:12px;font-weight:700;padding:0;text-decoration:underline}
+details.box{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+details.box>summary{cursor:pointer;font-weight:800;font-size:14px;list-style-position:inside}
+details.box>summary span{font-weight:600;color:var(--sub);font-size:13px;margin-left:6px}
+details.inner{width:100%}
+details.inner>summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.total{background:var(--pale);border-radius:10px;padding:10px 12px}
+.total b{display:block;font-size:22px;letter-spacing:-.02em}
+.total span{font-size:12px;color:var(--sub);font-weight:700}
+.legend{font-size:12px;color:var(--sub);margin:0 0 10px;display:flex;gap:14px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.pgroup{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--sub);margin:14px 0 6px}
+.prow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 70px;gap:10px;align-items:center;width:100%;background:none;border:0;padding:5px 4px;border-radius:7px;text-align:left;color:var(--ink);font-size:14px}
+.prow:hover{background:var(--pale)}
+.prow .n{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .c{font-size:12px;color:var(--sub);text-align:right;font-variant-numeric:tabular-nums}
+.meter{height:9px;background:#e3eaed;border-radius:99px;overflow:hidden;position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.meter i.seen{background:#b9d3d8}.meter i.got{background:var(--good)}
+.bar{position:relative}.bar i{position:absolute;left:0;top:0}.bar i.seen{background:#b9d3d8}
+.empty{padding:40px 10px;text-align:center;color:var(--sub)}
+@media(max-width:560px){.q{font-size:20px}.a p{font-size:16px}.card{padding:18px 16px 30px;min-height:300px}.actions{grid-template-columns:1fr 1fr}.btn.nav{order:3}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">IB Psychology · Midterm revision</div>
+  <h1>Flashcards</h1>
+  <p class="intro">Read the question, say your answer out loud, then tap the card to check. Be honest: only press "Got it" if you could have written it in the exam.</p>
+
+  <section class="filters" aria-label="Choose cards">
+    <div class="row"><span class="lab">Sections · pick one or more</span><div id="groups" class="row" style="margin:0"></div></div>
+    <div class="row"><details class="inner" id="topicbox"><summary id="topicsum">Topics</summary><div id="topics" class="row" style="margin:0"></div></details></div>
+    <div class="row"><span class="lab">Card types · pick one or more</span><div id="types" class="row" style="margin:0"></div></div>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="unknown"> Only cards I have not got yet</label>
+      <label class="check"><input type="checkbox" id="shuffle"> Shuffle</label>
+    </div>
+  </section>
+
+  <details class="box" id="progress">
+    <summary>My progress <span id="progsum"></span></summary>
+    <div class="totals" id="totals"></div>
+    <p class="legend"><span><i style="background:var(--good)"></i>Got it</span><span><i style="background:#b9d3d8"></i>Seen, still learning</span><span><i style="background:#e3eaed"></i>Not seen yet</span><span>Tap a topic to study it.</span></p>
+    <div id="rows"></div>
+  </details>
+
+  <div class="status"><span id="count"></span><span id="known"></span></div>
+  <div class="bar"><i id="barseen" class="seen"></i><i id="bar"></i></div>
+
+  <div id="stage"></div>
+
+  <div class="actions">
+    <button class="btn nav" id="prev" aria-label="Previous card">←</button>
+    <button class="btn again" id="again">Still learning</button>
+    <button class="btn good" id="good">Got it</button>
+    <button class="btn nav" id="next" aria-label="Next card">→</button>
+  </div>
+  <div class="small"><span>Keyboard: space flips · ← → moves · 1 still learning · 2 got it</span><span>Progress is saved in this browser on this device.</span><button class="link" id="reset">Reset my progress</button></div>
+</main>
+
+<script>
+// type: what | how | example.  Lines that start "Label: " are shown with the label in bold.
+const DECKS = [
+{ group:"Big ideas", name:"Big ideas", cards:[
+ {t:"what", q:"What are the three approaches in IB Psychology?", a:["Biological: behaviour comes from the brain, chemicals and genes.","Cognitive: behaviour comes from mental processes such as memory and thinking.","Sociocultural: behaviour comes from other people and from culture."]},
+ {t:"what", q:"What is a theory?", a:["A theory is an explanation of how or why a behaviour happens.","Example: schema theory explains why we remember things in a way that fits what we already know."]},
+ {t:"what", q:"What is a cognitive model?", a:["A cognitive model is a simplified picture of a mental process. It shows the parts and how they connect.","It leaves details out on purpose, so it is easier to test and understand.","Example: the multi-store model shows memory as three stores."]},
+ {t:"how", q:"Why do psychologists use models if they leave things out?", a:["A model makes a complicated process simple enough to explain and to test with experiments.","The cost: it can miss important details. The multi-store model says nothing about the brain, or about culture."]},
+ {t:"how", q:"What does a 4-mark short answer need?", a:["1. Say what the thing is.","2. Explain how or why it works.","3. Give one example.","4. Explain why the example fits: 'This shows … because …'","An example with no explanation stays in the bottom band."]},
+ {t:"how", q:"How is the 15-mark essay question built?", a:["One context + one topic from that context + one concept.","Example: 'Discuss measurement in relation to cognitive models of memory.'","You are given the concept. You cannot choose it."]},
+ {t:"what", q:"What are the six concepts?", a:["Bias, causality, change, measurement, perspective, responsibility."]},
+]},
+
+{ group:"Concepts", name:"Bias", cards:[
+ {t:"what", q:"What is bias?", a:["A bias is something that pushes thinking or research in one direction, so it becomes less objective.","It is a systematic distortion, not a random mistake."]},
+ {t:"how", q:"Why does bias matter in psychology?", a:["If research is biased, the results may not show what is really true.","Psychologists have to spot bias and use controls to reduce it.","Bias also affects everyday decisions, because our thinking takes shortcuts."]},
+ {t:"how", q:"Bias in the research process: what are three types?", a:["Researcher bias: the researcher's expectations affect the results.","Participant bias: participants change their behaviour because they guess the aim (demand characteristics).","Sampling bias: the sample does not represent the wider population."]},
+ {t:"how", q:"How can researchers control for bias?", a:["Double-blind procedure: neither researcher nor participant knows the condition.","Standardized instructions: everyone is treated the same way.","Random allocation to conditions, and a sample that represents the population."]},
+ {t:"how", q:"Bias in theories: what does it look like?", a:["Cultural bias: research done mostly on Western students is treated as true for everyone.","Gender bias: findings from one gender are applied to all.","Favouring one approach so much that other explanations are ignored. This leads to reductionism."]},
+ {t:"how", q:"Bias in everyday thinking: what does it look like?", a:["Cognitive biases are predictable errors in judgement.","Anchoring bias: the first number we see pulls our estimate towards it.","Confirmation bias: we look for information that supports what we already believe."]},
+ {t:"how", q:"How is bias different from perspective?", a:["A perspective is a fair way of looking at behaviour, such as the biological approach.","A bias is a distortion that makes conclusions less accurate.","A perspective turns into a bias when it ignores every other explanation."]},
+]},
+{ group:"Concepts", name:"Causality", cards:[
+ {t:"what", q:"What is causality?", a:["Causality is about cause and effect: whether one thing actually makes another thing happen.","Psychologists want to know what causes behaviour, not just what goes along with it."]},
+ {t:"how", q:"Why does causality matter in psychology?", a:["If we know the cause of a behaviour, we can explain it, predict it and change it.","But behaviour usually has several causes working together, so cause-and-effect claims are hard to prove."]},
+ {t:"how", q:"What does a study need before it can claim cause and effect?", a:["It must be a true experiment.","The researcher changes the independent variable, measures the dependent variable, and keeps everything else the same (controls).","Participants are randomly allocated to conditions.","Then the IV is the most likely cause of any change in the DV."]},
+ {t:"how", q:"Why is correlation not causation?", a:["A correlation only shows that two things go together.","We do not know the direction: A may cause B, or B may cause A (bidirectional ambiguity).","A third variable could be causing both.","Example: taxi drivers have a larger hippocampus. Did driving cause it, or do people with a large hippocampus become taxi drivers?"]},
+ {t:"how", q:"What does 'complexity' mean for causality?", a:["Behaviour usually comes from several factors interacting: biological, cognitive and sociocultural.","Saying one factor alone causes a behaviour is reductionist: it is too simple."]},
+ {t:"how", q:"How is causality different from change?", a:["Causality asks: what made this happen?","Change asks: what is different now, and how can we make it different?","We can see that something changed without knowing what caused it."]},
+]},
+{ group:"Concepts", name:"Change", cards:[
+ {t:"what", q:"What is change?", a:["Change is about how behaviour, thinking or the brain becomes different over time.","It is also about how psychology can be used to make behaviour different."]},
+ {t:"how", q:"Why does change matter in psychology?", a:["A lot of psychology aims to change behaviour: learning, treatment, healthier habits.","So we need to know whether change is possible, what helps it, what blocks it, and whether it lasts."]},
+ {t:"how", q:"What kinds of change are there?", a:["Gradual or sudden: learning a skill is gradual; a brain injury is sudden.","Planned or unplanned: studying for a test is planned; forgetting is unplanned.","Example: neuroplasticity is the brain changing because of experience."]},
+ {t:"how", q:"How can psychology make change happen?", a:["Operant conditioning: reinforce the behaviour you want.","Social learning: show a model being rewarded for the behaviour.","Memory strategies such as testing yourself.","We then judge effectiveness: did the behaviour really change, and did the change last?"]},
+ {t:"how", q:"What limits change?", a:["Resistance: habits and biases stay even when we know about them.","Free will versus determinism: do we choose our behaviour, or is it decided by biology and environment?"]},
+ {t:"how", q:"How do researchers measure change?", a:["They measure the same people more than once: before and after (repeated measures), or over a long time (longitudinal).","Example: scanning people's brains before and after they learn to juggle."]},
+ {t:"how", q:"How is change different from causality?", a:["Change describes what becomes different. Causality explains why.","A study can show that people's scores changed without proving what caused the change."]},
+]},
+{ group:"Concepts", name:"Measurement", cards:[
+ {t:"what", q:"What is measurement?", a:["Measurement is how psychologists turn behaviour and mental processes into data.","The problem: most of what psychologists study, like memory or thinking, cannot be seen directly."]},
+ {t:"how", q:"Why does measurement matter in psychology?", a:["A conclusion is only as good as the measurement behind it.","If the measure does not really capture the behaviour, the findings do not mean what we think they mean."]},
+ {t:"how", q:"What is operationalization?", a:["Operationalization means defining a variable so exactly that it can be measured.","Vague: 'memory'. Operationalized: 'the number of words correctly recalled from a list of 15'."]},
+ {t:"how", q:"What is the difference between reliable and valid?", a:["Reliable: the measure gives consistent results when repeated.","Valid: the measure really measures what it claims to measure.","A measure can be reliable but not valid."]},
+ {t:"how", q:"What is the difference between direct and indirect measurement?", a:["Direct: we count the behaviour itself, such as words recalled.","Indirect: we infer something we cannot see. A brain scan shows structure or blood flow, not thoughts. A bias is inferred from the difference between two groups."]},
+ {t:"how", q:"What types of data are there?", a:["Quantitative: numbers. Easy to compare and analyse.","Qualitative: words. Rich detail, harder to compare.","Self-report data can be inaccurate, because people forget or want to look good.","Triangulation: using more than one method to check a finding."]},
+ {t:"how", q:"How is measurement different from bias?", a:["A measurement problem: the tool does not capture the behaviour well. Word lists are not the same as everyday memory.","A bias: something pushes the results in one direction, like the researcher's expectations.","A weak measure can exist without any bias."]},
+]},
+{ group:"Concepts", name:"Perspective", cards:[
+ {t:"what", q:"What is perspective?", a:["A perspective is a way of looking at behaviour.","IB Psychology uses three: the biological, cognitive and sociocultural approaches. Each has its own assumptions about what matters and how to study it."]},
+ {t:"how", q:"Why does perspective matter in psychology?", a:["Human behaviour is too complex for one explanation.","Each perspective shows some things and misses others.","A good answer asks: what would another perspective add?"]},
+ {t:"how", q:"How would each approach explain memory?", a:["Biological: the hippocampus is needed to form new long-term memories.","Cognitive: the multi-store model shows information moving between stores.","Sociocultural: our culture gives us the schemas we use when we remember.","Using only one of these gives an incomplete picture."]},
+ {t:"how", q:"What is the difference between an emic and an etic approach?", a:["Etic: studying behaviour from the outside, comparing cultures with the same measures.","Emic: studying behaviour from inside one culture, in that culture's own terms."]},
+ {t:"how", q:"How is perspective different from bias?", a:["A perspective is a fair lens: one useful way of explaining behaviour.","A bias is a distortion.","Looking at memory biologically is a perspective. Claiming biology is the only thing that matters is a bias."]},
+]},
+{ group:"Concepts", name:"Responsibility", cards:[
+ {t:"what", q:"What is responsibility?", a:["Responsibility is about the duties psychologists have.","They must treat participants (people and animals) properly, and think about how their findings are used."]},
+ {t:"how", q:"Why does responsibility matter in psychology?", a:["Research uses real people, and researchers have power over them.","Some famous older studies caused real distress.","Ethical rules also change how a study is run, which can change the results."]},
+ {t:"how", q:"What do researchers owe their participants?", a:["Informed consent: they agree, knowing what will happen.","Right to withdraw at any time.","Protection from harm.","Anonymity.","Debriefing: the full aim is explained afterwards, especially if there was deception."]},
+ {t:"how", q:"How can ethics change the results of a study?", a:["If participants know the full aim, they may change their behaviour (demand characteristics).","If people withdraw, the sample changes.","Anonymity can make self-report answers more honest."]},
+ {t:"how", q:"What are researchers' responsibilities when using animals?", a:["The three Rs.","Reduce: use as few animals as possible.","Refine: change the procedure to minimize suffering.","Replace: use alternatives when they exist."]},
+ {t:"how", q:"What responsibility do psychologists have to society?", a:["Report findings honestly, including how uncertain they are.","Avoid creating stigma for groups of people.","Think about how findings are applied. Conditioning and anchoring can be used to manipulate people."]},
+ {t:"how", q:"How is responsibility different from bias?", a:["Responsibility is about right and wrong (ethics). Bias is about accuracy.","A study can be ethical but biased, or unbiased but unethical."]},
+]},
+
+{ group:"Biological", name:"Localization of function", cards:[
+ {t:"what", q:"What is localization of function?", a:["Localization of function is the idea that specific parts of the brain do specific jobs.","For example, the hippocampus is needed to form new long-term memories."]},
+ {t:"how", q:"Localization: which brain areas do which jobs?", a:["Hippocampus: forming new long-term memories.","Broca's area: producing speech.","Occipital lobe: vision.","Motor cortex: voluntary movement."]},
+ {t:"how", q:"How do we know a function is localized?", a:["If damage to one area causes the loss of one function while other functions stay normal, that function depends on that area.","Brain scans can also show which area is larger or more active."]},
+ {t:"how", q:"What are the limits of localization?", a:["It is not strict. Complex behaviour uses networks of areas working together.","The brain can also reorganize after injury (neuroplasticity), so functions are not fixed in one place forever."]},
+ {t:"example", q:"Give an example of localization of function.", a:["Study: the case of H.M. (Milner).","Aim: to find out how removing the hippocampus affected memory.","Method: H.M. had his hippocampus removed to treat epilepsy. Researchers studied him for many years with memory tests and observations.","Results: he could not form new long-term memories of facts or events. His short-term memory still worked, and he could learn new motor skills.","This shows: forming new long-term memories depends on the hippocampus, while other kinds of memory depend on other areas. So the function is localized."]},
+]},
+{ group:"Biological", name:"Brain imaging techniques", cards:[
+ {t:"what", q:"What are brain imaging techniques?", a:["Brain imaging techniques produce pictures of the living brain without surgery.","MRI shows the structure of the brain. fMRI shows which areas are active."]},
+ {t:"how", q:"How does MRI work, and what does it show?", a:["MRI uses a strong magnetic field and radio waves to make a detailed 3D picture.","It shows structure: the size and shape of brain areas.","Researchers use it to compare brain areas between groups of people."]},
+ {t:"how", q:"How does fMRI work, and what does it show?", a:["Active brain areas use more oxygen, so more blood flows to them.","fMRI measures these changes in blood oxygen while a person does a task.","It shows activity. It is an indirect measure: it shows blood flow, not thoughts."]},
+ {t:"how", q:"Why is brain imaging useful, and what are its limits?", a:["Useful: we can study healthy, living brains and link them to behaviour.","Limits: most findings are correlations, so they do not prove cause. Scanners are expensive, and lying still in a noisy machine is an artificial situation."]},
+ {t:"example", q:"Give an example of brain imaging being used.", a:["Study: Maguire's London taxi drivers.","Aim: to see whether taxi drivers' brains differ because of their navigation experience.","Method: MRI scans of taxi drivers were compared with scans of men who did not drive taxis.","Results: taxi drivers had more grey matter in the back part of the hippocampus. The longer they had been driving, the larger it was.","This shows: MRI let researchers see a structural difference in living brains and link it to a behaviour, which would not be possible without imaging."]},
+]},
+{ group:"Biological", name:"Neuroplasticity", cards:[
+ {t:"what", q:"What is neuroplasticity?", a:["Neuroplasticity is the brain's ability to change its structure and connections.","It changes in response to experience, learning or injury."]},
+ {t:"how", q:"Neuroplasticity: how does the brain build connections?", a:["When we practise something, the neurons involved fire together again and again.","The connections (synapses) between them get stronger, and new connections grow.","Short version: use it and it grows."]},
+ {t:"how", q:"Neuroplasticity: what is synaptic pruning?", a:["Connections that are not used become weaker and are removed.","This makes the brain more efficient.","Short version: use it or lose it."]},
+ {t:"how", q:"Why does neuroplasticity matter for behaviour?", a:["It means the brain adapts to what the environment demands.","Areas that are used a lot can gain grey matter.","After an injury, other areas can sometimes take over a lost function."]},
+ {t:"example", q:"Give an example of neuroplasticity.", a:["Study: Draganski's juggling study.","Aim: to see whether learning a new skill changes brain structure.","Method: non-jugglers had an MRI scan. Half then learned to juggle for three months and were scanned again. They then stopped juggling for three months and were scanned a third time.","Results: the jugglers gained grey matter in areas that process visual movement. After they stopped, it shrank again. The control group did not change.","This shows: practice built the brain tissue and lack of practice reduced it, so the brain changes with experience."]},
+]},
+{ group:"Biological", name:"Neurotransmission", cards:[
+ {t:"what", q:"What is neurotransmission?", a:["Neurotransmission is how neurons send messages to each other.","They use chemicals called neurotransmitters, which cross the tiny gap (synapse) between two neurons."]},
+ {t:"how", q:"What are the four steps of neurotransmission?", a:["1. An electrical impulse reaches the end of a neuron.","2. Vesicles release neurotransmitter into the synaptic cleft (the gap).","3. The neurotransmitter binds to receptors on the next neuron.","4. The next neuron responds: it becomes more or less likely to fire."]},
+ {t:"how", q:"What is the difference between excitatory and inhibitory?", a:["Excitatory: makes the next neuron more likely to fire.","Inhibitory: makes the next neuron less likely to fire.","The receiving neuron adds up many messages before it fires. A message changes the chance of firing; it does not guarantee it."]},
+ {t:"how", q:"What is the difference between an agonist and an antagonist?", a:["Agonist: a chemical that binds to a receptor and switches it on.","Antagonist: a chemical that binds to a receptor and blocks it, so nothing can switch it on."]},
+ {t:"example", q:"Give an example of neurotransmission affecting behaviour.", a:["Example: endorphins and pain.","What happens: endorphins are the body's own chemical messengers. They bind to opioid receptors (they are agonists), and this reduces pain signals.","The drug naloxone is an antagonist. It blocks the same receptors, which is how it reverses an opioid overdose.","This shows: what we feel and do depends on which chemical binds to the receptors at the synapse."]},
+]},
+
+{ group:"Cognitive", name:"Classical conditioning", cards:[
+ {t:"what", q:"What is classical conditioning?", a:["Classical conditioning is learning by association.","A neutral stimulus is repeatedly paired with something that naturally causes a reflex, until the neutral stimulus causes the response on its own."]},
+ {t:"how", q:"Classical conditioning: what do NS, UCS, UCR, CS and CR mean?", a:["NS, neutral stimulus: causes no response at first (a bell).","UCS, unconditioned stimulus: naturally causes a response (food).","UCR, unconditioned response: the natural reflex (salivating to food).","CS, conditioned stimulus: the old neutral stimulus after learning (the bell).","CR, conditioned response: the learned response (salivating to the bell)."]},
+ {t:"how", q:"What are the three stages of classical conditioning?", a:["Before: the UCS causes the UCR. The NS causes nothing.","During: the NS is presented just before the UCS, again and again.","After: the NS has become a CS. On its own it causes the CR."]},
+ {t:"how", q:"What makes classical conditioning stronger or weaker?", a:["Stronger: the cue reliably predicts the outcome, the two are close together in time, and the pairing is repeated.","Weaker: if the CS keeps appearing without the UCS, the response fades. This is called extinction."]},
+ {t:"example", q:"Give an example of classical conditioning.", a:["Study: Pavlov's dogs.","Aim: to see whether dogs could learn to salivate to a neutral stimulus.","Method: a sound was played just before the dogs were given food. This was repeated many times. The amount of saliva was measured.","Results: the dogs began to salivate when they heard the sound alone, with no food.","This shows: the dogs learned an association. The sound (NS) became a CS because it predicted food (UCS)."]},
+]},
+{ group:"Cognitive", name:"Operant conditioning", cards:[
+ {t:"what", q:"What is operant conditioning?", a:["Operant conditioning is learning from consequences.","Behaviour followed by a good consequence becomes more likely. Behaviour followed by a bad consequence becomes less likely."]},
+ {t:"how", q:"What is reinforcement? Give both types.", a:["Reinforcement makes a behaviour more likely.","Positive reinforcement: adding something pleasant (praise for answering).","Negative reinforcement: removing something unpleasant (the car beeping stops when you put on the seat belt).","Negative reinforcement is not punishment."]},
+ {t:"how", q:"What is punishment? Give both types.", a:["Punishment makes a behaviour less likely.","Positive punishment: adding something unpleasant (extra homework).","Negative punishment: removing something pleasant (phone taken away)."]},
+ {t:"how", q:"Which two questions sort any operant conditioning example?", a:["1. Should the behaviour happen more or less? More = reinforcement. Less = punishment.","2. Is something added or removed? Added = positive. Removed = negative."]},
+ {t:"how", q:"What is shaping?", a:["Shaping means reinforcing small steps that get closer and closer to the target behaviour.","It is how complex behaviours are taught."]},
+ {t:"example", q:"Give an example of operant conditioning.", a:["Study: Skinner's box.","Aim: to see how consequences affect behaviour.","Method: a hungry rat was placed in a box with a lever. When the rat pressed the lever, a food pellet was delivered.","Results: the rat pressed the lever more and more often. When the food stopped, the lever pressing faded.","This shows: the behaviour increased because it was followed by a reward (positive reinforcement), and decreased when the reward stopped."]},
+]},
+{ group:"Cognitive", name:"Anchoring bias", cards:[
+ {t:"what", q:"What is anchoring bias?", a:["Anchoring bias is the tendency to rely too much on the first piece of information we get (the anchor) when we make a judgement.","Our final answer stays close to that starting point, even when the anchor is irrelevant."]},
+ {t:"how", q:"How does anchoring bias work?", a:["When we are unsure, we grab the first number available and use it as a starting point.","We then adjust away from it, but adjusting takes effort, so we stop too soon.","This is called insufficient adjustment."]},
+ {t:"how", q:"How does anchoring link to System 1 and System 2?", a:["System 1 quickly accepts the anchor as a starting point.","System 2 should correct it, but it is slow and takes effort, so it does not correct enough.","This is why the anchor works even when we know it is random."]},
+ {t:"example", q:"Give an example of anchoring bias.", a:["Study: Tversky and Kahneman's wheel.","Aim: to see whether a random number changes people's estimates.","Method: participants spun a wheel that was rigged to stop on a low number or a high number. They then estimated the percentage of African countries in the United Nations.","Results: people who saw the high number gave much higher estimates than people who saw the low number.","This shows: an obviously random number still worked as a starting point, and people did not adjust far enough away from it."]},
+]},
+{ group:"Cognitive", name:"Confirmation bias", cards:[
+ {t:"what", q:"What is confirmation bias?", a:["Confirmation bias is the tendency to look for, notice and remember information that supports what we already believe.","We ignore or explain away information that goes against it."]},
+ {t:"how", q:"In which three ways does confirmation bias work?", a:["Search: we look for evidence that agrees with us.","Interpretation: we read unclear evidence as support for our view.","Memory: we remember the evidence that fits and forget the rest."]},
+ {t:"how", q:"Why does confirmation bias happen, and what is the result?", a:["Agreeing with ourselves is quick and takes little effort (System 1). Testing whether we are wrong takes effort.","Result: beliefs stay in place even when they are wrong, and decisions are based on one-sided evidence."]},
+ {t:"example", q:"Give an example of confirmation bias.", a:["Study: Wason's 2-4-6 task.","Aim: to see whether people test their ideas by trying to confirm them.","Method: participants were told that 2-4-6 follows a rule. They suggested their own sets of three numbers and were told yes or no. Then they stated the rule.","Results: most people only tried numbers that fitted their own idea (such as 8-10-12). They rarely tried numbers that could prove them wrong, so many gave the wrong rule. The real rule was 'any numbers going up'.","This shows: people look for evidence that confirms their belief instead of testing it."]},
+]},
+{ group:"Cognitive", name:"Dual processing theory", cards:[
+ {t:"what", q:"What is dual processing theory?", a:["Dual processing theory says we have two ways of thinking.","System 1 is fast and automatic. System 2 is slow and deliberate."]},
+ {t:"how", q:"What is System 1 like?", a:["Fast, automatic, no effort.","It uses mental shortcuts (heuristics).","It runs all the time, and it is where biases come from."]},
+ {t:"how", q:"What is System 2 like?", a:["Slow, careful, logical.","It takes effort and has limited capacity.","It is 'lazy': we only use it when we have to."]},
+ {t:"how", q:"How do System 1 and System 2 work together?", a:["System 1 produces a quick answer.","System 2 can check it, but often does not, especially when we are tired, rushed or overloaded.","When System 2 does not check, the quick answer stands, and that is when biased decisions happen."]},
+ {t:"example", q:"Give an example of dual processing.", a:["Example: the bat and ball problem.","The problem: a bat and a ball cost 1.10 in total. The bat costs 1.00 more than the ball. How much does the ball cost?","What happens: most people quickly say 0.10. The correct answer is 0.05.","This shows: System 1 gives a fast answer that feels right, and System 2 often does not check it. Getting it right takes slow, effortful thinking."]},
+]},
+{ group:"Cognitive", name:"Schema theory", cards:[
+ {t:"what", q:"What is schema theory?", a:["A schema is a mental framework of knowledge built from experience.","Schema theory says we use schemas to make sense of new information and to remember it."]},
+ {t:"how", q:"How do schemas affect taking in information (encoding)?", a:["Schemas tell us what to pay attention to.","They help us understand and organize new information.","Information that fits a schema is easier to understand and store."]},
+ {t:"how", q:"How do schemas affect remembering (retrieval)?", a:["Memory is reconstructive: we rebuild memories instead of replaying them.","We fill gaps with what our schema says should be there.","So details can be changed or added without us noticing."]},
+ {t:"how", q:"What are the benefits and costs of schemas?", a:["Benefit: they save mental effort and let us understand situations quickly.","Cost: they cause memory errors, and they can lead to stereotypes."]},
+ {t:"example", q:"Give an example of schema theory.", a:["Study: Bransford and Johnson.","Aim: to see whether activating a schema helps people understand and remember.","Method: participants heard a vague passage that was really about washing clothes. Some were told the title before, some after, some not at all. They then recalled as much as they could.","Results: people who heard the title before understood and recalled much more. Hearing the title afterwards did not help.","This shows: a schema has to be active when information comes in, because it is used to make sense of the information as we store it."]},
+]},
+{ group:"Cognitive", name:"Cognitive load theory", cards:[
+ {t:"what", q:"What is cognitive load theory?", a:["Cognitive load theory says working memory can only handle a small amount of information at once.","If it is overloaded, learning suffers."]},
+ {t:"how", q:"Cognitive load theory: how do working memory and long-term memory fit together?", a:["Working memory is small and limited.","Long-term memory is huge.","Learning means building schemas in long-term memory. Once a schema exists, it takes up less space in working memory."]},
+ {t:"how", q:"What are the three types of cognitive load?", a:["Intrinsic load: how hard the material itself is.","Extraneous load: extra effort caused by poor presentation, such as a cluttered slide.","Germane load: the useful effort that builds schemas."]},
+ {t:"how", q:"How is cognitive load theory used to improve learning?", a:["Reduce extraneous load, so working memory is free for learning.","Remove clutter. Keep text next to the diagram it describes. Break material into chunks. Give worked examples to beginners."]},
+ {t:"example", q:"Give an example of cognitive load theory.", a:["Study: Sweller and Cooper's worked examples.","Aim: to see whether studying worked examples helps more than solving problems.","Method: students learned algebra either by studying worked examples or by solving the same problems themselves.","Results: the worked-example group later solved similar problems faster and with fewer errors.","This shows: searching for a solution fills working memory. A worked example removes that load, so capacity is left for learning the method."]},
+]},
+{ group:"Cognitive", name:"Multi-store model", cards:[
+ {t:"what", q:"What is the multi-store model of memory?", a:["The multi-store model (Atkinson and Shiffrin) describes memory as three separate stores: sensory memory, short-term memory and long-term memory.","Information flows through them in order."]},
+ {t:"how", q:"Multi-store model: what happens in sensory memory?", a:["Sensory memory holds everything coming in from the senses for a very short time (about a second).","Only what we pay attention to moves on to short-term memory. The rest is lost."]},
+ {t:"how", q:"Multi-store model: what is short-term memory like?", a:["Capacity: about 7 items, plus or minus 2.","Duration: about 18 to 30 seconds without rehearsal.","Information is lost when it fades or when new information pushes it out."]},
+ {t:"how", q:"Multi-store model: how does information get into long-term memory?", a:["By rehearsal: repeating the information keeps it in short-term memory and transfers it to long-term memory.","Long-term memory has unlimited capacity and can last a lifetime.","To use a memory, we retrieve it back into short-term memory."]},
+ {t:"how", q:"What are the limits of the multi-store model?", a:["It is too simple.","Short-term memory is not a single store (the working memory model shows this).","Rehearsal is not the only way to remember: things that are meaningful are remembered without it."]},
+ {t:"example", q:"Give an example that supports the multi-store model.", a:["Study: Glanzer and Cunitz.","Aim: to test whether short-term and long-term memory are separate stores.","Method: participants heard a list of words. They recalled them either straight away or after a 30-second counting task.","Results: recalling straight away, people remembered the first words (primacy) and the last words (recency). After counting, the recency effect disappeared but the primacy effect stayed.","This shows: the first words had been rehearsed into long-term memory. The last words were still in short-term memory and were wiped by counting. So there are two separate stores."]},
+]},
+{ group:"Cognitive", name:"Working memory model", cards:[
+ {t:"what", q:"What is the working memory model?", a:["The working memory model (Baddeley and Hitch) says short-term memory is not one store.","It is an active system with several parts that hold information and work on it."]},
+ {t:"how", q:"Working memory model: what does the central executive do?", a:["The central executive is the boss.","It controls attention and sends tasks to the other parts.","It has limited capacity and does not store information itself."]},
+ {t:"how", q:"Working memory model: what does the phonological loop do?", a:["The phonological loop deals with sound and words.","It has an 'inner ear' that holds what we hear for a couple of seconds, and an 'inner voice' that repeats it to keep it there."]},
+ {t:"how", q:"Working memory model: what does the visuospatial sketchpad do?", a:["The visuospatial sketchpad deals with visual and spatial information: what things look like and where they are.","It is sometimes called the 'inner eye'."]},
+ {t:"how", q:"Working memory model: what does the episodic buffer do?", a:["The episodic buffer was added later.","It combines information from the other parts and from long-term memory into one complete episode."]},
+ {t:"how", q:"What does the working memory model predict about doing two tasks at once?", a:["Two tasks that use the same part interfere with each other (two verbal tasks).","Two tasks that use different parts can be done together (one verbal, one visual)."]},
+ {t:"example", q:"Give an example that supports the working memory model.", a:["Study: Baddeley and Hitch's dual-task study.","Aim: to see whether people can do two short-term memory tasks at the same time.","Method: participants did a reasoning task (true or false questions) while repeating a string of digits out loud.","Results: reasoning was a little slower, but people still answered accurately.","This shows: if short-term memory were one store, the digits would fill it and reasoning would fail. Because both were possible, there must be separate parts."]},
+]},
+
+{ group:"Sociocultural", name:"Social learning theory", cards:[
+ {t:"what", q:"What is social learning theory?", a:["Social learning theory (Bandura) says we learn by watching other people, called models, and seeing what happens to them.","We do not have to experience the consequences ourselves."]},
+ {t:"how", q:"Which four things are needed for social learning?", a:["Attention: we notice the model's behaviour.","Retention: we remember it.","Reproduction: we are able to copy it.","Motivation: we have a reason to copy it."]},
+ {t:"how", q:"What is vicarious reinforcement?", a:["Vicarious reinforcement means learning from someone else's consequences.","If we see a model rewarded, we are more likely to copy the behaviour. If we see a model punished, we are less likely to."]},
+ {t:"how", q:"Which models are we most likely to copy?", a:["Models who are similar to us, who have high status, or whom we like.","We are also more likely to copy when we believe we can do the behaviour (self-efficacy)."]},
+ {t:"example", q:"Give an example of social learning theory.", a:["Study: Bandura's Bobo doll study.","Aim: to see whether children copy aggression they have seen in an adult.","Method: children watched an adult being aggressive to a Bobo doll, an adult playing calmly, or no adult. Then each child was observed alone in a room with toys, including the doll.","Results: children who saw the aggressive adult were more aggressive, and often copied the exact actions and words.","This shows: the children learned new behaviour just by watching a model, without being rewarded themselves."]},
+]},
+
+{ group:"Memory in context", name:"Biological factors in memory", cards:[
+ {t:"what", q:"What is a biological factor in memory?", a:["Memory depends on the brain.","One key biological factor is the hippocampus, a structure that is needed to form new long-term memories."]},
+ {t:"how", q:"How does the hippocampus affect memory?", a:["The hippocampus helps move information from short-term memory into long-term memory (consolidation).","If it is damaged, old memories can remain, but new ones cannot be formed."]},
+ {t:"how", q:"Can memory-related brain areas change?", a:["Yes, through neuroplasticity.","The hippocampus can grow with heavy use. London taxi drivers, who memorize thousands of streets, have a larger back part of the hippocampus."]},
+ {t:"example", q:"Give an example of a biological factor in memory.", a:["Study: the case of H.M. (Milner). You already know this one from localization.","Aim: to find out how removing the hippocampus affected memory.","Method: after surgery for epilepsy, H.M. was studied for many years with memory tests and observations.","Results: he could not form new long-term memories, but his short-term memory and older memories were largely intact.","This shows: a biological structure, the hippocampus, is necessary for turning short-term memories into long-term ones."]},
+]},
+{ group:"Memory in context", name:"Cultural factors in memory", cards:[
+ {t:"what", q:"What is a cultural factor in memory?", a:["Culture shapes what we remember and how we remember it.","It does this through the schemas our culture gives us and the memory strategies we are taught."]},
+ {t:"how", q:"How do cultural schemas affect memory?", a:["We understand new information using schemas from our own culture.","When we recall something unfamiliar, we change it to fit those schemas: we leave out strange details and swap in familiar ones."]},
+ {t:"how", q:"How does schooling affect memory?", a:["Strategies such as rehearsal and grouping items into categories are taught in school.","They are learned, not universal. People with a different kind of education may use other strategies, such as remembering through stories."]},
+ {t:"example", q:"Give an example of a cultural factor in memory.", a:["Study: Bartlett's 'War of the Ghosts'.","Aim: to see how cultural background affects memory of a story.","Method: British participants read a Native American folk story, then retold it several times over days and weeks.","Results: the story became shorter. Unfamiliar details were dropped or changed to fit British culture: 'canoe' became 'boat'.","This shows: people rebuilt the story using their own cultural schemas, so culture changed what was remembered."]},
+]},
+{ group:"Memory in context", name:"Environmental influences on memory", cards:[
+ {t:"what", q:"What is an environmental influence on memory?", a:["Memory can be changed by things that happen around us after an event.","One example is misleading information, such as the way a question is worded."]},
+ {t:"how", q:"Why can information after an event change a memory?", a:["Memory is reconstructive. It is not a recording.","Each time we recall an event, we rebuild it, and new information can get mixed in with the original memory."]},
+ {t:"how", q:"What is a leading question?", a:["A leading question is worded in a way that suggests a particular answer.","The wording can change what the person reports, and even what they later remember."]},
+ {t:"example", q:"Give an example of an environmental influence on memory.", a:["Study: Loftus and Palmer.","Aim: to see whether the wording of a question changes memory of an event.","Method: students watched film clips of car crashes. They were asked how fast the cars were going when they 'smashed', 'collided', 'bumped', 'hit' or 'contacted' each other.","Results: 'smashed' gave the highest speed estimates and 'contacted' the lowest.","This shows: one word in a question changed what people reported, so information from the environment after the event can alter memory."]},
+]},
+{ group:"Memory in context", name:"Improving memory", cards:[
+ {t:"what", q:"How can memory be improved?", a:["Memory can be improved with strategies based on research.","One of the most effective is retrieval practice: testing yourself instead of rereading."]},
+ {t:"how", q:"How does retrieval practice work?", a:["Pulling information out of memory strengthens the memory more than reading it again.","It also shows you what you do not know yet.","Flashcards work for this reason."]},
+ {t:"how", q:"How does chunking improve memory?", a:["Chunking means grouping items into meaningful units.","Short-term memory holds about 7 items, but each item can be a chunk, so more information fits."]},
+ {t:"how", q:"How does spacing improve memory?", a:["Spacing means spreading study over several sessions instead of cramming.","Each time you come back, you have to retrieve the information again, which strengthens it."]},
+ {t:"example", q:"Give an example of a strategy that improves memory.", a:["Study: Roediger and Karpicke.","Aim: to compare testing yourself with rereading.","Method: students read a passage. One group reread it. The other group wrote down everything they could recall. Both took a final test after five minutes or after one week.","Results: after five minutes, rereading was slightly better. After one week, the group that had tested themselves remembered clearly more.","This shows: retrieval practice produces longer-lasting memory than rereading, so it is an effective way to improve memory."]},
+]},
+];
+
+(function(){
+  const TYPES=[["what","What is it?"],["how","How / why"],["example","Example"]];
+  const TYPE_LABEL={what:"What is it?",how:"How / why",example:"Example"};
+  const KEY="ibpsych-flashcards-v2";
+  const $=id=>document.getElementById(id);
+  // Progress is kept in this browser's localStorage: {known:{cardId:1}, seen:{cardId:1}}
+  let store={known:{},seen:{}};
+  try{
+    const raw=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(raw&&raw.known){store={known:raw.known||{},seen:raw.seen||{}}}
+    else{const old=JSON.parse(localStorage.getItem("ibpsych-flashcards-v1")||"null");if(old){store.known=old;store.seen={...old}}}
+  }catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+  const known=id=>!!store.known[id], seen=id=>!!store.seen[id]||!!store.known[id];
+
+  const ALL=[];
+  DECKS.forEach(d=>d.cards.forEach((c,i)=>ALL.push({...c,group:d.group,topic:d.name,id:d.name+"|"+i})));
+  const GROUPS=[...new Set(DECKS.map(d=>d.group))];
+  const state={groups:new Set(),topics:new Set(),types:new Set(),unknown:false,shuffle:false,list:[],i:0,flipped:false};
+
+  // Multi-select chips: an empty set means "everything".
+  function chips(el,items,set,after){
+    el.innerHTML="";
+    const mk=(label,on,fn)=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=label;b.setAttribute("aria-pressed",String(on));b.onclick=()=>{fn();if(after)after();build()};el.appendChild(b)};
+    mk("All",set.size===0,()=>set.clear());
+    items.forEach(([v,label])=>mk(label,set.has(v),()=>{set.has(v)?set.delete(v):set.add(v)}));
+  }
+  const visibleTopics=()=>DECKS.filter(d=>state.groups.size===0||state.groups.has(d.group)).map(d=>d.name);
+  const inScope=c=>(state.groups.size===0||state.groups.has(c.group))&&(state.topics.size===0||state.topics.has(c.topic))&&(state.types.size===0||state.types.has(c.t));
+
+  function build(){
+    const vis=visibleTopics();
+    [...state.topics].forEach(t=>{if(!vis.includes(t))state.topics.delete(t)});
+    chips($("groups"),GROUPS.map(g=>[g,g]),state.groups);
+    chips($("topics"),vis.map(n=>[n,n]),state.topics);
+    chips($("types"),TYPES,state.types);
+    $("topicsum").textContent="Topics: "+(state.topics.size?state.topics.size+" chosen":"all "+vis.length)+" (tap to choose)";
+    let list=ALL.filter(c=>inScope(c)&&(!state.unknown||!known(c.id)));
+    if(state.shuffle){list=list.slice();for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}}
+    state.list=list;state.i=0;state.flipped=false;render();
+  }
+  function line(text){
+    const p=document.createElement("p");
+    const m=text.match(/^([A-Z][A-Za-z0-9 ,'-]{0,34}?):\s(.*)$/);
+    if(m){const b=document.createElement("b");b.textContent=m[1]+": ";p.appendChild(b);p.appendChild(document.createTextNode(m[2]))}
+    else p.textContent=text;
+    return p;
+  }
+  const pct=(n,d)=>(d?100*n/d:0)+"%";
+  function meter(got,sn,total){
+    const m=document.createElement("div");m.className="meter";
+    const a=document.createElement("i");a.className="seen";a.style.width=pct(sn,total);
+    const b=document.createElement("i");b.className="got";b.style.width=pct(got,total);
+    m.appendChild(a);m.appendChild(b);return m;
+  }
+  function progress(){
+    const got=ALL.filter(c=>known(c.id)).length, sn=ALL.filter(c=>seen(c.id)).length;
+    $("progsum").textContent=got+" of "+ALL.length+" got · "+sn+" seen";
+    const totals=$("totals");totals.innerHTML="";
+    [[Math.round(100*got/ALL.length)+"%","Mastery (got it)"],[Math.round(100*sn/ALL.length)+"%","Coverage (seen)"],[DECKS.filter(d=>d.cards.every((c,i)=>known(d.name+"|"+i))).length+" / "+DECKS.length,"Topics finished"]]
+      .forEach(([v,l])=>{const d=document.createElement("div");d.className="total";const b=document.createElement("b");b.textContent=v;const s=document.createElement("span");s.textContent=l;d.appendChild(b);d.appendChild(s);totals.appendChild(d)});
+    const rows=$("rows");rows.innerHTML="";
+    GROUPS.forEach(g=>{
+      const h=document.createElement("div");h.className="pgroup";h.textContent=g;rows.appendChild(h);
+      DECKS.filter(d=>d.group===g).forEach(d=>{
+        const ids=d.cards.map((c,i)=>d.name+"|"+i), k=ids.filter(known).length, sn2=ids.filter(seen).length;
+        const r=document.createElement("button");r.type="button";r.className="prow";
+        r.setAttribute("aria-label",d.name+": got "+k+" of "+ids.length+", seen "+sn2+". Study this topic.");
+        const n=document.createElement("span");n.className="n";n.textContent=d.name;
+        const c=document.createElement("span");c.className="c";c.textContent=k+" / "+ids.length;
+        r.appendChild(n);r.appendChild(meter(k,sn2,ids.length));r.appendChild(c);
+        r.onclick=()=>{state.groups.clear();state.topics.clear();state.topics.add(d.name);state.types.clear();build();$("stage").scrollIntoView({behavior:"smooth",block:"center"})};
+        rows.appendChild(r);
+      });
+    });
+  }
+  function render(){
+    const stage=$("stage"),c=state.list[state.i];
+    const scope=ALL.filter(inScope);
+    const k=scope.filter(x=>known(x.id)).length, sn=scope.filter(x=>seen(x.id)).length;
+    $("known").textContent="In this set: got "+k+" of "+scope.length+" · seen "+sn;
+    $("bar").style.width=pct(k,scope.length);$("barseen").style.width=pct(sn,scope.length);
+    progress();
+    ["prev","next","again","good"].forEach(id=>$(id).disabled=!c);
+    stage.innerHTML="";
+    if(!c){
+      $("count").textContent="No cards";
+      const d=document.createElement("div");d.className="card empty";
+      d.textContent=state.unknown&&scope.length?"You have got every card in this set. Untick the box above to see them again.":"No cards match these choices.";
+      stage.appendChild(d);return;
+    }
+    $("count").textContent="Card "+(state.i+1)+" of "+state.list.length;
+    $("prev").disabled=state.i===0;$("next").disabled=state.i===state.list.length-1;
+    const card=document.createElement("button");card.type="button";card.className="card"+(state.flipped?" back":"");
+    card.setAttribute("aria-label",state.flipped?"Answer. Press to see the question.":"Question. Press to see the answer.");
+    const tags=document.createElement("div");tags.className="tags";
+    [[c.topic,"tag"],[TYPE_LABEL[c.t],"tag type"]].concat(known(c.id)?[["Got it","tag known"]]:[]).forEach(([t,cl])=>{const s=document.createElement("span");s.className=cl;s.textContent=t;tags.appendChild(s)});
+    card.appendChild(tags);
+    if(!state.flipped){
+      const q=document.createElement("p");q.className="q";q.textContent=c.q;card.appendChild(q);
+    }else{
+      const q=document.createElement("p");q.className="qsmall";q.textContent=c.q;card.appendChild(q);
+      const a=document.createElement("div");a.className="a";c.a.forEach(t=>a.appendChild(line(t)));card.appendChild(a);
+    }
+    const h=document.createElement("span");h.className="hint";h.textContent=state.flipped?"Tap to see the question":"Tap to see the answer";card.appendChild(h);
+    card.onclick=flip;stage.appendChild(card);
+  }
+  function flip(){
+    const c=state.list[state.i];if(!c)return;
+    state.flipped=!state.flipped;
+    if(state.flipped&&!store.seen[c.id]){store.seen[c.id]=1;save()}
+    render();const el=document.querySelector(".card");if(el)el.focus();
+  }
+  function go(n){const i=state.i+n;if(i<0||i>=state.list.length)return;state.i=i;state.flipped=false;render()}
+  function mark(v){
+    const c=state.list[state.i];if(!c)return;
+    store.seen[c.id]=1;
+    if(v)store.known[c.id]=1;else delete store.known[c.id];
+    save();
+    if(state.unknown&&v){state.list.splice(state.i,1);if(state.i>=state.list.length)state.i=Math.max(0,state.list.length-1);state.flipped=false;render()}
+    else if(state.i<state.list.length-1)go(1);
+    else{state.flipped=false;render()}
+  }
+  $("unknown").onchange=e=>{state.unknown=e.target.checked;build()};
+  $("shuffle").onchange=e=>{state.shuffle=e.target.checked;build()};
+  $("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);
+  $("again").onclick=()=>mark(false);$("good").onclick=()=>mark(true);
+  $("reset").onclick=()=>{if(confirm("Clear all your progress on this device?")){store={known:{},seen:{}};save();build()}};
+  document.addEventListener("keydown",e=>{
+    if(["SELECT","INPUT","SUMMARY"].includes(e.target.tagName))return;
+    if(e.key===" "){if(e.target.tagName==="BUTTON")return;e.preventDefault();flip()}
+    else if(e.key==="ArrowRight")go(1);
+    else if(e.key==="ArrowLeft")go(-1);
+    else if(e.key==="1")mark(false);
+    else if(e.key==="2")mark(true);
+  });
+  build();
+})();
+</script>
+</body>
+</html>
