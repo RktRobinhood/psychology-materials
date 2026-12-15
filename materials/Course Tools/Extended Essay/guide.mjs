@@ -9,10 +9,9 @@ const wrap=n=>(n+stops.length)%stops.length;
 const find=hash=>stops.findIndex(s=>'#'+s.id===hash);
 function show(i,{push=false,focus=false}={}){
  if(i<0||i>=stops.length)return;
- const old=index;index=i;
+ index=i;
  const headingFocus=focus||document.activeElement?.closest('.stop');
  root.dataset.chapter=String(i);
- root.style.setProperty('--sweep',String(i===old?0:((i-old+stops.length)%stops.length<=stops.length/2?1:-1)));
  scene?.enter(i);
  const section=stops[i];
  stops.forEach((s,j)=>s.hidden=j!==i);
@@ -106,8 +105,8 @@ motion.addEventListener('click',()=>{
 reduce.addEventListener('change',showMotion);
 showMotion();
 if(typeof WebGL2RenderingContext!=='undefined'){
- const canvas=$('#perception'),btn=$('#viewpoint'),frame=$('#scope');
- import('./perception.mjs').then(({observation})=>observation(canvas,btn,frame)).then(controller=>{if(controller){scene=controller;showMotion();scene.enter(index);}}).catch(()=>{});
+ const canvas=$('#perception'),frame=$('#scope');
+ import('./perception.mjs').then(({observation})=>observation(canvas,frame)).then(controller=>{if(controller){scene=controller;showMotion();scene.enter(index);}}).catch(()=>{});
 }
 
 // Only read a document after the reader chooses it. Originals stay at the

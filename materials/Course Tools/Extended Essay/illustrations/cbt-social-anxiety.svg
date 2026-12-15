@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440" role="img" aria-labelledby="title">
+<title>Two chairs in a quiet therapy room</title>
+<defs>
+ <linearGradient id="wall" x2="1" y2="1"><stop stop-color="#142538"/><stop offset="1" stop-color="#344354"/></linearGradient>
+ <linearGradient id="window" x2="0" y2="1"><stop stop-color="#a8bfb8"/><stop offset="1" stop-color="#6c8f94"/></linearGradient>
+ <linearGradient id="chair" x2="1" y2="1"><stop stop-color="#f1cb96"/><stop offset="1" stop-color="#a97461"/></linearGradient>
+ <pattern id="paper" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 6h7" stroke="#d5d9bf" opacity=".05"/></pattern>
+</defs>
+<rect width="720" height="440" fill="url(#wall)"/>
+<path d="M0 334h720v106H0z" fill="#172635"/>
+<path d="M478 0H720V334H478Z" fill="#203245"/>
+<rect x="479" y="44" width="169" height="219" rx="3" fill="#203244" stroke="#bea489" stroke-width="2"/>
+<rect x="490" y="55" width="147" height="194" fill="url(#window)"/>
+<path d="M491 196q34-26 70-18t75-19v90H491z" fill="#345263" opacity=".55"/>
+<path d="M564 54v196m-74-91h147" stroke="#243747" stroke-width="5"/>
+<path d="M487 261h163m-173 9h180" fill="none" stroke="#9fab9b" stroke-width="2"/>
+<path d="M490 249 637 249 603 353 337 353Z" fill="#e5cda0" opacity=".16"/>
+<ellipse cx="380" cy="359" rx="287" ry="38" fill="#0d1a28" opacity=".65"/>
+<path d="M106 367c119-61 362-72 516-12-138 40-411 51-516 12z" fill="#56726c" opacity=".51"/>
+<path d="m163 322-15 55m97-49 17 48m-42-99 8 74m-42-28-41 30" fill="none" stroke="#edc29b" stroke-width="5" stroke-linecap="round"/>
+<path d="M125 215q15-17 39-15l33 2q15 1 22 18l44 101q3 12-13 12l-78 3q-15-2-22-15l-28-88q-4-12 3-18Z" fill="url(#chair)" stroke="#f1cb96" stroke-width="2"/>
+<path d="M159 305q12-14 39-19l46-3 17 39q4 10-13 10l-80 4z" fill="#b68772"/>
+<path d="M131 223q36-14 65-9" fill="none" stroke="#ffe2a9" stroke-opacity=".48" stroke-width="2"/>
+<path d="m503 321 13 51m-97-45-18 45m44-95-9 69m31-20 39 28" fill="none" stroke="#a7baad" stroke-width="5" stroke-linecap="round"/>
+<path d="M526 216q-15-18-39-16l-30 3q-16 2-24 19l-42 99q-4 13 13 13l78 3q14-2 20-15l27-88q5-12-3-18Z" fill="#87aaa1" stroke="#bccec0" stroke-width="2"/>
+<path d="M493 304q-16-15-39-18l-47-2-16 39q-3 10 12 11l79 3z" fill="#5d8b87"/>
+<path d="M521 220q-34-13-63-6" fill="none" stroke="#c5dbca" stroke-opacity=".55" stroke-width="2"/>
+<path d="M294 320h66m-34 1v35m-19 2h38" fill="none" stroke="#a4886d" stroke-width="4" stroke-linecap="round"/>
+<path d="M310 315h32m-30-7h24" fill="none" stroke="#d0b699" stroke-width="3"/>
+<rect width="720" height="440" fill="url(#paper)"/>
+</svg>

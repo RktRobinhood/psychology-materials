@@ -118,9 +118,7 @@ h3{font-size:1.22rem;line-height:1.26}
 .brain-stage{display:none}
 .ready .brain-stage{position:fixed;display:block;inset:57px 0 0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 77% 15%,#50354e 0%,#24192e 43%,#151020 79%)}
 .brain-stage canvas{width:100%;height:100%;position:absolute;inset:0;display:block;opacity:.78}
-:root[data-chapter="0"] .brain-stage canvas{opacity:1}
-.brain-stage:before{content:"";position:absolute;inset:0;background:url('./brain-cover.webp') 90% 12% / min(76vw,930px) auto no-repeat;opacity:.62}
-.brain-stage.rendered:before{visibility:hidden}
+:root[data-chapter="0"] .brain-stage canvas{opacity:.72}
 .brain-stage:after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,#160e22f7 0%,#171022c9 35%,#160e2240 78%),linear-gradient(0deg,#151020 0%,transparent 65%);pointer-events:none}
 .scene-rule{display:none}
 .lab{display:flex;min-height:0;background-color:#171124;color:#fff1e1}
@@ -152,9 +150,6 @@ h3{font-size:1.22rem;line-height:1.26}
 .chapter-sheet p:not([class]){max-width:86ch;margin:.72rem 0}
 .chapter-sheet .steps{margin:1.1rem 0 1.35rem;gap:clamp(.9rem,2.5vw,1.5rem)}
 .chapter-sheet .steps>div{padding-top:.72rem}
-.ready .paper-stop:not([hidden]) .chapter-banner{animation:panel-title 440ms cubic-bezier(.16,.76,.26,1) both}
-:root[data-motion=off] .paper-stop:not([hidden]) .chapter-banner{animation:none}
-@keyframes panel-title{from{opacity:.5;transform:translateX(calc(var(--sweep,1)*12px))}to{opacity:1;transform:none}}
 .question-patterns{margin:1.25rem 0}
 .question-patterns h3{margin:1.15rem 0 .65rem}
 .ee-question-patterns{display:grid;grid-template-columns:minmax(11rem,.6fr) minmax(0,1.4fr);gap:.72rem 1.35rem}
@@ -180,7 +175,6 @@ h3{font-size:1.22rem;line-height:1.26}
  .mast-controls{gap:.3rem}
  #motion{font-size:.68rem;padding:0 .38rem}
  .brain-stage canvas{opacity:.65}
- .brain-stage:before{background-size:110% auto;background-position:35vw 0}
  .brain-stage:after{background:linear-gradient(95deg,#160e22f2,#160e22b9 56%,#160e224f),linear-gradient(0deg,#151020,transparent 75%)}
  .ready .lab{padding-block:1.65rem;min-height:0}
  .lab-copy h1{font-size:clamp(2.95rem,11vw,4.65rem)}
@@ -243,4 +237,17 @@ h3{font-size:1.22rem;line-height:1.26}
  .grade-swipe{display:block;margin:-.4rem 0 .38rem;color:var(--muted);font-size:.78rem}
  .grade-table tr>*:first-child{position:sticky;left:0;min-width:8.3rem;width:8.3rem;max-width:8.3rem;background:var(--panel);box-shadow:1px 0 var(--line);z-index:1}
  .grade-table tr.psych-group>th:first-child{background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+}
+
+
+/* Chapter navigation never moves the reader. Artwork sits beside its own document. */
+.question-example{display:grid;gap:.38rem;padding-left:1.6rem;margin:0}
+.chapter-sheet .worked-question{max-width:70ch;border-inline-start:3px solid var(--accent);padding:.4rem .75rem;margin:.3rem 0 .2rem;background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.example-intro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:clamp(1rem,3vw,2.2rem);align-items:start;margin-block:.8rem 1rem}
+.example-art{align-self:start;max-width:372px}
+.example-art img{display:block;width:100%;height:auto;aspect-ratio:720/440;border:1px solid var(--line);border-radius:.42rem;background:#152337}
+.example-art figcaption{padding:.38rem 0 0;color:var(--muted);font-size:.8rem;line-height:1.4}
+@media(max-width:680px){
+ .example-intro{grid-template-columns:minmax(0,1fr);gap:.72rem}
+ .example-art{width:min(100%,330px)}
 }
