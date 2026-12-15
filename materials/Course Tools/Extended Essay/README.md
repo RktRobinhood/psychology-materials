@@ -1,9 +1,18 @@
 # Psychology Extended Essay
 
-The student-facing entry point is `index.html`. The seven sections are Overview, Designing a Question, Exemplars 1–3, Wayfinder, and References.
+The student-facing entry point is `index.html`. The eight sections are Overview, Designing a Question, Do & Cut, Exemplars 1–3, Wayfinder, and References.
 
-To add an exemplar, put the cleared essay, examiner commentary and reflection PDFs into a folder such as `documents/exemplar-1/` and add links in the corresponding section and References. Preserve the original student files and include only material cleared for this public site. Do not add student names or identifiers.
+The `EE Psy/` upload folder is retained as source material and excluded from
+the GitHub Pages build. The guide uses original student-facing summaries and
+publisher links. Do not copy or link document scans into the public guide
+without distribution clearance. For classroom sharing use a school-access
+location approved for those materials.
 
 The May 2026 overview reports **Individuals and Societies** and the all-EE comparison. The public IB statistical bulletin does not give a separate Psychology EE result. Keep this distinction when updating the figures.
 
-The Observation Room is an original conceptual visual made with Three.js, not an anatomical diagram. The locally vendored Three.js MIT notice is under `vendor/three/LICENSE`. The rendered acrylic layers are optional; a static SVG remains available without WebGL.
+The guide uses one continuous Three.js scene with a eight-panel rotating backdrop
+and an anatomical brain mesh. The three empty exemplar stops each have their own
+folio colour, marks and camera. When essay files arrive, replace their folios'
+art direction in `perception.mjs` without modifying the guide navigation.
+See [BRAIN-ASSETS.md](BRAIN-ASSETS.md) for credits and licences. Reduced motion
+shows the same views without sweeps; a static render covers browsers without WebGL.
