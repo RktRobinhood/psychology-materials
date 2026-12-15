@@ -197,3 +197,50 @@ h3{font-size:1.22rem;line-height:1.26}
  .dock #position{grid-column:2;grid-row:1}
  .dock #next{grid-column:-2;grid-row:1}
 }
+
+/* Scored results and document readers share the existing reading sheet. */
+.grade-a{background:#355683}.grade-b{background:#5186a3}.grade-c{background:#79a9a2}.grade-d{background:#b18c9d}.grade-e{background:#dc9c62}
+.grade-legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;list-style:none;margin:0;padding:0;color:var(--muted);font-size:.86rem}
+.grade-legend li{display:flex;align-items:center;gap:.36rem}.grade-legend i{display:inline-block;width:.78rem;height:.78rem;border-radius:2px}
+.grade-grid{display:grid;gap:.26rem;margin-block:1rem 1.3rem}
+.grade-grid>div{display:grid;grid-template-columns:minmax(9rem,1.2fr) minmax(10rem,3.4fr) 3.8rem;gap:.65rem;align-items:center;padding:.28rem .45rem;font-size:.86rem;border-radius:5px}
+.grade-grid strong{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.grade-axis>div{display:flex;justify-content:space-between;color:var(--muted);font-size:.7rem}
+.grade-track{display:flex;overflow:hidden;border-radius:3px;min-height:1.17rem;position:relative}
+.grade-track i{display:block;flex:0 0 var(--pct)}
+.grade-track:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,transparent calc(100% - 1px),#15253760 0);background-size:25% 100%}
+.psych-group{background:color-mix(in srgb,var(--accent) 12%,var(--panel));font-weight:700}
+.grade-table-scroll{overflow:auto;overscroll-behavior-inline:contain;border:1px solid var(--line);border-radius:.45rem}
+.grade-table{border-collapse:collapse;min-width:640px;width:100%;font-variant-numeric:tabular-nums;font-size:.82rem}
+.grade-table caption{text-align:left;font-weight:700;padding:.55rem .7rem}
+.grade-table th,.grade-table td{padding:.45rem .55rem;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+.grade-table th:first-child{text-align:left;white-space:normal}.grade-table td:last-child{padding-inline-end:.75rem}
+.question-moves{margin:0;padding-left:1.55rem;display:grid;gap:.5rem}
+.question-block{border-top:1px solid var(--line);padding-top:1rem;display:grid;gap:.5rem}
+.question-before{display:grid;gap:.25rem .65rem;grid-template-columns:auto 1fr}
+.question-before dt{font-weight:700;color:var(--accent)}.question-before dd{margin:0}
+.exemplar-docs{border-top:1px solid var(--line);padding-top:.9rem;min-width:0}
+.pdf-links{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.62rem}
+.pdf-links>a,.pdf-tools button,.pdf-tools a{display:inline-flex;align-items:center;padding:.36rem .7rem;border:1px solid var(--line);border-radius:.35rem;min-height:42px;color:var(--ink);background:var(--panel);text-decoration:none}
+.pdf-links>a:hover,.pdf-tools button:hover,.pdf-tools a:hover{border-color:var(--accent)}
+.pdf-links>a[aria-current=true]{color:var(--panel);background:var(--accent);border-color:var(--accent)}
+.pdf-pane{margin-top:.7rem;border:1px solid var(--line);border-radius:.45rem;overflow:hidden;background:var(--paper)}
+.pdf-tools{display:flex;flex-wrap:wrap;gap:.35rem;padding:.5rem;align-items:center;background:var(--panel)}
+.pdf-tools .pdf-status{font-size:.82rem;color:var(--muted);flex:1 1 12rem}
+.pdf-tools button,.pdf-tools a{font-size:.81rem;min-height:38px}
+.pdf-pane iframe{display:block;width:100%;height:clamp(375px,74svh,1050px);border:0;background:white}
+.pdf-pane:fullscreen{display:flex;flex-direction:column;border:0;border-radius:0}
+.pdf-pane:fullscreen iframe{flex:1 1 100%;min-height:0;height:auto}
+@media(max-width:600px){
+ .grade-grid>div{grid-template-columns:minmax(0,1fr) 3.45rem;gap:.17rem .55rem;padding:.29rem .35rem}
+ .grade-grid>div>span{grid-column:1;grid-row:1}
+ .grade-grid>div>.grade-track,.grade-axis>div{grid-column:1;grid-row:2}
+ .grade-grid>div>strong{grid-column:2;grid-row:2}.grade-axis>span{visibility:hidden}
+ .question-before{grid-template-columns:1fr}.question-before dd+dt{margin-top:.35rem}
+}
+.grade-swipe{display:none}
+@media(max-width:680px){
+ .grade-swipe{display:block;margin:-.4rem 0 .38rem;color:var(--muted);font-size:.78rem}
+ .grade-table tr>*:first-child{position:sticky;left:0;min-width:8.3rem;width:8.3rem;max-width:8.3rem;background:var(--panel);box-shadow:1px 0 var(--line);z-index:1}
+ .grade-table tr.psych-group>th:first-child{background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+}
