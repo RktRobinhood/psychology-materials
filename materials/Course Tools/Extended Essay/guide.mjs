@@ -3,7 +3,7 @@ const $=(s,p=document)=>p.querySelector(s), all=(s,p=document)=>[...p.querySelec
 const root=document.documentElement,guide=$('#guide'),stops=all('.stop',guide),nav=all('.mast nav a'),dock=$('.dock');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let paused=false;try{paused=localStorage.getItem('mindfield-ee-motion')==='off';}catch{}
-const motion=$('#motion');const noMotion=()=>paused||reduce.matches;
+const motion=$('#motion'),readMore=$('#chapter-scroll');const noMotion=()=>paused||reduce.matches;
 let scene=null,index=0,wheelTime=0,wheelSum=0,wheelDone=false,touch=null;
 const wrap=n=>(n+stops.length)%stops.length;
 const find=hash=>stops.findIndex(s=>'#'+s.id===hash);
@@ -23,10 +23,24 @@ function show(i,{push=false,focus=false}={}){
  $('#position').textContent=String(i+1).padStart(2,'0')+' / '+String(stops.length).padStart(2,'0');
  if(push&&location.hash!=='#'+section.id)history.pushState(null,'','#'+section.id);
  guide.scrollTo({top:0,behavior:'instant'});
+ requestAnimationFrame(syncScrollCue);
  if(headingFocus)(section.querySelector('h1[tabindex],h2[tabindex]')||section).focus({preventScroll:true});
  const a=nav[i],re=a.getBoundingClientRect(),bar=a.parentElement,rb=bar.getBoundingClientRect();
  if(re.right>rb.right||re.left<rb.left)bar.scrollBy({left:re.left-rb.left-10,behavior:'instant'});
 }
+function syncScrollCue(){
+ const remaining=guide.scrollHeight-guide.clientHeight-guide.scrollTop;
+ const hide=remaining<=8;
+ if(hide&&document.activeElement===readMore)guide.focus({preventScroll:true});
+ readMore.hidden=hide;
+}
+guide.addEventListener('scroll',syncScrollCue,{passive:true});
+const readSize=new ResizeObserver(syncScrollCue);readSize.observe(guide);
+for(const stop of stops)readSize.observe(stop);
+readMore.addEventListener('click',()=>{
+ guide.focus({preventScroll:true});
+ guide.scrollBy({top:Math.max(150,guide.clientHeight*.79),behavior:noMotion()?'instant':'smooth'});
+});
 function route(){
  const i=find(location.hash);show(i<0?0:i);
  const hash=location.hash;
