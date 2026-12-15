@@ -1,132 +1,215 @@
-
 import * as T from './vendor/three/three.module.min.js';
 
-// Original explanatory geometry: a brain-like silhouette, not an anatomical map.
-export function observation(canvas,control,frame){
-  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
-  renderer.outputColorSpace=T.SRGBColorSpace;
-  renderer.setClearColor(0x000000,0);
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));
-  const scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,.1,70);
-  camera.position.set(0,.14,10.9);camera.lookAt(0,0,0);
-  const lab=new T.Group();
-  lab.scale.setScalar(1.03);
-  scene.add(lab);
-  const palette=[0x81becd,0x7b9ebd,0xb3a6e2,0xf0d6a0,0xc6a6e2,0x8db9cb,0x94cfc6];
-  const profile=[[-2.36,-.62],[-2.62,-.16],[-2.46,.33],[-2.23,.57],[-2.11,1],[-1.65,1.21],[-1.29,1.55],[-.68,1.57],[-.34,1.76],[.28,1.7],[.7,1.61],[1.12,1.62],[1.63,1.38],[1.83,1.11],[2.18,.97],[2.53,.58],[2.61,.25],[2.82,-.19],[2.67,-.61],[2.29,-.83],[2.1,-1.08],[1.58,-1.24],[1.17,-1.16],[.82,-1.43],[.53,-1.45],[.74,-1.89],[.43,-2.03],[.03,-1.48],[-.55,-1.36],[-.85,-1.09],[-1.17,-1.17],[-1.68,-1.13],[-1.95,-.92],[-2.23,-.89]];
-  const folds=[
-    [[-2.19,.28],[-1.88,.49],[-1.43,.38],[-1.16,.07],[-1.27,-.22],[-.99,-.43]],
-    [[-1.85,1.06],[-1.49,.83],[-1.43,.52],[-1.17,.46],[-.92,.64],[-.67,.53],[-.61,.26]],
-    [[-.78,1.43],[-.49,1.24],[-.51,.99],[-.27,.8],[.08,.82],[.43,1],[.75,.91],[.86,.63],[.77,.49]],
-    [[-.71,-.71],[-.87,-.34],[-.51,-.11],[-.26,-.21],[-.11,-.54],[.18,-.74],[.53,-.64]],
-    [[.12,1.44],[.33,1.25],[.62,1.33],[.99,1.28],[1.1,1.02]],
-    [[.07,.53],[.4,.5],[.59,.27],[.45,.02],[.22,.04],[.06,.11]],
-    [[1.14,1.27],[1.42,.99],[1.34,.64],[1.64,.44],[1.91,.53],[2.15,.3],[2.09,.02]],
-    [[-2.28,-.37],[-2.01,-.21],[-1.71,-.34],[-1.52,-.64],[-1.19,-.74]],
-    [[.83,-.7],[1.21,-.5],[1.44,-.69],[1.73,-.83],[2.06,-.71]],
-    [[.91,.14],[1.24,.24],[1.51,.06],[1.61,-.19],[1.95,-.3],[2.3,-.18]],
-    [[.35,-1.18],[.48,-.93],[.67,-.9],[.96,-1.09]]
-  ];
-  function mat(color,opacity=1){return new T.MeshBasicMaterial({color,transparent:opacity<1,opacity,side:T.DoubleSide,depthWrite:opacity===1});}
-  function curve(points,closed=false){return new T.CatmullRomCurve3(points.map(([x,y,z=0])=>new T.Vector3(x,y,z)),closed,'centripetal');}
-  function line(parent,pts,col,alpha=.85,closed=false){
-    const b=new T.BufferGeometry().setFromPoints(curve(pts,closed).getPoints(Math.max(20,pts.length*8)));
-    const m=new T.Line(b,new T.LineBasicMaterial({color:col,transparent:true,opacity:alpha,depthWrite:false}));
-    parent.add(m);return m;
+const V=(x,y,z)=>new T.Vector3(x,y,z);
+const views=[
+ {p:[5.2,2.05,4.7],t:[0,.15,0],f:37,in:0},
+ {p:[2.9,1.13,3.24],t:[.14,.16,.26],f:43,in:.21},
+ {p:[2.21,1.28,-2.52],t:[.04,.05,-.08],f:47,in:.48},
+ {p:[1.51,.50,1.61],t:[.35,.03,.19],f:52,in:1,folio:0},
+ {p:[.24,1.18,.46],t:[-.40,.11,-.40],f:57,in:1,folio:1},
+ {p:[-1.20,.36,-1.25],t:[-.20,-.08,-.27],f:54,in:1,folio:2},
+ {p:[-2.36,-.06,.99],t:[0,.06,0],f:57,in:.87},
+ {p:[-5.02,2.4,4.10],t:[0,.11,0],f:39,in:0},
+];
+const pocket={p:[1.12,.32,1.30],t:[.09,.04,.03],f:52,in:1};
+const labels=['01 / The surface','02 / A closer look','03 / Weigh the evidence','04 / CBT and social anxiety','05 / MAOA and aggression','06 / Childhood adversity','07 / Find your direction','08 / Back to the surface'];
+const inks=[0xf7bf86,0xcfaff5,0x92e1dd];
+const total=views.length;
+const atlas=new URL('./brain-anatomy.bin.gz',import.meta.url);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const smooth=(a,b,x)=>T.MathUtils.smoothstep(x,a,b);
+
+async function loadBrain(){
+ const resp=await fetch(atlas);
+ if(!resp.ok||!resp.body)throw Error('Brain visual unavailable');
+ const raw=await new Response(resp.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), d=new DataView(raw);
+ const bytes=d.getUint32(0,true);
+ const parts=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,4,bytes)));
+ let pos=4+bytes;
+ return parts.map(({name,v,i})=>{
+  const xyz=new Float32Array(v*3),idx=new Uint16Array(i);
+  for(let j=0;j<xyz.length;j++,pos+=2)xyz[j]=d.getInt16(pos,true)/10000;
+  for(let j=0;j<i;j++,pos+=2)idx[j]=d.getUint16(pos,true);
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.BufferAttribute(xyz,3));g.setIndex(new T.BufferAttribute(idx,1));g.computeVertexNormals();
+  return [name,g];
+ });
+}
+
+function glowTexture(){
+ const c=document.createElement('canvas');c.width=c.height=64;
+ const s=c.getContext('2d'),g=s.createRadialGradient(32,32,0,32,32,31);
+ for(const [i,a] of [[0,1],[.13,.85],[.31,.30],[.55,.09],[1,0]])g.addColorStop(i,`rgba(255,255,255,${a})`);
+ s.fillStyle=g;s.fillRect(0,0,64,64);
+ return new T.CanvasTexture(c);
+}
+function lit(color,extra={}){
+ return new T.MeshStandardMaterial({color,metalness:.18,roughness:.51,...extra});
+}
+function folio(n){
+ const group=new T.Group(), color=inks[n];
+ const dark=new T.Color(color).multiplyScalar(.21);
+ const paper=lit(0xdbc8af,{roughness:.73,metalness:.07});
+ const front=lit(dark,{metalness:.42,roughness:.38,emissive:color,emissiveIntensity:.03});
+ for(let i=0;i<3;i++){
+  const leaf=new T.Mesh(new T.BoxGeometry(.62,.82,.018),i===0?front:paper);
+  leaf.position.set(-i*.038,-i*.037,-i*.05);leaf.rotation.z=(i-1)*.09;group.add(leaf);
+ }
+ const lines=new T.LineBasicMaterial({color,transparent:true,opacity:.87});
+ const draw=(pairs)=>{const g=new T.BufferGeometry().setFromPoints(pairs.map(([x,y])=>V(x,y,.016)));group.add(new T.Line(g,lines));};
+ draw([[-.24,.32],[.24,.32],[.24,-.32],[-.24,-.32],[-.24,.32]]);
+ const blueprints=[
+  [[-.17,-.09],[-.11,.04],[-.05,.14],[.02,.16],[.09,.07],[.16,.01]],
+  [[-.16,.13],[-.08,.12],[0,.03],[.09,-.08],[.16,-.10]],
+  [[-.16,.10],[-.07,.04],[.01,.085],[.08,.03],[.16,.14]],
+ ];
+ draw(blueprints[n]);
+ if(n===1)draw([[-.16,-.10],[-.08,-.08],[0,.03],[.10,.14],[.16,.14]]);
+ if(n===2)draw([[-.16,-.05],[-.07,-.01],[.01,-.058],[.08,-.02],[.16,-.1]]);
+ draw([[-.16,-.21],[.13,-.21]]);draw([[-.16,-.25],[.04,-.25]]);
+ const ring=new T.Mesh(new T.TorusGeometry(.62,.006,8,88),new T.MeshBasicMaterial({color,transparent:true,opacity:.48}));
+ ring.rotation.set(.14,.13,.09);group.add(ring);
+ group.renderOrder=14;
+ group.traverse(o=>{if(o.material){o.material.depthTest=false;o.material.depthWrite=false;o.material.transparent=true;o.renderOrder=14;}});
+ group.visible=false;return group;
+}
+
+export async function observation(canvas,button,frame){
+ if(!canvas||!frame||!('DecompressionStream' in window))return;
+ const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
+ renderer.setClearColor(0x0e0b18,0);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.32;
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.023,32);
+ const root=new T.Group();scene.add(root);
+ scene.add(new T.HemisphereLight(0xe8cbff,0x31264c,1.26));
+ for(const [color,i,x,y,z] of [[0xffdfb0,3.1,3,4,5],[0xa48bff,2.8,-4,1,1],[0x6bf4e6,3.2,1,-1,-4]]){
+  const light=new T.DirectionalLight(color,i);light.position.set(x,y,z);scene.add(light);
+ }
+ const brain=new T.Group(),shell=[],core=[];
+ root.add(brain);
+ for(const [name,g] of await loadBrain()){
+  const outer=/^(frontal|parietal|occipital|temporal|cerebellum)/.test(name);
+  const color=outer?(/^cerebellum/.test(name)?0x886184:0xc09cb0):/hippocampus|amygdala/.test(name)?0xefae8d:/thalamus/.test(name)?0xb1a3ff:0x78aea6;
+  const m=lit(color,{transparent:true,metalness:outer?.13:.29,emissive:color,emissiveIntensity:outer?.018:.12});
+  const mesh=new T.Mesh(g,m);
+  mesh.renderOrder=outer?4:2;brain.add(mesh);(outer?shell:core).push(m);
+ }
+ let seed=3161;
+ const rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
+ const fog=new T.Group(), network=new T.Group();root.add(fog,network);
+ const glow=glowTexture();
+ const stars=Array.from({length:570},()=>V((rand()-.5)*13,(rand()-.5)*9,(rand()-.5)*10));
+ const field=new T.Points(new T.BufferGeometry().setFromPoints(stars),new T.PointsMaterial({color:0xc4a9f4,map:glow,size:.083,transparent:true,opacity:.63,depthWrite:false,blending:T.AdditiveBlending}));
+ fog.add(field);
+ const flashes=[],fibres=[];
+ for(let i=0;i<38;i++){
+  const points=Array.from({length:5},(_,j)=>V((rand()-.5)*(2.15+j*.09),(rand()-.5)*1.9,(rand()-.5)*2.62));
+  const curve=new T.CatmullRomCurve3(points), color=inks[i%3], strong=i%4===0;
+  const mat=new T.LineBasicMaterial({color,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending});
+  network.add(new T.Line(new T.BufferGeometry().setFromPoints(curve.getPoints(34)),mat));fibres.push([mat,strong]);
+  if(strong){
+   const s=new T.Sprite(new T.SpriteMaterial({color,map:glow,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}));
+   s.scale.setScalar(.12);network.add(s);flashes.push([s,curve,rand()]);
   }
-  function tube(parent,pts,color,width=.014,opacity=.86,closed=false){
-    const v=new T.Mesh(new T.TubeGeometry(curve(pts,closed),Math.max(32,pts.length*7),width,7,closed),mat(color,opacity));
-    parent.add(v);return v;
+ }
+ const ringGroup=new T.Group();root.add(ringGroup);
+ for(let i=0;i<2;i++){
+  const m=new T.LineBasicMaterial({color:i?0xba9ded:0xdeac85,transparent:true,opacity:.28,depthWrite:false});
+  const line=new T.LineLoop(new T.BufferGeometry().setFromPoints(Array.from({length:96},(_,j)=>{const a=j*Math.PI/48;return V(Math.cos(a)*(2.43+i*.12),0,Math.sin(a)*(2.43+i*.12));})),m);
+  line.rotation.x=i?.11:-.13;line.position.y=-1.27-i*.08;ringGroup.add(line);
+ }
+ const folios=[0,1,2].map(folio);scene.add(...folios);
+ const cylinder=new T.Group();scene.add(cylinder);
+ const rims=new T.LineBasicMaterial({color:0xbba089,transparent:true,opacity:.21,depthWrite:false});
+ const shellPanel=new T.MeshBasicMaterial({color:0x564070,transparent:true,opacity:.12,side:T.DoubleSide,depthWrite:false});
+ for(let j=0;j<total;j++){
+  const pane=new T.Group(), a=j*Math.PI*2/total;
+  pane.position.set(Math.sin(a)*5.4,.02,Math.cos(a)*5.4);pane.rotation.y=a;
+  pane.add(new T.Mesh(new T.PlaneGeometry(3.92,3.82),shellPanel));
+  const rectangle=[V(-1.96,-1.91,0),V(1.96,-1.91,0),V(1.96,1.91,0),V(-1.96,1.91,0)];
+  pane.add(new T.LineLoop(new T.BufferGeometry().setFromPoints(rectangle),rims));
+  const mark=new T.Line(new T.BufferGeometry().setFromPoints([V(-1.84,1.74,0),V(-1.84,1.8,0),V(-1.55,1.8,0)]),rims);
+  pane.add(mark);cylinder.add(pane);
+ }
+ let at=0,inside=false,start=null,raf=0,seen=true,disposed=false,last=0,paused=false;
+ const still=()=>paused||reduce.matches;
+ let actual={p:V(...views[0].p),t:V(...views[0].t),f:views[0].f,in:0};
+ let aim=views[0], spin=0, desired=0, stageAngle=0;
+ const pointer=new T.Vector2(), drift=new T.Vector2(), origin=new T.Vector3(), tmp=new T.Vector3();
+ const mix=(x,y,a)=>x+(y-x)*a;
+ function enter(index){
+  let delta=(index-at+total)%total;if(delta>total/2)delta-=total;
+  if(delta===0&&canvas.dataset.destination===String(at))return;
+  desired+=delta*Math.PI*2/total;at=index;inside=false;aim=views[index];go();
+ }
+ function go(){
+  const s=document.querySelector('.scene-label');if(s)s.textContent=inside?'01 / Inside the brain':labels[at];
+  const zoomable=at===0;
+  button.hidden=!zoomable;
+  button.textContent=inside?'Back to the surface ↑':'Enter the brain →';
+  button.setAttribute('aria-pressed',String(inside));
+  start={time:performance.now(),...actual,p:actual.p.clone(),t:actual.t.clone(),spin};
+  canvas.dataset.destination=String(at);
+  delete canvas.dataset.settled;
+  wake();
+ }
+ function draw(now){
+  raf=0;if(disposed||!seen||frame.clientWidth===0)return;
+  if(!still()&&now-last<(frame.clientWidth<690?35:27)){wake();return;}
+  const dt=Math.min(.05,(now-last)/1000||.016);last=now;
+  const u=start?(still()?1:Math.min(1,(now-start.time)/1320)):1;
+  const q=u*u*(3-2*u);
+  if(start){
+   spin=mix(start.spin,desired,q);
+   actual.p.copy(start.p).lerp(tmp.fromArray(aim.p),q);
+   actual.t.copy(start.t).lerp(tmp.fromArray(aim.t),q);
+   actual.f=mix(start.f,aim.f,q);actual.in=mix(start.in,aim.in,q);
+   if(u===1){start=null;canvas.dataset.settled=String(at);}
   }
-  function shapeFrom(pts){const shape=new T.Shape();curve(pts,true).getPoints(140).forEach((p,i)=>i?shape.lineTo(p.x,p.y):shape.moveTo(p.x,p.y));shape.closePath();return shape;}
-  const planes=[], bounds=[[-3.05,-2.08],[3.05,-2.08],[3.05,2.08],[-3.05,2.08]];
-  const glow=document.createElement('canvas');glow.width=glow.height=64;
-  const gc=glow.getContext('2d'),gg=gc.createRadialGradient(32,32,1,32,32,31);
-  gg.addColorStop(0,'#ffeba3ee');gg.addColorStop(.14,'#ffdc8f99');gg.addColorStop(.42,'#eaa9e54c');gg.addColorStop(1,'#ddb6f000');
-  gc.fillStyle=gg;gc.fillRect(0,0,64,64);
-  const glowMap=new T.CanvasTexture(glow);glowMap.colorSpace=T.SRGBColorSpace;
-  const dark=new T.Group();scene.add(dark);
-  for(let k=0;k<7;k++){
-    const plate=new T.Group();lab.add(plate);planes.push(plate);
-    plate.position.z=(k-3)*.268;
-    const p=new T.Mesh(new T.PlaneGeometry(6.13,4.17),mat(palette[k],k===3?.085:.034));
-    plate.add(p);
-    line(plate,bounds,palette[k],k===3?.59:.23,true);
-    for(const [j,[x,y]] of bounds.entries()){
-      const sx=Math.sign(x),sy=Math.sign(y);line(plate,[[x-sx*.23,y],[x,y],[x,y-sy*.23]],palette[(k+j)%7],.68);
-    }
-    if(k===3){
-      const tint=new T.Mesh(new T.ShapeGeometry(shapeFrom(profile)),mat(0xc09bef,.12));tint.position.z=.007;plate.add(tint);
-    }
-    for(let j=0;j<4;j++){
-      const y=-1.58+j*.98+k*.055;
-      line(plate,[[-2.87,y],[-2.73,y]],0xa4c3cf,.37);
-      line(plate,[[2.83,y], [2.95,y]],0xa4c3cf,.27);
-    }
-    if(k===1||k===3||k===5){
-      const pr=profile.map(([x,y])=>[x*(k===3?1:.974),y*(k===3?1:.963),.012]);
-      tube(plate,pr,palette[k],k===3?.019:.009,k===3?.96:.48,true);
-    }
-    for(let j=0;j<folds.length;j++){
-      if((j*3+1)%7!==k)continue;
-      tube(plate,folds[j].map(([x,y])=>[x,y,.025]),palette[(k+2)%7],.021,.88);
-      for(const [x,y] of [folds[j][0],folds[j].at(-1)]){
-        const dot=new T.Mesh(new T.SphereGeometry(.045,9,8),mat(0xf9d893));dot.position.set(x,y,.045);plate.add(dot);
-        const glowDot=new T.Sprite(new T.SpriteMaterial({map:glowMap,color:0xffe1a7,transparent:true,opacity:.69,depthWrite:false}));
-        glowDot.position.set(x,y,.07);glowDot.scale.set(.29,.29,1);plate.add(glowDot);
-      }
-    }
+  cylinder.rotation.y=-spin;
+  const pulse=still()?0:Math.sin(now*.00055);
+  stageAngle=still()?spin:mix(stageAngle,spin,Math.min(1,dt*13));
+  brain.rotation.y=.25*Math.sin(spin)+pulse*.025;
+  field.rotation.y=-stageAngle*.38+pulse*.035;
+  drift.lerp(still()?origin:pointer,1-Math.exp(-dt*4));
+  camera.position.copy(actual.p);camera.position.x+=drift.x*.13+pulse*.035;camera.position.y+=drift.y*.095+pulse*.025;
+  camera.fov=frame.clientWidth<690?Math.min(101,T.MathUtils.radToDeg(2*Math.atan(Math.tan(T.MathUtils.degToRad(actual.f/2))*.88/Math.max(.35,camera.aspect)))):actual.f;
+  camera.lookAt(actual.t);camera.updateProjectionMatrix();
+  const s=smooth(.05,.86,actual.in);
+  for(const m of shell){m.opacity=mix(1,.025,s);m.depthWrite=s<.12;}
+  for(const m of core){m.opacity=mix(.76,aim.folio===undefined?.92:.62,s);}
+  ringGroup.visible=s<.67;for(const a of ringGroup.children)a.material.opacity=.3*(1-s);
+  for(const [m,strong] of fibres)m.opacity=(strong?.35:.15)*s;
+  for(const [p,c,o] of flashes){p.material.opacity=s*.88;p.position.copy(c.getPoint((o+(still()?0:now*.000074))%1));}
+  for(const [n,g] of folios.entries()){
+   g.visible=aim.folio===n&&u>.44;
+   if(!g.visible)continue;
+   camera.getWorldDirection(tmp);
+   g.position.copy(camera.position).addScaledVector(tmp,1.83);
+   tmp.setFromMatrixColumn(camera.matrixWorld,0);
+   g.position.addScaledVector(tmp,.13);
+   g.quaternion.copy(camera.quaternion);
+   g.rotateY((n-1)*.23+(1-q)*.48);
+   g.rotateZ(still()?0:Math.sin(now*.0008+n)*.025);
+   g.scale.setScalar(.65+.35*smooth(.44,.92,u));
   }
-  // Dim calibration grid and registration marks behind the seven plates.
-  for(let i=-7;i<=7;i++){
-    const x=i*.51;
-    line(dark,[[x,-2.2,-1.18],[x,2.25,-1.18]],0x81c8c3,i%2===0?.19:.095);
-  }
-  for(let i=-5;i<=5;i++){
-    const y=i*.45;
-    line(dark,[[-3.55,y,-1.18],[3.55,y,-1.18]],0x81c8c3,i%2===0?.19:.095);
-  }
-  const ring=Array.from({length:105},(_,i)=>{const j=i/104*Math.PI*2;return [Math.cos(j)*2.28,Math.sin(j)*2.27,-1.14]});
-  line(dark,ring,0xb69ddb,.31);
-  for(let i=0;i<32;i++){
-    const a=Math.PI*2*i/32;
-    line(dark,[[Math.cos(a)*2.30,Math.sin(a)*2.30,-1.14],[Math.cos(a)*(i%4===0?2.47:2.38),Math.sin(a)*(i%4===0?2.47:2.38),-1.14]],0xd1bdf4,i%4===0?.43:.26);
-  }
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let frameID=0,stage=0,pointerX=0,pointerY=0,ready=false;
-  function render(){
-    frameID=0;
-    const ay=stage===0?pointerX*.17:stage===1?.54:-.48;
-    const ax=stage===0?pointerY*.13:stage===1?.04:-.17;
-    const p=reduced.matches?1:.13;
-    lab.rotation.x+=(ax-lab.rotation.x)*p;
-    lab.rotation.y+=(ay-lab.rotation.y)*p;
-    let remaining=Math.abs(ay-lab.rotation.y)+Math.abs(ax-lab.rotation.x);
-    planes.forEach((m,k)=>{
-      const z=(k-3)*(stage===0?.268:.56),x=(k-3)*(stage===0?0:.13);
-      m.position.z+=(z-m.position.z)*p;m.position.x+=(x-m.position.x)*p;
-      remaining+=Math.abs(z-m.position.z)*.15;
-    });
-    renderer.render(scene,camera);
-    if(!ready){ready=true;canvas.hidden=false;control.hidden=false;frame.classList.add('rendered');}
-    if(remaining>.004&&!reduced.matches)wake();
-  }
-  function wake(){if(!frameID&&!document.hidden)frameID=requestAnimationFrame(render);}
-  function fit(){
-    const w=frame.clientWidth,h=frame.clientHeight;if(w<4||h<4)return;
-    renderer.setSize(w,h,false);camera.aspect=w/h; camera.position.z=w/h<1.2?12.3:10.9;camera.updateProjectionMatrix();wake();
-  }
-  frame.addEventListener('pointermove',e=>{
-    if(e.pointerType!=='mouse'||reduced.matches||stage!==0)return;
-    const r=frame.getBoundingClientRect();pointerX=(e.clientX-r.left)/r.width-.5;pointerY=(e.clientY-r.top)/r.height-.5;wake();
-  },{passive:true});
-  frame.addEventListener('pointerleave',()=>{pointerX=pointerY=0;wake();},{passive:true});
-  control.addEventListener('click',()=>{stage=(stage+1)%3;control.setAttribute('aria-label','Change viewpoint. '+['Aligned','Layers angled right','Layers angled left'][stage]);wake();});
-  const obs=new ResizeObserver(fit);obs.observe(frame);
-  document.addEventListener('visibilitychange',wake);
-  reduced.addEventListener('change',wake);
-  canvas.addEventListener('webglcontextlost',()=>{
-    cancelAnimationFrame(frameID);obs.disconnect();canvas.hidden=true;control.hidden=true;frame.classList.remove('rendered');
-  },{once:true});
-  fit();
+  renderer.render(scene,camera);
+  if(!still()&&seen)wake();
+ }
+ function wake(){if(!raf&&!disposed&&seen&&document.visibilityState!=='hidden')raf=requestAnimationFrame(draw);}
+ const fit=()=>{
+  const w=frame.clientWidth,h=frame.clientHeight;if(w<1||h<1)return;
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,w<560?1.35:1.65));renderer.setSize(w,h,false);
+  camera.aspect=w/h;
+  camera.setViewOffset(w,h,w>690?-w*.205:0,w>690?0:-h*.20,w,h);wake();
+ };
+ const r=new ResizeObserver(fit);r.observe(frame);
+ const visibility=new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)wake();});visibility.observe(frame);
+ frame.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||still())return;const b=frame.getBoundingClientRect();pointer.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2);wake();});
+ frame.addEventListener('pointerleave',()=>{pointer.set(0,0);wake();});
+ button.addEventListener('click',()=>{inside=!inside;aim=inside?pocket:views[at];go();});
+ document.addEventListener('visibilitychange',wake);reduce.addEventListener('change',wake);
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();disposed=true;frame.classList.remove('rendered');button.hidden=true;});
+ canvas.addEventListener('webglcontextrestored',()=>{disposed=false;frame.classList.add('rendered');go();fit();});
+ canvas.hidden=false;frame.classList.add('rendered');fit();
+ return {enter,setPaused(value){paused=value;wake();}};
 }

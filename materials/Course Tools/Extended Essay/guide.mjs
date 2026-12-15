@@ -2,12 +2,18 @@
 const $=(s,p=document)=>p.querySelector(s), all=(s,p=document)=>[...p.querySelectorAll(s)];
 const root=document.documentElement,guide=$('#guide'),stops=all('.stop',guide),nav=all('.mast nav a'),dock=$('.dock');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let index=0,wheelTime=0,wheelSum=0,wheelDone=false,touch=null;
+let paused=false;try{paused=localStorage.getItem('mindfield-ee-motion')==='off';}catch{}
+const motion=$('#motion');const noMotion=()=>paused||reduce.matches;
+let scene=null,index=0,wheelTime=0,wheelSum=0,wheelDone=false,touch=null;
 const wrap=n=>(n+stops.length)%stops.length;
 const find=hash=>stops.findIndex(s=>'#'+s.id===hash);
 function show(i,{push=false,focus=false}={}){
  if(i<0||i>=stops.length)return;
- index=i;
+ const old=index;index=i;
+ const headingFocus=focus||document.activeElement?.closest('.stop');
+ root.dataset.chapter=String(i);
+ root.style.setProperty('--sweep',String(i===old?0:((i-old+stops.length)%stops.length<=stops.length/2?1:-1)));
+ scene?.enter(i);
  const section=stops[i];
  stops.forEach((s,j)=>s.hidden=j!==i);
  for(const [j,link] of nav.entries())if(j===i)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
@@ -17,13 +23,14 @@ function show(i,{push=false,focus=false}={}){
  $('#position').textContent=String(i+1).padStart(2,'0')+' / '+String(stops.length).padStart(2,'0');
  if(push&&location.hash!=='#'+section.id)history.pushState(null,'','#'+section.id);
  guide.scrollTo({top:0,behavior:'instant'});
- if(focus)$('[tabindex="-1"]',section).focus({preventScroll:true});
+ if(headingFocus)(section.querySelector('h1[tabindex],h2[tabindex]')||section).focus({preventScroll:true});
  const a=nav[i],re=a.getBoundingClientRect(),bar=a.parentElement,rb=bar.getBoundingClientRect();
  if(re.right>rb.right||re.left<rb.left)bar.scrollBy({left:re.left-rb.left-10,behavior:'instant'});
 }
 function route(){
  const i=find(location.hash);show(i<0?0:i);
- if(location.hash==='#statistics')requestAnimationFrame(()=>$('#statistics').scrollIntoView({block:'start'}));
+ const hash=location.hash;
+ if(hash==='#statistics'||hash==='#ee-psych-what')requestAnimationFrame(()=>$(hash).scrollIntoView({block:'start'}));
 }
 root.classList.add('ready');dock.hidden=false;route();
 addEventListener('popstate',route);addEventListener('hashchange',route);
@@ -32,7 +39,7 @@ document.addEventListener('click',e=>{
  if(!a||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
  const i=find(a.hash);
  if(i>=0){e.preventDefault();show(i,{push:true,focus:!dock.contains(a)});}
- else if(a.hash==='#statistics'){e.preventDefault();$('#statistics').focus({preventScroll:true});$('#statistics').scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});}
+ else if(a.hash==='#statistics'||a.hash==='#ee-psych-what'){e.preventDefault();$(a.hash).focus({preventScroll:true});$(a.hash).scrollIntoView({block:'start',behavior:noMotion()?'instant':'smooth'});}
 });
 document.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('select,[contenteditable],.prompt'))return;
@@ -70,7 +77,21 @@ copy.addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(prompt.textContent.trim());status.textContent='Copied.';}
  catch{const range=document.createRange();range.selectNodeContents(prompt);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);status.textContent='Prompt selected. Use your browser’s Copy command.';}
 });
+function showMotion(){
+ root.dataset.motion=paused?'off':'on';
+ motion.setAttribute('aria-pressed',String(paused));
+ motion.textContent=paused?'Resume motion':'Pause motion';
+ motion.hidden=!scene||reduce.matches;
+ scene?.setPaused(paused);
+}
+motion.addEventListener('click',()=>{
+ paused=!paused;
+ try{localStorage.setItem('mindfield-ee-motion',paused?'off':'on');}catch{}
+ showMotion();
+});
+reduce.addEventListener('change',showMotion);
+showMotion();
 if(typeof WebGL2RenderingContext!=='undefined'){
  const canvas=$('#perception'),btn=$('#viewpoint'),frame=$('#scope');
- import('./perception.mjs').then(({observation})=>observation(canvas,btn,frame)).catch(()=>{});
+ import('./perception.mjs').then(({observation})=>observation(canvas,btn,frame)).then(controller=>{if(controller){scene=controller;showMotion();scene.enter(index);}}).catch(()=>{});
 }

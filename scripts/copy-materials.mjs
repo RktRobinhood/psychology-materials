@@ -4,12 +4,14 @@ import path from 'node:path';
 const root = process.cwd();
 const source = path.join(root, 'materials');
 const destination = path.join(root, 'dist', 'materials');
+// The teacher’s uploaded sources include subscribed and assessed work. Keep them in Git, not on Pages.
+const teacherSources = path.join(source, 'Course Tools', 'Extended Essay', 'EE Psy');
 
 await fs.mkdir(path.join(root, 'dist'), { recursive: true });
 await fs.cp(source, destination, {
   recursive: true,
   // section.json is only read by the catalogue; it is not part of any lesson.
-  filter: (file) => path.basename(file) !== 'section.json',
+  filter: (file) => path.basename(file) !== 'section.json' && path.resolve(file) !== teacherSources,
 });
 await fs.writeFile(path.join(root, 'dist', '.nojekyll'), '');
 console.log('Copied materials into the published site.');
