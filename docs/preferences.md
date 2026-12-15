@@ -46,6 +46,7 @@ What the user wants from every lesson, learned by working together. Add to it wh
 - Build laptop and phone layouts together: a single-column base, with a `min-width:1000px` block that spreads it out. Size the page as a flex column (`height:100dvh`) so bars and stage fit without hard-coded heights.
 - Videos and figures must fit the viewport height on a laptop (cap video width by `100vh`); no image taller than the screen.
 - On phones: no sideways scrolling, touch targets at least 40px, and a tap alternative for every drag-and-drop.
+- In long reading guides, make animation a non-interactive backdrop and give the text a wide reading surface, with reliable vertical scroll inside each chapter. Why: the Psychology EE background crowded out the lesson (2026-12-15).
 - Nothing inside the activity panel may grow mid-activity: the user saw scrollbars flash. Inside the panel, use fade animations only, never slide or scale.
 
 ## Build conventions

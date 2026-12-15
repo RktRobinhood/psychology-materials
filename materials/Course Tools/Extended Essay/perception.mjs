@@ -168,7 +168,13 @@ export async function observation(canvas,button,frame){
   cylinder.rotation.y=-spin;
   const pulse=still()?0:Math.sin(now*.00055);
   stageAngle=still()?spin:mix(stageAngle,spin,Math.min(1,dt*13));
-  brain.rotation.y=.25*Math.sin(spin)+pulse*.025;
+  // Visible ambient motion, separate from the cylinder's navigation.
+  // Keep close-up landmarks stable when the visitor has entered the brain.
+  const breath=still()?0:Math.sin(now*.00082);
+  const outside=1-smooth(.12,.8,actual.in);
+  brain.rotation.y=.25*Math.sin(spin)+breath*(.07+.28*outside);
+  brain.rotation.x=breath*.075*outside;
+  brain.position.y=pulse*.065*outside;
   field.rotation.y=-stageAngle*.38+pulse*.035;
   drift.lerp(still()?origin:pointer,1-Math.exp(-dt*4));
   camera.position.copy(actual.p);camera.position.x+=drift.x*.13+pulse*.035;camera.position.y+=drift.y*.095+pulse*.025;
@@ -186,7 +192,7 @@ export async function observation(canvas,button,frame){
    camera.getWorldDirection(tmp);
    g.position.copy(camera.position).addScaledVector(tmp,1.83);
    tmp.setFromMatrixColumn(camera.matrixWorld,0);
-   g.position.addScaledVector(tmp,.13);
+   g.position.addScaledVector(tmp,.19);
    g.quaternion.copy(camera.quaternion);
    g.rotateY((n-1)*.23+(1-q)*.48);
    g.rotateZ(still()?0:Math.sin(now*.0008+n)*.025);
@@ -200,7 +206,7 @@ export async function observation(canvas,button,frame){
   const w=frame.clientWidth,h=frame.clientHeight;if(w<1||h<1)return;
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,w<560?1.35:1.65));renderer.setSize(w,h,false);
   camera.aspect=w/h;
-  camera.setViewOffset(w,h,w>690?-w*.205:0,w>690?0:-h*.20,w,h);wake();
+  camera.setViewOffset(w,h,w>690?-w*.245:-w*.24,h*.21,w,h);wake();
  };
  const r=new ResizeObserver(fit);r.observe(frame);
  const visibility=new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)wake();});visibility.observe(frame);
