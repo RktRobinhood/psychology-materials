@@ -56,11 +56,11 @@ document.addEventListener('click',e=>{
  else if(a.hash==='#statistics'||a.hash==='#ee-psych-what'){e.preventDefault();$(a.hash).focus({preventScroll:true});$(a.hash).scrollIntoView({block:'start',behavior:noMotion()?'instant':'smooth'});}
 });
 document.addEventListener('keydown',e=>{
- if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('select,[contenteditable],.prompt'))return;
+ if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('select,[contenteditable],.prompt,.exemplar-docs,.grade-table-scroll'))return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(wrap(index+(e.key==='ArrowRight'?1:-1)),{push:true});}
 });
 function sideways(e){
- if(e.ctrlKey||e.metaKey||Math.abs(e.deltaX)<2||Math.abs(e.deltaX)<Math.abs(e.deltaY)*1.45)return;
+ if(e.target.closest('.exemplar-docs,.grade-table-scroll')||e.ctrlKey||e.metaKey||Math.abs(e.deltaX)<2||Math.abs(e.deltaX)<Math.abs(e.deltaY)*1.45)return;
  e.preventDefault();
  const now=performance.now();if(now-wheelTime>205){wheelSum=0;wheelDone=false;}wheelTime=now;
  if(wheelDone)return;
@@ -70,7 +70,7 @@ function sideways(e){
 guide.addEventListener('wheel',sideways,{passive:false});
 dock.addEventListener('wheel',sideways,{passive:false});
 guide.addEventListener('pointerdown',e=>{
- if(e.pointerType!=='touch'||!e.isPrimary||e.target.closest('a,button,input,select,.prompt')){touch=null;return;}
+ if(e.pointerType!=='touch'||!e.isPrimary||e.target.closest('a,button,input,select,.prompt,.exemplar-docs,.grade-table-scroll')){touch=null;return;}
  touch=[e.pointerId,e.clientX,e.clientY];
 },{passive:true});
 guide.addEventListener('pointercancel',()=>{touch=null;},{passive:true});
@@ -108,4 +108,65 @@ showMotion();
 if(typeof WebGL2RenderingContext!=='undefined'){
  const canvas=$('#perception'),btn=$('#viewpoint'),frame=$('#scope');
  import('./perception.mjs').then(({observation})=>observation(canvas,btn,frame)).then(controller=>{if(controller){scene=controller;showMotion();scene.enter(index);}}).catch(()=>{});
+}
+
+// Only read a document after the reader chooses it. Originals stay at the
+// pinned GitHub revision; no PDF or subscribed source is copied to Pages.
+const exemplarOrigin='https://raw.githubusercontent.com/RktRobinhood/psychology-materials/85b7f061793cf6c97c1b4619bdbe223916123790/materials/Course%20Tools/Extended%20Essay/EE%20Psy/';
+for(const docs of all('.exemplar-docs')){
+ const pane=$('.pdf-pane',docs),frame=$('iframe',docs),status=$('.pdf-status',docs);
+ const open=$('.pdf-open',docs),expand=$('.pdf-expand',docs),close=$('.pdf-close',docs);
+ const links=all('.pdf-links a',docs);
+ let active=null, controller=null, blob=null, full=false;
+ function clearPDF(){
+  controller?.abort(); controller=null;
+  frame.hidden=true;frame.removeAttribute('src');
+  if(blob){URL.revokeObjectURL(blob);blob=null;}
+  expand.hidden=true;
+ }
+ close.addEventListener('click',async()=>{
+  if(document.fullscreenElement===pane)await document.exitFullscreen().catch(()=>{});
+  clearPDF();pane.hidden=true;active?.removeAttribute('aria-current');active?.focus();active=null;
+ });
+ expand.addEventListener('click',async()=>{
+  try{
+   if(document.fullscreenElement===pane)await document.exitFullscreen();
+   else await pane.requestFullscreen();
+  }catch{status.textContent='Full screen is unavailable. Use Open original for a larger reader.';}
+ });
+ document.addEventListener('fullscreenchange',()=>{
+  const isFull=document.fullscreenElement===pane;
+  if(full||isFull)expand.textContent=isFull?'Exit full screen':'Full screen';
+  full=isFull;
+ });
+ for(const link of links){
+  link.addEventListener('click',async(e)=>{
+   if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+   if(!navigator.pdfViewerEnabled)return;
+   e.preventDefault();
+   if(active===link&&!pane.hidden)return;
+   clearPDF();active?.removeAttribute('aria-current');active=link;
+   link.setAttribute('aria-current','true');
+   pane.hidden=false;
+   const label=link.textContent.trim();
+   status.textContent='Loading '+label.toLowerCase()+'…';
+   open.href=link.href;
+   frame.title=label+' PDF, exemplar '+docs.closest('[data-folio]').dataset.folio;
+   const pending=new AbortController();controller=pending;
+   try{
+    const filename=link.dataset.file;
+    if(!/^EE_psych_(?:example0[1-3](?:_assessed)?|RPF0[1-3])_en\.pdf$/.test(filename))throw new Error('Unknown document');
+    const response=await fetch(exemplarOrigin+filename,{signal:pending.signal,credentials:'omit'});
+    if(!response.ok)throw new Error('Document unavailable');
+    const bytes=await response.arrayBuffer();
+    if(controller!==pending)return;
+    if(new TextDecoder().decode(bytes.slice(0,5))!=='%PDF-')throw new Error('Not a PDF');
+    blob=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));frame.src=blob+'#view=FitH';
+    frame.hidden=false;expand.hidden=!document.fullscreenEnabled;
+    status.textContent=label;
+   }catch(error){
+    if(controller===pending&&error.name!=='AbortError')status.textContent='Preview unavailable. Use Open original to read the PDF.';
+   }
+  });
+ }
 }
