@@ -251,3 +251,18 @@ h3{font-size:1.22rem;line-height:1.26}
  .example-intro{grid-template-columns:minmax(0,1fr);gap:.72rem}
  .example-art{width:min(100%,330px)}
 }
+
+
+/* Six classroom examples: pairs stay readable without opening image files. */
+.question-types{margin:clamp(1.6rem,4vw,2.65rem) 0}
+.question-types h3{margin:0}
+.question-type-list{list-style:none;padding:0;margin:1rem 0}
+.question-type{border-top:1px solid var(--line);padding:.95rem 0}
+.question-type:last-child{border-bottom:1px solid var(--line)}
+.question-type h4{display:flex;align-items:baseline;gap:.65rem;margin:0 0 .5rem;font-size:1.08rem;line-height:1.4}
+.type-number{color:var(--accent);font-variant-numeric:tabular-nums;font-size:.86rem}
+.question-type dl{display:grid;gap:.6rem 1.4rem;margin:.55rem 0}
+.question-type dt{color:var(--accent);font-weight:700;font-size:.84rem}
+.question-type dd{margin:.17rem 0 0;line-height:1.5}
+.type-cue{margin:.65rem 0 0;max-width:80ch;line-height:1.45}
+@media(min-width:760px){.question-type dl{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
