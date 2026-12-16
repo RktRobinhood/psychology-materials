@@ -32,36 +32,12 @@
           "order": 2
         },
         {
-          "path": "Course Tools/Extended Essay",
-          "title": "Psychology Extended Essay",
-          "description": "An animated Psychology EE guide with question design, writing advice and three assessed exemplars.",
-          "category": "Extended Essay",
-          "covers": [],
-          "order": 3
-        },
-        {
           "path": "Course Tools/Redemption Arc P1",
           "title": "Redemption Arc: Paper 1 Section C",
           "description": "A timed 60-minute Paper 1 Section C essay (reinforcement and causality, or memory and measurement), with the markbands beside your writing and a PDF to hand in.",
           "category": "Exam practice",
           "covers": [],
           "order": 3
-        },
-        {
-          "path": "Course Tools/Flash Cards",
-          "title": "IB Psychology · Flashcards",
-          "description": "Open this psychology resource.",
-          "category": "Lesson",
-          "covers": [],
-          "order": 999
-        },
-        {
-          "path": "Course Tools/Question Builder",
-          "title": "Question Lab | IB Psychology 2027",
-          "description": "Open this psychology resource.",
-          "category": "Lesson",
-          "covers": [],
-          "order": 999
         }
       ]
     },
